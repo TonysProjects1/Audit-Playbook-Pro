@@ -1,0 +1,84 @@
+import { NavLink } from 'react-router-dom';
+import { 
+  ShieldAlert, 
+  Cloud, 
+  Server, 
+  Database, 
+  Lock, 
+  FileText, 
+  LayoutDashboard,
+  EyeOff,
+  X
+} from 'lucide-react';
+
+const navigation = [
+  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+  { name: 'Entra ID / Azure AD', href: '/playbooks/entra-id', icon: ShieldAlert },
+  { name: 'AWS IAM & Security', href: '/playbooks/aws', icon: Cloud },
+  { name: 'GCP Security', href: '/playbooks/gcp', icon: Cloud },
+  { name: 'Windows Server / AD', href: '/playbooks/windows', icon: Server },
+  { name: 'Linux Infrastructure', href: '/playbooks/linux', icon: Server },
+  { name: 'Database Systems', href: '/playbooks/databases', icon: Database },
+  { name: 'Zero Trust Architecture', href: '/playbooks/zero-trust', icon: Lock },
+  { name: 'Shadow IT & SaaS', href: '/playbooks/shadow-it', icon: EyeOff },
+  { name: 'Audit Templates', href: '/templates', icon: FileText },
+];
+
+export function Sidebar({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex h-16 items-center justify-between px-6 border-b border-slate-200">
+        <div className="flex items-center gap-2">
+          <ShieldAlert className="h-6 w-6 text-sky-600" />
+          <span className="text-lg font-bold tracking-tight text-slate-900">AuditPlaybook</span>
+        </div>
+        <button onClick={onClose} className="lg:hidden text-slate-500">
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      <div className="flex-1 overflow-y-auto py-4">
+        <nav className="space-y-1 px-3">
+          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Playbooks
+          </div>
+          {navigation.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.href}
+              onClick={onClose}
+              className={({ isActive }) =>
+                `group flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-sky-50 text-sky-700'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <item.icon
+                    className={`mr-3 h-5 w-5 flex-shrink-0 ${
+                      isActive ? 'text-sky-600' : 'text-slate-400 group-hover:text-slate-500'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {item.name}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
+      
+      <div className="border-t border-slate-200 p-4">
+        <div className="rounded-lg bg-slate-50 p-4 border border-slate-200">
+          <h4 className="text-sm font-medium text-slate-900">Compliance Frameworks</h4>
+          <p className="mt-1 text-xs text-slate-500">
+            Mapped to SOX, SOC 2, ISO 27001, and NIST CSF.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

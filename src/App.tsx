@@ -1,0 +1,34 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { Dashboard } from './pages/Dashboard';
+import { EntraIdPlaybook } from './pages/EntraIdPlaybook';
+import { AwsPlaybook } from './pages/AwsPlaybook';
+import { ShadowItPlaybook } from './pages/ShadowItPlaybook';
+
+export default function App() {
+  return (
+    <Router>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/playbooks/entra-id" element={<EntraIdPlaybook />} />
+          <Route path="/playbooks/aws" element={<AwsPlaybook />} />
+          <Route path="/playbooks/shadow-it" element={<ShadowItPlaybook />} />
+          {/* Fallback route for other playbooks */}
+          <Route path="*" element={
+            <div className="flex flex-col items-center justify-center h-64 text-slate-500">
+              <h2 className="text-xl font-semibold text-slate-900 mb-2">Page Not Found</h2>
+              <p>This playbook is either under construction or does not exist.</p>
+            </div>
+          } />
+        </Routes>
+      </Layout>
+    </Router>
+  );
+}
+

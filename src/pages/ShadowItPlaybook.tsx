@@ -1,0 +1,191 @@
+import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database } from 'lucide-react';
+
+export function ShadowItPlaybook() {
+  return (
+    <div className="space-y-8 pb-12">
+      {/* Header Section */}
+      <div>
+        <div className="flex items-center gap-3 mb-2">
+          <EyeOff className="h-8 w-8 text-rose-600" />
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Shadow IT & Unsanctioned Apps Playbook</h1>
+        </div>
+        <p className="text-lg text-slate-600 max-w-3xl">
+          Deep-dive audit procedures for detecting, monitoring, and remediating Shadow IT. Focuses on Fortune 100 enterprise platforms including Secure Web Gateways (Zscaler), EDR (CrowdStrike), CASB (MDA/Netskope), and Identity (Okta/Entra ID).
+        </p>
+      </div>
+
+      {/* Quick Stats / Risk Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
+          <div className="flex items-center gap-2">
+            <div className="h-3 w-3 rounded-full bg-red-500"></div>
+            <span className="text-xl font-semibold text-slate-900">High / Critical</span>
+          </div>
+        </div>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
+          <div className="text-lg font-medium text-slate-900">Data Exfiltration, OAuth Abuse</div>
+        </div>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
+          <div className="text-lg font-medium text-slate-900">100% Log Analytics / Query Based</div>
+        </div>
+      </div>
+
+      {/* Deep Dive: Testing Strategy by Platform */}
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Platform-Specific Testing Strategies</h2>
+        
+        {/* 1. Secure Web Gateway (Zscaler / Palo Alto) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Network className="h-6 w-6 text-sky-600" />
+            <h3 className="text-lg font-semibold text-slate-900">1. Secure Web Gateway (Zscaler ZIA / Palo Alto Prisma)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Identify high-volume data exfiltration to unsanctioned cloud storage or generative AI platforms bypassing corporate DLP controls.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li>Extract SWG logs for the past 90 days focusing on categories: <code>Online Storage</code>, <code>Generative AI</code>, and <code>Freeware</code>.</li>
+                <li>Filter out sanctioned corporate applications (e.g., OneDrive, corporate ChatGPT Enterprise).</li>
+                <li>Aggregate by <code>bytes_out</code> (upload volume) to identify top offenders uploading &gt;100MB to unapproved destinations (e.g., Mega.nz, personal Dropbox).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Splunk SPL Query (Zscaler NSS Logs):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                index=zscaler sourcetype=zscalernss action=allowed urlcategory IN ("Online Storage", "File Sharing") url!="*sharepoint.com" url!="*onedrive.live.com" <br/>
+                | stats sum(bytes_out) as total_upload_bytes by user, urlclass, url <br/>
+                | where total_upload_bytes &gt; 104857600 <br/>
+                | sort - total_upload_bytes
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Endpoint Detection & Response (CrowdStrike / MDE) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <MonitorSmartphone className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">2. EDR & Endpoint (CrowdStrike Falcon / MS Defender)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Detect execution of unauthorized portable executables, unapproved VPN clients, and rogue sync agents that bypass network controls.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li>Query EDR telemetry for process executions running from <code>%AppData%</code>, <code>%Temp%</code>, or USB drives (common for portable apps).</li>
+                <li>Cross-reference executed file hashes against known Shadow IT tools (e.g., NordVPN, WhatsApp Desktop, unauthorized password managers).</li>
+                <li>Verify that EDR Application Control / AppLocker policies are actively blocking known bad hashes rather than just alerting.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">CrowdStrike Falcon LogScale Query:</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                #event_simpleName=ProcessRollup2 <br/>
+                | FileName IN ("nordvpn.exe", "dropbox.exe", "telegram.exe", "tor.exe") <br/>
+                | FilePath="*\\AppData\\Local\\*" OR FilePath="*\\Temp\\*" <br/>
+                | groupBy([ComputerName, UserName, FileName], function=count()) <br/>
+                | sort(count, order=desc)
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Identity & OAuth (Entra ID / Okta) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Key className="h-6 w-6 text-amber-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. Identity & OAuth (Entra ID / Okta)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Identify "Shadow Identity" where users grant third-party SaaS applications access to corporate data (email, files) via OAuth without security review.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li>Extract all active OAuth consent grants across the tenant.</li>
+                <li>Filter for high-risk scopes: <code>Mail.ReadWrite</code>, <code>Files.ReadWrite.All</code>, <code>Directory.AccessAsUser.All</code>.</li>
+                <li>Identify applications published by unverified publishers or lacking admin consent workflow approvals.</li>
+                <li><strong>100% Testing:</strong> Verify tenant settings restrict users from consenting to apps accessing company data on their behalf.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Microsoft Graph API Query (KQL via Sentinel):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                AuditLogs <br/>
+                | where OperationName == "Consent to application" <br/>
+                | extend AppName = tostring(TargetResources[0].displayName) <br/>
+                | extend Scopes = tostring(parse_json(tostring(TargetResources[0].modifiedProperties))[0].newValue) <br/>
+                | where Scopes has_any ("Files.ReadWrite.All", "Mail.Read", "offline_access") <br/>
+                | project TimeGenerated, InitiatedBy.user.userPrincipalName, AppName, Scopes
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. CASB (Defender for Cloud Apps / Netskope) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Cloud className="h-6 w-6 text-emerald-600" />
+            <h3 className="text-lg font-semibold text-slate-900">4. CASB (Defender for Cloud Apps / Netskope)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Validate that the Cloud Access Security Broker (CASB) is actively discovering, scoring, and blocking high-risk Shadow IT applications.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li>Review the CASB Cloud Discovery dashboard. Verify log ingestion from all primary firewalls/SWGs is active and parsing correctly.</li>
+                <li>Audit automated App Control Policies. Ensure apps with a risk score &lt; 4 (out of 10) are automatically tagged as "Unsanctioned".</li>
+                <li>Verify the integration between CASB and EDR (e.g., MDA to MDE integration) to ensure "Unsanctioned" tags automatically propagate to endpoint blocklists.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Audit Verification Check (MDA):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                1. Navigate to Microsoft Defender XDR &gt; Cloud Apps &gt; Policies &gt; Policy management.<br/>
+                2. Locate policy: "Block apps with risk score &lt; 4".<br/>
+                3. Verify Action is set to: "Tag app as unsanctioned".<br/>
+                4. Navigate to Settings &gt; Cloud Apps &gt; Cloud Discovery &gt; Microsoft Defender for Endpoint.<br/>
+                5. Verify "Enforce app access" is ENABLED.
+              </code>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Remediation Best Practices */}
+      <div className="bg-slate-900 rounded-xl p-6 text-white shadow-lg">
+        <div className="flex items-center gap-3 mb-4">
+          <Shield className="h-6 w-6 text-rose-400" />
+          <h2 className="text-xl font-bold">Shadow IT Remediation & Governance</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h3 className="text-rose-400 font-semibold mb-2">The "Carrot and Stick" Approach</h3>
+            <p className="text-slate-300 text-sm">
+              Blocking alone drives users to find new workarounds. When blocking a high-risk file-sharing app, the block page must explicitly link to the corporate-approved alternative (e.g., "Dropbox is blocked. Please use corporate OneDrive. Click here for instructions.").
+            </p>
+          </div>
+          <div>
+            <h3 className="text-rose-400 font-semibold mb-2">Admin Consent Workflow</h3>
+            <p className="text-slate-300 text-sm">
+              Disable user consent for enterprise applications. Implement an Admin Consent Workflow where users can request access to an OAuth app, triggering a ServiceNow ticket for InfoSec to review the app's requested permissions before approval.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+}
