@@ -1,4 +1,4 @@
-import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database } from 'lucide-react';
+import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database, RefreshCw } from 'lucide-react';
 
 export function ShadowItPlaybook() {
   return (
@@ -52,7 +52,16 @@ export function ShadowItPlaybook() {
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
                 <li>Extract SWG logs for the past 90 days focusing on categories: <code>Online Storage</code>, <code>Generative AI</code>, and <code>Freeware</code>.</li>
                 <li>Filter out sanctioned corporate applications (e.g., OneDrive, corporate ChatGPT Enterprise).</li>
-                <li>Aggregate by <code>bytes_out</code> (upload volume) to identify top offenders uploading &gt;100MB to unapproved destinations (e.g., Mega.nz, personal Dropbox).</li>
+                <li>Analyze for "low and slow" exfiltration (e.g., consistent daily drip uploads of 5-10MB) in addition to massive one-time spikes.</li>
+              </ul>
+            </div>
+            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+              <h4 className="font-semibold text-amber-900 mb-2 text-sm flex items-center gap-2">
+                <RefreshCw className="h-4 w-4" /> Reconciliation & Environment Context
+              </h4>
+              <ul className="space-y-2 text-sm text-amber-800 list-disc pl-5">
+                <li><strong>Coverage Gap Analysis:</strong> Compare SWG active user/device counts against Active Directory or MDM active counts. Devices missing from SWG logs are bypassing the proxy (e.g., broken PAC files, disabled agents) and represent a massive Shadow IT blind spot.</li>
+                <li><strong>Log Interpretation:</strong> Ensure the audit differentiates between <code>action=allowed</code> and <code>action=blocked</code>. High volumes of blocked traffic indicate controls are working, but may highlight a need for user education.</li>
               </ul>
             </div>
             <div>
@@ -83,6 +92,15 @@ export function ShadowItPlaybook() {
                 <li>Query EDR telemetry for process executions running from <code>%AppData%</code>, <code>%Temp%</code>, or USB drives (common for portable apps).</li>
                 <li>Cross-reference executed file hashes against known Shadow IT tools (e.g., NordVPN, WhatsApp Desktop, unauthorized password managers).</li>
                 <li>Verify that EDR Application Control / AppLocker policies are actively blocking known bad hashes rather than just alerting.</li>
+              </ul>
+            </div>
+            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+              <h4 className="font-semibold text-amber-900 mb-2 text-sm flex items-center gap-2">
+                <RefreshCw className="h-4 w-4" /> Reconciliation & Environment Context
+              </h4>
+              <ul className="space-y-2 text-sm text-amber-800 list-disc pl-5">
+                <li><strong>Agent Health Reconciliation:</strong> Export active computer objects from Active Directory/Entra ID and cross-reference them against the EDR console. Devices without a healthy EDR sensor are unmonitored and high-risk for Shadow IT execution.</li>
+                <li><strong>Browser Extensions:</strong> EDRs often miss malicious or unsanctioned browser extensions (e.g., grammar checkers, unauthorized AI summarizers) which can read all page data. Audit browser management policies (Chrome Enterprise/Edge) to ensure extension allowlisting is enforced.</li>
               </ul>
             </div>
             <div>
@@ -117,6 +135,15 @@ export function ShadowItPlaybook() {
                 <li><strong>100% Testing:</strong> Verify tenant settings restrict users from consenting to apps accessing company data on their behalf.</li>
               </ul>
             </div>
+            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+              <h4 className="font-semibold text-amber-900 mb-2 text-sm flex items-center gap-2">
+                <RefreshCw className="h-4 w-4" /> Reconciliation & Environment Context
+              </h4>
+              <ul className="space-y-2 text-sm text-amber-800 list-disc pl-5">
+                <li><strong>TPRM Reconciliation:</strong> Export all Enterprise Apps and OAuth grants from Entra ID and perform a VLOOKUP/join against the official Third-Party Risk Management (TPRM) database. Any app with active tokens that lacks a TPRM vendor profile is unvetted Shadow IT.</li>
+                <li><strong>Delegated vs. Application Permissions:</strong> Ensure the audit differentiates between <em>Delegated</em> permissions (acting as the user) and <em>Application</em> permissions (background service acting on the whole tenant). Application permissions like <code>Mail.Read</code> are significantly higher risk.</li>
+              </ul>
+            </div>
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Microsoft Graph API Query (KQL via Sentinel):</h4>
               <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
@@ -147,6 +174,15 @@ export function ShadowItPlaybook() {
                 <li>Review the CASB Cloud Discovery dashboard. Verify log ingestion from all primary firewalls/SWGs is active and parsing correctly.</li>
                 <li>Audit automated App Control Policies. Ensure apps with a risk score &lt; 4 (out of 10) are automatically tagged as "Unsanctioned".</li>
                 <li>Verify the integration between CASB and EDR (e.g., MDA to MDE integration) to ensure "Unsanctioned" tags automatically propagate to endpoint blocklists.</li>
+              </ul>
+            </div>
+            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+              <h4 className="font-semibold text-amber-900 mb-2 text-sm flex items-center gap-2">
+                <RefreshCw className="h-4 w-4" /> Reconciliation & Environment Context
+              </h4>
+              <ul className="space-y-2 text-sm text-amber-800 list-disc pl-5">
+                <li><strong>CMDB / SAM Reconciliation:</strong> Export the top 100 most-used cloud apps from the CASB Discovery dashboard and cross-reference them against the Configuration Management Database (CMDB) or Software Asset Management (SAM) tool. High-usage apps without formal IT ownership indicate decentralized, unmanaged procurement.</li>
+                <li><strong>Risk Score Overrides:</strong> Audit the CASB for custom risk score overrides. IT teams sometimes manually inflate a vendor's risk score to bypass automated blocking policies without formally remediating the underlying security gaps.</li>
               </ul>
             </div>
             <div>
