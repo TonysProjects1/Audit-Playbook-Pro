@@ -9,6 +9,7 @@ import { Dashboard } from './pages/Dashboard';
 import { EntraIdPlaybook } from './pages/EntraIdPlaybook';
 import { AwsPlaybook } from './pages/AwsPlaybook';
 import { ShadowItPlaybook } from './pages/ShadowItPlaybook';
+import { WindowsPlaybook } from './pages/WindowsPlaybook';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/playbooks/entra-id" element={<EntraIdPlaybook />} />
           <Route path="/playbooks/aws" element={<AwsPlaybook />} />
           <Route path="/playbooks/shadow-it" element={<ShadowItPlaybook />} />
+          <Route path="/playbooks/windows" element={<WindowsPlaybook />} />
           {/* Fallback route for other playbooks */}
           <Route path="*" element={
             <div className="flex flex-col items-center justify-center h-64 text-slate-500">

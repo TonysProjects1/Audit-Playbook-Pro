@@ -1,4 +1,4 @@
-import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database, RefreshCw } from 'lucide-react';
+import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database, RefreshCw, Server } from 'lucide-react';
 
 export function ShadowItPlaybook() {
   return (

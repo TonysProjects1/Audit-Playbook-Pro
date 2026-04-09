@@ -277,6 +277,49 @@ export function EntraIdPlaybook() {
         </div>
       </div>
 
+      {/* Advanced Deep Dives */}
+      <div className="mt-12 space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Advanced Deep Dives</h2>
+        
+        {/* Entra ID Advanced (Shadow Tenants) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <ShieldAlert className="h-6 w-6 text-sky-600" />
+            <h3 className="text-lg font-semibold text-slate-900">Entra ID Advanced (Shadow Tenants & Rogue Devices)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Identify unmanaged Entra ID tenants created by corporate users (Shadow Tenants) and rogue devices bypassing MDM controls.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li>Audit Entra ID Tenant Creation settings to ensure non-administrators are blocked from creating new tenants using their corporate identities.</li>
+                <li>Query Entra ID for devices where <code>isManaged == false</code> or <code>trustType == 'AzureAdRegistered'</code> (BYOD) that have recently accessed corporate resources.</li>
+                <li>Review "Cross-tenant access settings" for unauthorized B2B inbound/outbound syncs that could facilitate data exfiltration to Shadow Tenants.</li>
+              </ul>
+            </div>
+            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+              <h4 className="font-semibold text-amber-900 mb-2 text-sm flex items-center gap-2">
+                <RefreshCw className="h-4 w-4" /> Reconciliation & Environment Context
+              </h4>
+              <ul className="space-y-2 text-sm text-amber-800 list-disc pl-5">
+                <li><strong>Tenant Restriction Reconciliation:</strong> Verify that network proxies (SWG/Firewalls) are actively injecting the <code>Restrict-Access-To-Tenants</code> HTTP header. Without this, users can log into personal/shadow Entra ID tenants from corporate devices and exfiltrate data.</li>
+                <li><strong>MDM Gap Analysis:</strong> Compare Entra ID device objects against the Intune/MDM device inventory. Devices present in Entra ID but missing from MDM are unmanaged endpoints accessing cloud apps, representing a significant Shadow IT hardware risk.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Microsoft Graph API Query (Device Trust):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                # Find unmanaged devices accessing the tenant<br/>
+                GET https://graph.microsoft.com/v1.0/devices?$filter=isManaged eq false and approximateLastSignInDateTime ge 2024-01-01T00:00:00Z<br/>
+                ?$select=displayName,operatingSystem,trustType,isManaged,approximateLastSignInDateTime
+              </code>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* 100% Testing Advised */}
       <div className="mt-8 bg-red-50 border border-red-200 rounded-xl p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
