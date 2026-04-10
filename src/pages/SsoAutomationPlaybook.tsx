@@ -1,0 +1,161 @@
+import { Fingerprint, Network, Key, Database, AlertTriangle, RefreshCw, SplitSquareHorizontal, ShieldCheck } from 'lucide-react';
+
+export function SsoAutomationPlaybook() {
+  return (
+    <div className="space-y-8 pb-12">
+      {/* Header Section */}
+      <div>
+        <div className="flex items-center gap-3 mb-2">
+          <Fingerprint className="h-8 w-8 text-fuchsia-600" />
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">SSO & Identity Coverage Automation</h1>
+        </div>
+        <p className="text-lg text-slate-600 max-w-3xl">
+          Continuous auditing strategies to reconcile Single Sign-On (SSO) coverage across environments. Focuses on leveraging network telemetry, CASB, and IdP APIs to detect local-auth applications and Shadow IT.
+        </p>
+      </div>
+
+      {/* Quick Stats / Risk Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
+          <div className="flex items-center gap-2">
+            <div className="h-3 w-3 rounded-full bg-fuchsia-500"></div>
+            <span className="text-xl font-semibold text-slate-900">Data Reconciliation</span>
+          </div>
+        </div>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vector</div>
+          <div className="text-lg font-medium text-slate-900">Local Auth / Credential Theft</div>
+        </div>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
+          <div className="text-lg font-medium text-slate-900">Splunk, Okta/Entra, SWG</div>
+        </div>
+      </div>
+
+      {/* Deep Dive: Automation Strategies */}
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Continuous Auditing Solutions (100% Coverage)</h2>
+
+        {/* 1. Network Telemetry vs. IdP Reconciliation */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Network className="h-6 w-6 text-rose-600" />
+            <h3 className="text-lg font-semibold text-slate-900">1. Network Telemetry vs. IdP Reconciliation (The "Shadow Auth" Hunt)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Identify active SaaS applications being accessed by employees that are <em>not</em> routed through the corporate Identity Provider (IdP), indicating the use of local usernames/passwords (Shadow Auth).
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>IdP Baseline Extraction:</strong> Run a daily script to extract all configured SAML/OIDC application URLs (Assertion Consumer Service URLs) from the corporate IdPs (e.g., Okta, Entra ID, Ping). Store this as a lookup table in the SIEM.</li>
+                <li><strong>Network Telemetry Ingestion:</strong> Aggregate Secure Web Gateway (SWG) and Firewall logs in the SIEM (e.g., Splunk) to identify the top 1,000 most frequently accessed external SaaS domains.</li>
+                <li><strong>Automated Reconciliation:</strong> Perform a continuous set difference (<code>Active_Network_SaaS - Configured_IdP_Apps</code>). Applications with high active user counts that are missing from the IdP lookup table are flagged as high-risk local-auth apps.</li>
+              </ul>
+            </div>
+            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+              <h4 className="font-semibold text-amber-900 mb-2 text-sm flex items-center gap-2">
+                <RefreshCw className="h-4 w-4" /> Environment Context & Tuning
+              </h4>
+              <ul className="space-y-2 text-sm text-amber-800 list-disc pl-5">
+                <li><strong>Filtering Noise:</strong> Exclude known non-SaaS domains (e.g., CDNs, ad trackers, news sites) using URL categorization tags from the SWG. Focus strictly on categories like <code>Business</code>, <code>Cloud Storage</code>, <code>Collaboration</code>, and <code>Generative AI</code>.</li>
+                <li><strong>B2B / Guest Access:</strong> Employees may be logging into a partner's or client's SaaS instance (e.g., a client's Jira). This will show up as local auth. Establish a workflow to tag and accept these B2B exceptions.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Splunk SPL Query (Network vs. IdP Reconciliation):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                index=proxy sourcetype=zscalernss urlcategory IN ("Business", "Cloud Storage", "Collaboration")<br/>
+                | stats dc(user) as unique_users, count as total_requests by url_domain<br/>
+                | where unique_users &gt; 10 <br/>
+                | lookup sanctioned_idp_apps.csv domain as url_domain OUTPUT is_sso_enabled, app_owner<br/>
+                | where isnull(is_sso_enabled) OR is_sso_enabled="false"<br/>
+                | sort - unique_users
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Password Manager & Credential Vault Analysis */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Key className="h-6 w-6 text-sky-600" />
+            <h3 className="text-lg font-semibold text-slate-900">2. Password Manager Telemetry (Local Auth Detection)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Leverage enterprise password manager telemetry to definitively prove which corporate applications are relying on local credentials instead of SSO.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Vault Analytics:</strong> If the enterprise uses a managed password vault (e.g., 1Password Business, Keeper, CyberArk), ingest the vault metadata logs (NOT the passwords) into the SIEM.</li>
+                <li><strong>Domain Aggregation:</strong> Aggregate the domains where users are saving new credentials. If 50 employees have saved a credential for <code>app.smartsheet.com</code>, it is a definitive indicator that Smartsheet is not fully integrated with SSO.</li>
+                <li><strong>Browser Credential Events:</strong> If using managed browsers (Chrome Enterprise / Edge), ingest events for "Password Saved". Correlate these events with corporate SaaS domains.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Multi-IdP Consolidation (M&A / Legacy Environments) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <SplitSquareHorizontal className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. Multi-IdP Consolidation & Orphaned App Detection</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> In complex environments (e.g., post-M&A) with multiple IdPs (Entra ID, Okta, Ping, legacy ADFS), reconcile application routing to identify apps tied to deprecated or unmonitored identity providers.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Global App Inventory:</strong> Use API scripts to extract the application inventory from <em>every</em> active IdP in the environment.</li>
+                <li><strong>Duplicate Detection:</strong> Identify applications that have active SAML trusts in multiple IdPs (e.g., an app integrated with both Okta and legacy ADFS). This often indicates a stalled migration where legacy, less-secure auth paths remain open.</li>
+                <li><strong>Stale Trust Analysis:</strong> Identify SSO applications in the IdP that have had zero successful authentications in the last 90 days. These stale trusts should be disabled to reduce the attack surface (e.g., preventing SAML certificate abuse).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Python Automation Snippet (Okta Stale App Check):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                import requests, datetime<br/><br/>
+                # Fetch all active apps<br/>
+                apps = requests.get('https://corp.okta.com/api/v1/apps', headers=auth).json()<br/><br/>
+                for app in apps:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;# Query system log for successful logins to this app in last 90 days<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;query = f'eventType eq "user.authentication.sso" and target.id eq "&#123;app["id"]&#125;"'<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;logs = requests.get(f'https://corp.okta.com/api/v1/logs?filter=&#123;query&#125;&since=&#123;ninety_days_ago&#125;', headers=auth).json()<br/><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if len(logs) == 0:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"STALE APP DETECTED: &#123;app['label']&#125; has no logins in 90 days. Recommend disabling SAML trust.")
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. CASB & OAuth Shadow Identity */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <ShieldCheck className="h-6 w-6 text-emerald-600" />
+            <h3 className="text-lg font-semibold text-slate-900">4. CASB & OAuth Shadow Identity Reconciliation</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Reconcile third-party OAuth grants against the official SSO catalog to detect "Shadow Identity" integrations.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>OAuth Extraction:</strong> Extract all active OAuth consent grants from Google Workspace or Microsoft Entra ID.</li>
+                <li><strong>SSO Catalog Comparison:</strong> Compare the publishers of these OAuth apps against the official sanctioned SSO catalog.</li>
+                <li><strong>Risk Flagging:</strong> If an application is not formally integrated via SSO, but 500 users have granted it <code>Files.ReadWrite.All</code> via OAuth, it is functioning as a Shadow IT application using corporate identity as the bypass. Automate the revocation of high-risk scopes for unvetted apps.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}

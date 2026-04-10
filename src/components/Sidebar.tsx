@@ -8,6 +8,8 @@ import {
   FileText, 
   LayoutDashboard,
   EyeOff,
+  Workflow,
+  Fingerprint,
   X
 } from 'lucide-react';
 
@@ -22,6 +24,11 @@ const navigation = [
   { name: 'Zero Trust Architecture', href: '/playbooks/zero-trust', icon: Lock },
   { name: 'Shadow IT & SaaS', href: '/playbooks/shadow-it', icon: EyeOff },
   { name: 'Audit Templates', href: '/templates', icon: FileText },
+];
+
+const automationNavigation = [
+  { name: 'Network Security', href: '/automation/network-security', icon: Workflow },
+  { name: 'SSO & Identity Coverage', href: '/automation/sso-coverage', icon: Fingerprint },
 ];
 
 export function Sidebar({ onClose }: { onClose: () => void }) {
@@ -60,6 +67,38 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
                   <item.icon
                     className={`mr-3 h-5 w-5 flex-shrink-0 ${
                       isActive ? 'text-sky-600' : 'text-slate-400 group-hover:text-slate-500'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {item.name}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <nav className="space-y-1 px-3 mt-8">
+          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-fuchsia-600">
+            Automation Playbooks
+          </div>
+          {automationNavigation.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.href}
+              onClick={onClose}
+              className={({ isActive }) =>
+                `group flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-fuchsia-50 text-fuchsia-700'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <item.icon
+                    className={`mr-3 h-5 w-5 flex-shrink-0 ${
+                      isActive ? 'text-fuchsia-600' : 'text-slate-400 group-hover:text-slate-500'
                     }`}
                     aria-hidden="true"
                   />

@@ -1,4 +1,4 @@
-import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function Dashboard() {
@@ -76,25 +76,67 @@ export function Dashboard() {
         </Link>
 
         {/* Shadow IT Card */}
-        <Link to="/playbooks/shadow-it" className="group block h-full md:col-span-2 lg:col-span-3">
+        <Link to="/playbooks/shadow-it" className="group block h-full">
           <div className="bg-white rounded-xl border border-rose-200 p-6 shadow-sm hover:shadow-md transition-all h-full flex flex-col relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-rose-50 rounded-bl-full -z-10"></div>
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-lg bg-rose-100 flex items-center justify-center text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition-colors">
-                  <EyeOff className="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900">Shadow IT & Unsanctioned SaaS</h3>
-                  <p className="text-sm text-slate-600">Deep-dive testing strategy across SWG, EDR, CASB, and Identity.</p>
-                </div>
+              <div className="h-12 w-12 rounded-lg bg-rose-100 flex items-center justify-center text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                <EyeOff className="h-6 w-6" />
               </div>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
                 Critical Risk
               </span>
             </div>
-            <div className="mt-2 flex items-center text-sm font-medium text-rose-600">
-              View Deep Dive Playbook <ArrowRight className="ml-1 h-4 w-4" />
+            <h3 className="text-lg font-bold text-slate-900 mb-2">Shadow IT & SaaS</h3>
+            <p className="text-sm text-slate-600 flex-1">
+              Deep-dive testing strategy across SWG, EDR, CASB, and Identity.
+            </p>
+            <div className="mt-4 flex items-center text-sm font-medium text-rose-600">
+              View Playbook <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+        
+        {/* Automation Card */}
+        <Link to="/automation/network-security" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-fuchsia-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-fuchsia-500/20 flex items-center justify-center text-fuchsia-400 group-hover:bg-fuchsia-500 group-hover:text-white transition-colors">
+                  <Workflow className="h-6 w-6" />
+                </div>
+              </div>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+                New Playbook
+              </span>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">Network Security Automation</h3>
+            <p className="text-sm text-slate-400 flex-1">100% Population Coverage & Continuous Auditing</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-fuchsia-400 group-hover:text-fuchsia-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* SSO Automation Card */}
+        <Link to="/automation/sso-coverage" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                  <Fingerprint className="h-6 w-6" />
+                </div>
+              </div>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                New Playbook
+              </span>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">SSO & Identity Coverage</h3>
+            <p className="text-sm text-slate-400 flex-1">Reconcile IdP data with network telemetry to detect Shadow Auth.</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-indigo-400 group-hover:text-indigo-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
             </div>
           </div>
         </Link>

@@ -1,0 +1,168 @@
+import { Workflow, ShieldCheck, Code, Globe, Activity, CheckCircle2, AlertTriangle, Server, Database } from 'lucide-react';
+
+export function NetworkAutomationPlaybook() {
+  return (
+    <div className="space-y-8 pb-12">
+      {/* Header Section */}
+      <div>
+        <div className="flex items-center gap-3 mb-2">
+          <Workflow className="h-8 w-8 text-fuchsia-600" />
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Network Security Automation Playbook</h1>
+        </div>
+        <p className="text-lg text-slate-600 max-w-3xl">
+          Continuous auditing strategies for network security. Transitioning from point-in-time sampling to 100% population coverage using API integrations, CSPM, and automated reconciliation for Fortune 100 environments.
+        </p>
+      </div>
+
+      {/* Quick Stats / Risk Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
+          <div className="flex items-center gap-2">
+            <div className="h-3 w-3 rounded-full bg-fuchsia-500"></div>
+            <span className="text-xl font-semibold text-slate-900">Continuous / API-Driven</span>
+          </div>
+        </div>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Population Coverage</div>
+          <div className="text-lg font-medium text-slate-900">100% Automated Testing</div>
+        </div>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
+          <div className="text-lg font-medium text-slate-900">Tufin, CSPM, Tenable, Python</div>
+        </div>
+      </div>
+
+      {/* Deep Dive: Automation Strategies */}
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Continuous Auditing Solutions (100% Coverage)</h2>
+
+        {/* 1. Firewall Rule Lifecycle Automation */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <ShieldCheck className="h-6 w-6 text-rose-600" />
+            <h3 className="text-lg font-semibold text-slate-900">1. Firewall Rule Lifecycle & Policy Violation (Tufin / AlgoSec / FireMon)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Replace manual sampling of 25 firewall rules with a 100% automated daily check of all firewall rules across the global perimeter to detect unauthorized "ANY/ANY" rules or insecure protocols.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>API Extraction:</strong> Run a daily cron job to pull the unified rule base from the Network Security Policy Management (NSPM) tool via REST API.</li>
+                <li><strong>Rule Evaluation:</strong> Script evaluates 100% of rules against the corporate baseline (e.g., Source=ANY, Destination=ANY, Action=ALLOW, Port=22/23/3389).</li>
+                <li><strong>Ticket Generation:</strong> Automatically generate a ServiceNow incident for any rule violating the baseline that lacks an approved exception ID in the rule comment.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Python Automation Snippet (Conceptual API Check):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                import requests<br/><br/>
+                # Fetch all rules from NSPM tool<br/>
+                response = requests.get('https://nspm.corp.local/api/v1/rules', headers=auth_headers)<br/>
+                rules = response.json()<br/><br/>
+                for rule in rules:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if rule['source'] == 'ANY' and rule['destination'] == 'ANY' and rule['action'] == 'ALLOW':<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if not check_servicenow_exception(rule['comment_ticket_id']):<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger_alert(f"CRITICAL: Unauthorized ANY/ANY rule detected: &#123;rule['id']&#125;")
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Cloud Network Security Groups (CSPM) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Globe className="h-6 w-6 text-sky-600" />
+            <h3 className="text-lg font-semibold text-slate-900">2. Cloud Perimeter Exposure (CSPM / Wiz / Prisma Cloud)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure 100% of cloud network perimeters (AWS Security Groups, Azure NSGs, GCP Firewalls) are continuously monitored for public exposure of management ports.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Continuous Scanning:</strong> Leverage CSPM to continuously evaluate cloud configurations against CIS Benchmarks.</li>
+                <li><strong>Auto-Remediation:</strong> Implement serverless functions (e.g., AWS Lambda, Azure Functions) triggered by CSPM alerts to automatically revoke <code>0.0.0.0/0</code> access to ports 22 (SSH) and 3389 (RDP).</li>
+                <li><strong>Audit Verification:</strong> The audit tests the <em>effectiveness of the automation</em> by deploying a test NSG with an open port and verifying the auto-remediation function closes it within 5 minutes.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Azure Resource Graph Query (Continuous Audit):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                Resources<br/>
+                | where type =~ "microsoft.network/networksecuritygroups"<br/>
+                | mv-expand rule = properties.securityRules<br/>
+                | where rule.properties.access == "Allow" and rule.properties.direction == "Inbound"<br/>
+                | where rule.properties.sourceAddressPrefix == "*" or rule.properties.sourceAddressPrefix == "0.0.0.0/0"<br/>
+                | where rule.properties.destinationPortRange in ("22", "3389")<br/>
+                | project name, resourceGroup, subscriptionId, ruleName = rule.name
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Asset Coverage Reconciliation */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Database className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. Asset Coverage Reconciliation (CMDB vs. Scanners)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Achieve 100% certainty that all active network subnets and IP addresses are being actively scanned by the enterprise vulnerability management tool (e.g., Tenable, Qualys).
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Data Ingestion:</strong> Extract all active IP subnets from the core routing tables (via Cisco ACI / BGP route reflectors) or IPAM (InfoBlox).</li>
+                <li><strong>Scanner Reconciliation:</strong> Extract the configured scan zones/ranges from the vulnerability scanner via API.</li>
+                <li><strong>Gap Analysis:</strong> A Python script performs a daily set difference operation (<code>Active_Subnets - Scanned_Subnets</code>) to identify "dark space" on the network that is unmonitored.</li>
+              </ul>
+            </div>
+            <div className="bg-fuchsia-50 p-4 rounded-lg border border-fuchsia-200">
+              <h4 className="font-semibold text-fuchsia-900 mb-2 text-sm flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4" /> Why 100% Coverage Matters
+              </h4>
+              <p className="text-sm text-fuchsia-800">
+                A vulnerability scanner is only as good as its scope. Fortune 100 breaches frequently occur in "forgotten" subnets (e.g., legacy acquisitions, shadow IT labs) that were never added to the scanning schedule. Automating this reconciliation is a mandatory continuous control.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. Microsegmentation & Lateral Movement */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Activity className="h-6 w-6 text-emerald-600" />
+            <h3 className="text-lg font-semibold text-slate-900">4. Microsegmentation & Lateral Movement (Illumio / Guardicore)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Continuously verify that Zero Trust network boundaries are enforced and that lateral movement between critical environments (e.g., Dev to Prod, IT to OT) is blocked.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Policy Enforcement Audit:</strong> Query the microsegmentation controller API to ensure 100% of production workloads are in "Enforcement" mode, not just "Visibility/Build" mode.</li>
+                <li><strong>Flow Log Analysis:</strong> Automate SIEM queries to detect any dropped traffic between explicitly isolated environments (e.g., PCI CDE to Non-PCI). High volumes of dropped traffic indicate active lateral movement attempts or misconfigured applications.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Splunk SPL Query (Network Flow Drops):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+                index=network_flows action=blocked src_environment="Development" dest_environment="Production" <br/>
+                | stats count by src_ip, dest_ip, dest_port <br/>
+                | where count &gt; 100 <br/>
+                | sort - count
+              </code>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
