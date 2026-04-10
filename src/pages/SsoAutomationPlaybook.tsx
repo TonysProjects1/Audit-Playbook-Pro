@@ -44,9 +44,17 @@ export function SsoAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">1. Network Telemetry vs. IdP Reconciliation (The "Shadow Auth" Hunt)</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Identify active SaaS applications being accessed by employees that are <em>not</em> routed through the corporate Identity Provider (IdP), indicating the use of local usernames/passwords (Shadow Auth).
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Identify active SaaS applications being accessed by employees that are <em>not</em> routed through the corporate Identity Provider (IdP), indicating the use of local usernames/passwords (Shadow Auth).
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Correlate egress web traffic (SWG) against the authoritative list of configured SAML/OIDC applications to find high-traffic outliers.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Users will always find the path of least resistance. By comparing actual destination traffic against sanctioned IdP routes, auditors can mathematically identify applications where users are bypassing SSO and creating local credentials.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
@@ -85,9 +93,17 @@ export function SsoAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">2. Password Manager Telemetry (Local Auth Detection)</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Leverage enterprise password manager telemetry to definitively prove which corporate applications are relying on local credentials instead of SSO.
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Leverage enterprise password manager telemetry to definitively prove which corporate applications are relying on local credentials instead of SSO.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Ingest metadata from enterprise password vaults to aggregate the domains where users are actively saving new credentials.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Password managers are the ultimate source of truth for local authentication. If multiple users are saving passwords for a specific corporate domain, it is definitive proof that the application lacks SSO enforcement, bypassing traditional network-based guessing.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
@@ -106,9 +122,17 @@ export function SsoAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">3. Multi-IdP Consolidation & Orphaned App Detection</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> In complex environments (e.g., post-M&A) with multiple IdPs (Entra ID, Okta, Ping, legacy ADFS), reconcile application routing to identify apps tied to deprecated or unmonitored identity providers.
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> In complex environments (e.g., post-M&A) with multiple IdPs (Entra ID, Okta, Ping, legacy ADFS), reconcile application routing to identify apps tied to deprecated or unmonitored identity providers.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Programmatically extract and compare application inventories across all active identity providers, cross-referencing against authentication logs to find stale or duplicate trusts.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Post-M&A environments often leave legacy IdPs running indefinitely. Automating this reconciliation highlights stalled migrations and orphaned applications that retain valid SAML certificates, closing a major backdoor for attackers.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
@@ -141,9 +165,17 @@ export function SsoAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">4. CASB & OAuth Shadow Identity Reconciliation</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Reconcile third-party OAuth grants against the official SSO catalog to detect "Shadow Identity" integrations.
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Reconcile third-party OAuth grants against the official SSO catalog to detect "Shadow Identity" integrations.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Extract all OAuth consent grants from the IdP and reconcile the application publishers against the official TPRM/SSO catalog.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Modern Shadow IT doesn't just bypass the network; it bypasses authentication entirely via OAuth. Reconciling these grants ensures that third-party API access is subjected to the same rigorous vetting as traditional SSO applications.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">

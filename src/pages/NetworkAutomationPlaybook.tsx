@@ -44,9 +44,17 @@ export function NetworkAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">1. Firewall Rule Lifecycle & Policy Violation (Tufin / AlgoSec / FireMon)</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Replace manual sampling of 25 firewall rules with a 100% automated daily check of all firewall rules across the global perimeter to detect unauthorized "ANY/ANY" rules or insecure protocols.
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Replace manual sampling of 25 firewall rules with a 100% automated daily check of all firewall rules across the global perimeter to detect unauthorized "ANY/ANY" rules or insecure protocols.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Transition from sample-based testing to deterministic, API-driven programmatic evaluation of the entire rule base against a defined secure configuration matrix.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Manual sampling of 25-50 rules out of thousands leaves massive blind spots. Programmatic evaluation ensures 100% coverage, eliminating human error and identifying temporary "any/any" rules that were forgotten after troubleshooting.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
@@ -78,9 +86,17 @@ export function NetworkAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">2. Cloud Perimeter Exposure (CSPM / Wiz / Prisma Cloud)</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure 100% of cloud network perimeters (AWS Security Groups, Azure NSGs, GCP Firewalls) are continuously monitored for public exposure of management ports.
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Ensure 100% of cloud network perimeters (AWS Security Groups, Azure NSGs, GCP Firewalls) are continuously monitored for public exposure of management ports.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Utilize Cloud Security Posture Management (CSPM) tools paired with serverless auto-remediation functions to enforce immutable infrastructure principles.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Cloud environments change too rapidly for periodic audits. Event-driven remediation ensures that even if an engineer temporarily opens a port for troubleshooting, the control environment self-heals within minutes, drastically reducing the window of exposure.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
@@ -111,9 +127,17 @@ export function NetworkAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">3. Asset Coverage Reconciliation (CMDB vs. Scanners)</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Achieve 100% certainty that all active network subnets and IP addresses are being actively scanned by the enterprise vulnerability management tool (e.g., Tenable, Qualys).
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Achieve 100% certainty that all active network subnets and IP addresses are being actively scanned by the enterprise vulnerability management tool (e.g., Tenable, Qualys).
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Perform a continuous set-difference operation between the absolute truth of network routing (BGP/IPAM) and the configured scope of the vulnerability scanner.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Scanners only scan what they are told to scan. By reconciling against the actual routing tables, auditors can definitively prove the absence of "dark space" or unmonitored shadow networks, which are prime targets for attackers.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
@@ -140,9 +164,17 @@ export function NetworkAutomationPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">4. Microsegmentation & Lateral Movement (Illumio / Guardicore)</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Continuously verify that Zero Trust network boundaries are enforced and that lateral movement between critical environments (e.g., Dev to Prod, IT to OT) is blocked.
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Continuously verify that Zero Trust network boundaries are enforced and that lateral movement between critical environments (e.g., Dev to Prod, IT to OT) is blocked.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Analyze network flow telemetry and policy enforcement states via API to validate that logical boundaries are actively dropping unauthorized cross-environment traffic.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Traditional VLANs are often porous. By auditing the actual dropped flow logs at the workload level, auditors can prove that Zero Trust policies are functioning as designed, rather than relying on static firewall configurations.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
