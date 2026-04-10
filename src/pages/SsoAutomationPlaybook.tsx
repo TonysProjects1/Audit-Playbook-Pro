@@ -74,7 +74,7 @@ export function SsoAutomationPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Splunk SPL Query (Network vs. IdP Reconciliation):</h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
                 index=proxy sourcetype=zscalernss urlcategory IN ("Business", "Cloud Storage", "Collaboration")<br/>
                 | stats dc(user) as unique_users, count as total_requests by url_domain<br/>
                 | where unique_users &gt; 10 <br/>
@@ -82,6 +82,10 @@ export function SsoAutomationPlaybook() {
                 | where isnull(is_sso_enabled) OR is_sso_enabled="false"<br/>
                 | sort - unique_users
               </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> This query aggregates web proxy logs to find the most visited domains, then performs a `lookup` against a static CSV of approved SSO apps. It filters out domains that are either not in the list or explicitly marked as not having SSO enabled, bubbling up the highest-risk Shadow Auth targets.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes Secure Web Gateway logs (e.g., Zscaler, Netskope) are fully ingested into Splunk with SSL inspection enabled (otherwise the exact domain/URL path is invisible). Crucially, it assumes the Identity/IAM team maintains an accurate, machine-readable export of sanctioned apps (`sanctioned_idp_apps.csv`) that is regularly updated in Splunk.
+              </div>
             </div>
           </div>
         </div>
@@ -143,7 +147,7 @@ export function SsoAutomationPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Python Automation Snippet (Okta Stale App Check):</h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
                 import requests, datetime<br/><br/>
                 # Fetch all active apps<br/>
                 apps = requests.get('https://corp.okta.com/api/v1/apps', headers=auth).json()<br/><br/>
@@ -154,6 +158,10 @@ export function SsoAutomationPlaybook() {
                 &nbsp;&nbsp;&nbsp;&nbsp;if len(logs) == 0:<br/>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"STALE APP DETECTED: &#123;app['label']&#125; has no logins in 90 days. Recommend disabling SAML trust.")
               </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> The script fetches the list of all configured applications from the Okta API, then iterates through each app ID to query the Okta System Log for successful SSO authentication events over the last 90 days. Apps with zero hits are flagged for deprecation.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes Okta API rate limits are handled gracefully (pagination and backoff logic are omitted here for brevity). Assumes 90 days of log retention is available natively via the API (Okta standard is 90 days, but if a longer lookback is required, this query would need to be run against the SIEM instead of the Okta API).
+              </div>
             </div>
           </div>
         </div>

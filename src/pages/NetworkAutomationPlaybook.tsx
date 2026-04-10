@@ -65,7 +65,7 @@ export function NetworkAutomationPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Python Automation Snippet (Conceptual API Check):</h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
                 import requests<br/><br/>
                 # Fetch all rules from NSPM tool<br/>
                 response = requests.get('https://nspm.corp.local/api/v1/rules', headers=auth_headers)<br/>
@@ -75,6 +75,10 @@ export function NetworkAutomationPlaybook() {
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if not check_servicenow_exception(rule['comment_ticket_id']):<br/>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger_alert(f"CRITICAL: Unauthorized ANY/ANY rule detected: &#123;rule['id']&#125;")
               </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> This script acts as a middleware client, authenticating to the NSPM API, pulling the normalized rule base across all vendor firewalls, and iterating through each rule to flag overly permissive configurations missing a valid exception ticket.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes a centralized NSPM tool (like Tufin or AlgoSec) is fully deployed and successfully ingesting configs from all underlying firewalls (Palo Alto, Check Point, etc.). Also assumes exception tracking is standardized (e.g., engineers consistently put ServiceNow ticket IDs in the rule comments).
+              </div>
             </div>
           </div>
         </div>
@@ -107,7 +111,7 @@ export function NetworkAutomationPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Azure Resource Graph Query (Continuous Audit):</h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
                 Resources<br/>
                 | where type =~ "microsoft.network/networksecuritygroups"<br/>
                 | mv-expand rule = properties.securityRules<br/>
@@ -116,6 +120,10 @@ export function NetworkAutomationPlaybook() {
                 | where rule.properties.destinationPortRange in ("22", "3389")<br/>
                 | project name, resourceGroup, subscriptionId, ruleName = rule.name
               </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> ARG queries the Azure control plane directly across all subscriptions in a tenant, filtering for Network Security Groups (NSGs) that have inbound allow rules from the internet (`0.0.0.0/0`) on management ports (22, 3389).<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes the auditor or service principal running the query has at least `Reader` access at the Root Management Group level to see all subscriptions. Assumes standard port numbers are used (if engineers obfuscate SSH to port 2222, this specific query would miss it, requiring deeper CSPM inspection).
+              </div>
             </div>
           </div>
         </div>
@@ -184,12 +192,16 @@ export function NetworkAutomationPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Splunk SPL Query (Network Flow Drops):</h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
                 index=network_flows action=blocked src_environment="Development" dest_environment="Production" <br/>
                 | stats count by src_ip, dest_ip, dest_port <br/>
                 | where count &gt; 100 <br/>
                 | sort - count
               </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> This query searches the SIEM for network flow logs where the action was explicitly `blocked` by the microsegmentation tool, grouping them by source and destination to find high-volume lateral movement attempts across environment boundaries.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes flow logs from the microsegmentation platform (e.g., Illumio, Guardicore) are actively forwarded to Splunk. Crucially, it assumes asset tagging/labeling (e.g., `src_environment="Development"`) is accurate, consistently applied in the telemetry, and parsed correctly by Splunk.
+              </div>
             </div>
           </div>
         </div>
