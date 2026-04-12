@@ -1,4 +1,4 @@
-import { Server, ShieldAlert, CheckCircle2, RefreshCw, Target, BookOpen, ExternalLink } from 'lucide-react';
+import { Server, ShieldAlert, CheckCircle2, RefreshCw, Target, BookOpen, ExternalLink, Key, Network, FileCode, Activity } from 'lucide-react';
 
 export function WindowsPlaybook() {
   return (
@@ -10,17 +10,17 @@ export function WindowsPlaybook() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Windows Server & Active Directory Playbook</h1>
         </div>
         <p className="text-lg text-slate-600 max-w-3xl">
-          Deep-dive audit procedures for on-premises Windows Server infrastructure and Active Directory Domain Services (AD DS). Focuses on privilege escalation paths, rogue infrastructure, and legacy protocol risks.
+          Deep-dive continuous auditing procedures for on-premises Windows Server infrastructure and Active Directory Domain Services (AD DS). Focuses on programmatic detection of privilege escalation paths, AD CS vulnerabilities, and legacy protocol risks.
         </p>
       </div>
 
       {/* Quick Stats / Risk Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
+          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
           <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-full bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-900">High / Critical</span>
+            <div className="h-3 w-3 rounded-full bg-slate-600"></div>
+            <span className="text-xl font-semibold text-slate-900">API & Telemetry Driven</span>
           </div>
         </div>
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
@@ -28,14 +28,14 @@ export function WindowsPlaybook() {
           <div className="text-lg font-medium text-slate-900">Lateral Movement, Kerberoasting</div>
         </div>
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Audit Focus</div>
-          <div className="text-lg font-medium text-slate-900">Shadow Admins, Legacy Protocols</div>
+          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
+          <div className="text-lg font-medium text-slate-900">PowerShell, Splunk, AD CS</div>
         </div>
       </div>
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Technical Testing Strategies</h2>
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Continuous Auditing Solutions (100% Coverage)</h2>
 
         {/* 1. On-Premises Active Directory */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
@@ -44,9 +44,17 @@ export function WindowsPlaybook() {
             <h3 className="text-lg font-semibold text-slate-900">1. Active Directory (Shadow Admins & Infrastructure)</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Detect unauthorized privilege escalation paths ("Shadow Admins"), rogue infrastructure, and unmanaged devices joined to the legacy domain.
-            </p>
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Detect unauthorized privilege escalation paths ("Shadow Admins"), rogue infrastructure, and unmanaged devices joined to the legacy domain.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Programmatically extract domain ACLs and object attributes to identify hidden privilege escalation paths, moving beyond standard group membership checks (like "Domain Admins").
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Advanced attackers don't add themselves to the Domain Admins group; they grant themselves stealthy rights like <code>WriteDacl</code> or <code>DCSync</code>. Automated ACL analysis catches these backdoors that manual group reviews miss.
+              </p>
+            </div>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
@@ -66,12 +74,104 @@ export function WindowsPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">PowerShell Query (Active Directory Module):</h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
                 # Check Machine Account Quota (Should be 0)<br/>
                 Get-ADObject -Identity (Get-ADDomain).DistinguishedName -Properties ms-DS-MachineAccountQuota<br/><br/>
                 # Find users with SPNs (Potential Shadow Infrastructure)<br/>
                 Get-ADUser -Filter &#123;ServicePrincipalNames -like "*"&#125; -Properties ServicePrincipalNames | Select-Object Name, ServicePrincipalNames
               </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> The script queries the domain root for the <code>ms-DS-MachineAccountQuota</code> attribute (which allows standard users to add up to 10 machines to the domain by default) and extracts all user accounts with Service Principal Names (SPNs) which are vulnerable to Kerberoasting.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes the auditor has a standard domain user account (read access to AD is usually sufficient for these queries) and the ActiveDirectory PowerShell module is available on the jump host.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. AD CS Vulnerabilities */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Key className="h-6 w-6 text-sky-600" />
+            <h3 className="text-lg font-semibold text-slate-900">2. Active Directory Certificate Services (AD CS) Misconfigurations</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Continuously monitor AD CS certificate templates for misconfigurations that allow low-privileged users to request certificates for highly privileged accounts (e.g., ESC1, ESC8).
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Automate the extraction of certificate template ACLs and enrollment flags (e.g., <code>Enrollee Supplies Subject</code>, <code>Client Authentication</code> EKU) to flag vulnerable configurations.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> AD CS is notoriously complex. A single misconfigured template can lead to instant Domain Admin compromise. Continuous monitoring prevents administrators from temporarily opening a template for troubleshooting and forgetting to secure it.
+              </p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Template Extraction:</strong> Query the AD Configuration partition to extract all published certificate templates.</li>
+                <li><strong>Vulnerability Evaluation:</strong> Check if the template allows <code>Client Authentication</code> AND has the <code>CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</code> flag enabled, while allowing standard Domain Users to enroll.</li>
+                <li><strong>Alerting:</strong> Trigger a critical alert if an ESC1-vulnerable template is published to an active Enterprise CA.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">PowerShell Query (Conceptual ESC1 Check):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                $ConfigNC = (Get-ADRootDSE).ConfigurationNamingContext<br/>
+                $Templates = Get-ADObject -SearchBase "CN=Certificate Templates,CN=Public Key Services,CN=Services,$ConfigNC" -Filter * -Properties mspki-certificate-name-flag, pKIExtendedKeyUsage<br/><br/>
+                foreach ($Template in $Templates) &#123;<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if (($Template.'mspki-certificate-name-flag' -band 1) -and ($Template.pKIExtendedKeyUsage -contains "1.3.6.1.5.5.7.3.2")) &#123;<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Write-Host "VULNERABLE TEMPLATE (ESC1): $($Template.Name)" -ForegroundColor Red<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&#125;<br/>
+                &#125;
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> This script queries the AD configuration partition for certificate templates, checking if the template allows client authentication (OID `1.3.6.1.5.5.7.3.2`) AND allows the requester to specify the Subject Alternative Name (SAN) via the bitwise flag check.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes an Enterprise CA is deployed and integrated with Active Directory. Assumes the auditor has read access to the Configuration Naming Context (standard for authenticated users).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Legacy Protocol Telemetry */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Activity className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. Legacy Protocol Telemetry (Insecure LDAP & NTLMv1)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Definitively prove that legacy, easily relayable protocols (NTLMv1, Cleartext LDAP) are eradicated from the network.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Instead of just checking registry keys or GPO settings, analyze Domain Controller security event logs in the SIEM to detect actual legacy authentication attempts.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> GPOs can fail to apply, or exceptions might be made locally. Analyzing the actual telemetry proves 100% eradication and identifies the exact legacy appliances (e.g., old printers, NAS) still attempting insecure auth.
+              </p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Log Aggregation:</strong> Ensure Domain Controllers are forwarding Directory Service Access and LDAP Interface events to the SIEM.</li>
+                <li><strong>Event Correlation:</strong> Search for Event ID 2889 (Insecure LDAP Bind) and Event ID 4624 with NTLMv1 specified.</li>
+                <li><strong>Reconciliation:</strong> Aggregate the source IPs of the offending clients and cross-reference with the CMDB to identify the system owners for remediation.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Splunk SPL Query (Insecure LDAP Detection):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                index=windows sourcetype=wineventlog:security EventCode=2889<br/>
+                | stats count min(_time) as first_seen max(_time) as last_seen by Client_IP, Account_Name<br/>
+                | eval first_seen=strftime(first_seen, "%Y-%m-%d %H:%M:%S")<br/>
+                | eval last_seen=strftime(last_seen, "%Y-%m-%d %H:%M:%S")<br/>
+                | sort - count
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> Searches DC event logs for Event ID 2889, which triggers when a client performs an LDAP bind without signing or encryption. Aggregates by client IP and Account Name to create a prioritized remediation hit list.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes Domain Controllers have the "LDAP Interface Events" diagnostic logging level increased to at least 2 (Basic) in the registry, and that these logs are actively forwarded to Splunk.
+              </div>
             </div>
           </div>
         </div>

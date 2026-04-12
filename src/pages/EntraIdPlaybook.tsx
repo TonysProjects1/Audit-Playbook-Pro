@@ -10,174 +10,201 @@ export function EntraIdPlaybook() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Entra ID (Azure AD) Audit Playbook</h1>
         </div>
         <p className="text-lg text-slate-600 max-w-3xl">
-          Comprehensive audit procedures for Microsoft Entra ID. Focuses on identity and access management, privileged role administration, and conditional access policies for Fortune 100 enterprise environments.
+          Deep-dive continuous auditing procedures for Microsoft Entra ID (Azure AD). Focuses on programmatic detection of privileged role abuse, Conditional Access bypasses, and Service Principal vulnerabilities.
         </p>
       </div>
 
       {/* Quick Stats / Risk Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
+          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
           <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-full bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-900">High / Critical</span>
+            <div className="h-3 w-3 rounded-full bg-slate-600"></div>
+            <span className="text-xl font-semibold text-slate-900">API & Telemetry Driven</span>
           </div>
         </div>
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Frameworks</div>
-          <div className="text-lg font-medium text-slate-900">SOX ITGC, NIST CSF, SOC 2</div>
+          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
+          <div className="text-lg font-medium text-slate-900">Token Theft, App Consent Phishing</div>
         </div>
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Audit Frequency</div>
-          <div className="text-lg font-medium text-slate-900">Annual / Continuous</div>
+          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
+          <div className="text-lg font-medium text-slate-900">Graph API, KQL, Sentinel</div>
         </div>
       </div>
 
-      {/* Audit Objectives */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="border-b border-slate-200 bg-slate-50 px-6 py-4">
-          <h2 className="text-lg font-semibold text-slate-900">Key Audit Objectives</h2>
-        </div>
-        <div className="p-6">
-          <ul className="space-y-4">
-            <li className="flex gap-3">
-              <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900">Authentication & Access Control:</strong>
-                <span className="text-slate-600 ml-2">Ensure robust authentication mechanisms (MFA, Passwordless) are enforced across all user types, especially privileged accounts.</span>
-              </div>
-            </li>
-            <li className="flex gap-3">
-              <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900">Privileged Identity Management (PIM):</strong>
-                <span className="text-slate-600 ml-2">Validate that administrative roles are assigned using Just-In-Time (JIT) access and require approval/MFA for activation.</span>
-              </div>
-            </li>
-            <li className="flex gap-3">
-              <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900">App Registrations & Enterprise Apps:</strong>
-                <span className="text-slate-600 ml-2">Review service principals, API permissions (especially application permissions), and credential lifecycles to prevent lateral movement.</span>
-              </div>
-            </li>
-            <li className="flex gap-3">
-              <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900">Conditional Access Policies:</strong>
-                <span className="text-slate-600 ml-2">Evaluate policy design for gaps (e.g., exclusions, legacy authentication, unmanaged device access).</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
+      {/* Deep Dive: Testing Strategy */}
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Continuous Auditing Solutions (100% Coverage)</h2>
 
-      {/* Technical Audit Procedures Data Grid */}
-      <div>
-        <h2 className="text-xl font-bold text-slate-900 mb-4">Technical Audit Procedures</h2>
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          
-          {/* Grid Header */}
-          <div className="grid grid-cols-12 gap-4 p-4 border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            <div className="col-span-3">Control Area</div>
-            <div className="col-span-4">Audit Procedure</div>
-            <div className="col-span-3">PowerShell / Graph API Query</div>
-            <div className="col-span-2">Risk Level</div>
+        {/* 1. Privileged Identity Management (PIM) */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <ShieldAlert className="h-6 w-6 text-sky-600" />
+            <h3 className="text-lg font-semibold text-slate-900">1. Privileged Identity Management (PIM) & Role Assignments</h3>
           </div>
-
-          {/* Grid Rows */}
-          <div className="divide-y divide-slate-200">
-            
-            {/* Row 1 */}
-            <div className="grid grid-cols-12 gap-4 p-4 hover:bg-slate-50 transition-colors">
-              <div className="col-span-3 font-medium text-slate-900">Conditional Access (CA)</div>
-              <div className="col-span-4 text-sm text-slate-600">
-                Review CA policies to ensure MFA is required for all administrators. Check for overly broad exclusions (e.g., "Break Glass" accounts without monitoring).
-              </div>
-              <div className="col-span-3">
-                <code className="block p-2 bg-slate-100 rounded text-xs font-mono text-slate-800 break-all">
-                  Get-AzureADMSConditionalAccessPolicy
-                </code>
-              </div>
-              <div className="col-span-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                  Critical
-                </span>
+          <div className="p-6 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Ensure 100% of highly privileged roles (e.g., Global Admin, Security Admin) are managed via PIM with active MFA and justification requirements, and detect any permanent (standing) assignments.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Programmatically extract all role assignments via Microsoft Graph API and cross-reference against the PIM eligible assignments list to find permanent or "Shadow" admins.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Manual review of the Entra ID portal is prone to missing nested group assignments or newly created custom roles. API extraction ensures every single assignment is evaluated against the PIM baseline.
+              </p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Role Extraction:</strong> Query the Graph API for all active directory role assignments.</li>
+                <li><strong>PIM Reconciliation:</strong> Compare active assignments against PIM eligibility schedules. Any active assignment without a corresponding PIM schedule is a permanent standing privilege.</li>
+                <li><strong>Alerting:</strong> Trigger an alert for any standing assignment to a Tier 0 role (Global Admin, Privileged Role Admin).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Microsoft Graph API Query (Role Assignments):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Fetch all active role assignments<br/>
+                GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?$expand=principal,roleDefinition<br/><br/>
+                # Fetch PIM eligible assignments<br/>
+                GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleEligibilitySchedules
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> These endpoints extract the actual active role assignments and the PIM eligibility schedules. By diffing the two datasets, auditors can mathematically prove which users have bypassed PIM to obtain standing privileges.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes the auditor's service principal or account has <code>RoleManagement.Read.Directory</code> permissions. Assumes Entra ID P2 licenses are deployed for PIM functionality.
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Row 2 */}
-            <div className="grid grid-cols-12 gap-4 p-4 hover:bg-slate-50 transition-colors">
-              <div className="col-span-3 font-medium text-slate-900">Legacy Authentication</div>
-              <div className="col-span-4 text-sm text-slate-600">
-                Verify that legacy authentication protocols (POP, IMAP, SMTP Auth) are blocked tenant-wide to prevent password spray attacks.
-              </div>
-              <div className="col-span-3">
-                <code className="block p-2 bg-slate-100 rounded text-xs font-mono text-slate-800 break-all">
-                  Get-AzureADMSConditionalAccessPolicy | Where-Object &#123;$_.Conditions.ClientAppTypes -contains 'ExchangeActiveSync' -or $_.Conditions.ClientAppTypes -contains 'Other'&#125;
-                </code>
-              </div>
-              <div className="col-span-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                  Critical
-                </span>
+        {/* 2. Conditional Access & Legacy Auth */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Shield className="h-6 w-6 text-emerald-600" />
+            <h3 className="text-lg font-semibold text-slate-900">2. Conditional Access & Legacy Authentication Telemetry</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Continuously verify that Conditional Access (CA) policies are actively blocking legacy authentication and enforcing MFA, without overly broad exclusions.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Analyze Entra ID Sign-in logs via KQL in Microsoft Sentinel to detect any successful authentications using legacy protocols or bypassing CA policies due to exclusions.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Reviewing CA policy configuration is theoretical; analyzing the actual sign-in telemetry proves whether the policies are effectively blocking threats in reality and highlights misconfigured exclusions.
+              </p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Log Aggregation:</strong> Ensure Entra ID Sign-in logs are forwarded to a Log Analytics Workspace / Microsoft Sentinel.</li>
+                <li><strong>Event Correlation:</strong> Query for successful sign-ins where the <code>clientAppUsed</code> indicates a legacy protocol (e.g., IMAP, POP, Exchange ActiveSync).</li>
+                <li><strong>Exclusion Analysis:</strong> Query for sign-ins where CA policies were "Not Applied" to identify active exclusions and verify they match approved break-glass accounts.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">KQL Query (Microsoft Sentinel - Legacy Auth Success):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                SigninLogs<br/>
+                | where ResultType == 0 // Success<br/>
+                | where ClientAppUsed in ("Exchange ActiveSync", "IMAP4", "POP3", "SMTP", "Other clients")<br/>
+                | summarize Count=count(), Latest=max(TimeGenerated) by UserPrincipalName, ClientAppUsed, IPAddress<br/>
+                | sort by Count desc
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> This Kusto Query Language (KQL) script searches the SigninLogs table for successful authentications utilizing legacy protocols that do not support modern MFA. Any results indicate a failure or bypass in the tenant's Conditional Access baseline.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes Entra ID diagnostic settings are configured to send SigninLogs to a Log Analytics Workspace.
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Row 3 */}
-            <div className="grid grid-cols-12 gap-4 p-4 hover:bg-slate-50 transition-colors">
-              <div className="col-span-3 font-medium text-slate-900">Privileged Identity Management</div>
-              <div className="col-span-4 text-sm text-slate-600">
-                Confirm Global Admin, Privileged Role Admin, and Security Admin roles require PIM activation with justification and MFA. Ensure permanent assignments are minimized.
-              </div>
-              <div className="col-span-3">
-                <code className="block p-2 bg-slate-100 rounded text-xs font-mono text-slate-800 break-all">
-                  Get-AzureADMSPrivilegeRoleAssignment
-                </code>
-              </div>
-              <div className="col-span-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                  High
-                </span>
+        {/* 3. App Registrations & Service Principals */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Target className="h-6 w-6 text-rose-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. App Registrations & Service Principal Abuse</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Detect over-privileged App Registrations and Enterprise Applications (e.g., those with <code>RoleManagement.ReadWrite.Directory</code>) and monitor for credential/secret modifications.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Automate the extraction of all service principals and their assigned Microsoft Graph application permissions, flagging any that hold Tier 0 equivalent rights.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Attackers use service principals for persistence because they bypass MFA and are rarely monitored. Automated permission auditing is the only way to track thousands of apps in a large tenant and prevent lateral movement.
+              </p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Extraction:</strong> Query the Graph API for all service principals and their <code>appRoleAssignments</code>.</li>
+                <li><strong>Risk Scoring:</strong> Cross-reference the assigned roles against a list of critical Graph API permissions (e.g., <code>AppRoleAssignment.ReadWrite.All</code>, <code>Directory.ReadWrite.All</code>).</li>
+                <li><strong>Credential Audit:</strong> Check the <code>keyCredentials</code> and <code>passwordCredentials</code> arrays for secrets nearing expiration or newly added secrets (potential backdoor).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">PowerShell Snippet (High-Privilege App Detection):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Using Microsoft.Graph module<br/>
+                $CriticalRoles = @("RoleManagement.ReadWrite.Directory", "AppRoleAssignment.ReadWrite.All")<br/>
+                $ServicePrincipals = Get-MgServicePrincipal -Property Id, DisplayName, AppRoles<br/><br/>
+                foreach ($sp in $ServicePrincipals) &#123;<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;$assignments = Get-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $sp.Id<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;# Logic to match $assignments against $CriticalRoles and flag the SP<br/>
+                &#125;
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> Iterates through all Service Principals in the tenant and retrieves their App Role Assignments. It flags any application that has been granted permissions capable of modifying the directory or assigning roles, which are Tier 0 equivalent privileges.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes the auditor has <code>Application.Read.All</code> permissions. In a Fortune 100, this script must handle pagination gracefully due to the massive volume of service principals.
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Row 4 */}
-            <div className="grid grid-cols-12 gap-4 p-4 hover:bg-slate-50 transition-colors">
-              <div className="col-span-3 font-medium text-slate-900">App Registrations & Secrets</div>
-              <div className="col-span-4 text-sm text-slate-600">
-                Identify applications with highly privileged API permissions (e.g., RoleManagement.ReadWrite.Directory). Verify secret/certificate expiration dates and rotation practices.
-              </div>
-              <div className="col-span-3">
-                <code className="block p-2 bg-slate-100 rounded text-xs font-mono text-slate-800 break-all">
-                  Get-AzureADApplication | Select-Object DisplayName, PasswordCredentials, KeyCredentials
-                </code>
-              </div>
-              <div className="col-span-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                  High
-                </span>
+        {/* 4. Shadow Tenants & Rogue Devices */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <MonitorSmartphone className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">4. Shadow Tenants & Rogue Devices</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Identify unmanaged Entra ID tenants created by corporate users (Shadow Tenants) and rogue devices bypassing MDM controls.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Compare Entra ID device objects against the Intune/MDM device inventory and analyze network proxy logs for <code>Restrict-Access-To-Tenants</code> header absence.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Users may create free Entra ID tenants to bypass corporate policies or exfiltrate data. Reconciling device trust and enforcing tenant restrictions at the network layer prevents corporate identities from being used in unauthorized tenants.
+              </p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic & Test Steps:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Device Extraction:</strong> Query Entra ID for devices where <code>isManaged == false</code> or <code>trustType == 'AzureAdRegistered'</code> (BYOD) that have recently accessed corporate resources.</li>
+                <li><strong>MDM Gap Analysis:</strong> Compare Entra ID device objects against the Intune/MDM device inventory. Devices present in Entra ID but missing from MDM are unmanaged endpoints.</li>
+                <li><strong>Tenant Restriction Check:</strong> Verify that network proxies (SWG/Firewalls) are actively injecting the <code>Restrict-Access-To-Tenants</code> HTTP header.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Microsoft Graph API Query (Device Trust):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Find unmanaged devices accessing the tenant<br/>
+                GET https://graph.microsoft.com/v1.0/devices?$filter=isManaged eq false and approximateLastSignInDateTime ge 2024-01-01T00:00:00Z<br/>
+                &$select=displayName,operatingSystem,trustType,isManaged,approximateLastSignInDateTime
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> This Graph API call filters the device directory for endpoints that are not managed by MDM (<code>isManaged eq false</code>) but have a recent sign-in timestamp, indicating active rogue devices accessing corporate cloud resources.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes Intune or a third-party MDM is integrated with Entra ID for device compliance state syncing.
               </div>
             </div>
-
-            {/* Row 5 */}
-            <div className="grid grid-cols-12 gap-4 p-4 hover:bg-slate-50 transition-colors">
-              <div className="col-span-3 font-medium text-slate-900">Guest User Lifecycle (B2B)</div>
-              <div className="col-span-4 text-sm text-slate-600">
-                Review external collaboration settings. Ensure guest users are subject to access reviews and inactive guests are automatically removed.
-              </div>
-              <div className="col-span-3">
-                <code className="block p-2 bg-slate-100 rounded text-xs font-mono text-slate-800 break-all">
-                  Get-AzureADUser -Filter "UserType eq 'Guest'"
-                </code>
-              </div>
-              <div className="col-span-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                  Medium
-                </span>
-              </div>
-            </div>
-
           </div>
         </div>
       </div>
@@ -277,51 +304,8 @@ export function EntraIdPlaybook() {
         </div>
       </div>
 
-      {/* Advanced Deep Dives */}
-      <div className="mt-12 space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Advanced Deep Dives</h2>
-        
-        {/* Entra ID Advanced (Shadow Tenants) */}
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
-            <ShieldAlert className="h-6 w-6 text-sky-600" />
-            <h3 className="text-lg font-semibold text-slate-900">Entra ID Advanced (Shadow Tenants & Rogue Devices)</h3>
-          </div>
-          <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Identify unmanaged Entra ID tenants created by corporate users (Shadow Tenants) and rogue devices bypassing MDM controls.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
-              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li>Audit Entra ID Tenant Creation settings to ensure non-administrators are blocked from creating new tenants using their corporate identities.</li>
-                <li>Query Entra ID for devices where <code>isManaged == false</code> or <code>trustType == 'AzureAdRegistered'</code> (BYOD) that have recently accessed corporate resources.</li>
-                <li>Review "Cross-tenant access settings" for unauthorized B2B inbound/outbound syncs that could facilitate data exfiltration to Shadow Tenants.</li>
-              </ul>
-            </div>
-            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
-              <h4 className="font-semibold text-amber-900 mb-2 text-sm flex items-center gap-2">
-                <RefreshCw className="h-4 w-4" /> Reconciliation & Environment Context
-              </h4>
-              <ul className="space-y-2 text-sm text-amber-800 list-disc pl-5">
-                <li><strong>Tenant Restriction Reconciliation:</strong> Verify that network proxies (SWG/Firewalls) are actively injecting the <code>Restrict-Access-To-Tenants</code> HTTP header. Without this, users can log into personal/shadow Entra ID tenants from corporate devices and exfiltrate data.</li>
-                <li><strong>MDM Gap Analysis:</strong> Compare Entra ID device objects against the Intune/MDM device inventory. Devices present in Entra ID but missing from MDM are unmanaged endpoints accessing cloud apps, representing a significant Shadow IT hardware risk.</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Microsoft Graph API Query (Device Trust):</h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all">
-                # Find unmanaged devices accessing the tenant<br/>
-                GET https://graph.microsoft.com/v1.0/devices?$filter=isManaged eq false and approximateLastSignInDateTime ge 2024-01-01T00:00:00Z<br/>
-                ?$select=displayName,operatingSystem,trustType,isManaged,approximateLastSignInDateTime
-              </code>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* 100% Testing Advised */}
-      <div className="mt-8 bg-red-50 border border-red-200 rounded-xl p-6 shadow-sm">
+      <div className="mt-12 bg-red-50 border border-red-200 rounded-xl p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
           <Target className="h-6 w-6 text-red-600" />
           <h3 className="text-xl font-bold text-red-900">Areas Requiring 100% Population Testing</h3>
