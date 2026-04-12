@@ -1,4 +1,4 @@
-import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database, RefreshCw, Server } from 'lucide-react';
+import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database, RefreshCw, Server, Info, FileText, Download } from 'lucide-react';
 
 export function ShadowItPlaybook() {
   return (
@@ -30,6 +30,30 @@ export function ShadowItPlaybook() {
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
           <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
           <div className="text-lg font-medium text-slate-900">100% Log Analytics / Query Based</div>
+        </div>
+      </div>
+
+      {/* Platform Overview */}
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm">
+        <div className="flex items-center gap-3 mb-4">
+          <Info className="h-6 w-6 text-slate-600" />
+          <h2 className="text-xl font-bold text-slate-900">Platform Overview: Shadow IT</h2>
+        </div>
+        <div className="space-y-4 text-sm text-slate-700">
+          <p>
+            <strong>What it is:</strong> Shadow IT refers to IT systems, devices, software, applications, and services used without explicit IT department approval.
+          </p>
+          <p>
+            <strong>Auditor Context:</strong> The explosion of SaaS and Generative AI has made Shadow IT the primary vector for accidental data leakage. Traditional network perimeters cannot stop a user from uploading sensitive data to a personal Dropbox or pasting source code into an unsanctioned AI tool.
+          </p>
+          <p>
+            <strong>Common Risks:</strong>
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Data Exfiltration:</strong> Sensitive data uploaded to unmanaged cloud storage.</li>
+            <li><strong>OAuth Abuse:</strong> Users granting malicious or overly permissive third-party apps access to their corporate email or files.</li>
+            <li><strong>Compliance Violations:</strong> Regulated data (PII, PHI) stored in systems that lack required security controls or data processing agreements.</li>
+          </ul>
         </div>
       </div>
 
@@ -218,6 +242,37 @@ export function ShadowItPlaybook() {
             <p className="text-slate-300 text-sm">
               Disable user consent for enterprise applications. Implement an Admin Consent Workflow where users can request access to an OAuth app, triggering a ServiceNow ticket for InfoSec to review the app's requested permissions before approval.
             </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Reporting & Open-Source Tools */}
+      <div className="mt-12 space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Reporting & Open-Source Tools</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
+                <FileText className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900">Native Platform Reports</h3>
+            </div>
+            <ul className="space-y-3 text-sm text-slate-700">
+              <li><strong>Microsoft Defender for Cloud Apps (MDA):</strong> The Cloud Discovery dashboard provides a comprehensive view of Shadow IT usage, categorized by risk score.</li>
+              <li><strong>Zscaler Shadow IT Report:</strong> Native reporting within ZIA that highlights unsanctioned application usage and data uploaded.</li>
+            </ul>
+          </div>
+          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+                <Download className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900">Open-Source & Free Tools</h3>
+            </div>
+            <ul className="space-y-3 text-sm text-slate-700">
+              <li><strong>ROADtools:</strong> Useful for extracting and analyzing OAuth applications in Entra ID to identify Shadow Identity.</li>
+              <li><strong>Splunk (Free Tier):</strong> Can be used to ingest SWG logs and run the SPL queries provided in this playbook for organizations without a commercial SIEM.</li>
+            </ul>
           </div>
         </div>
       </div>

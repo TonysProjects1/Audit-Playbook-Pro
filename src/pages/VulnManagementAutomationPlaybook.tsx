@@ -93,10 +93,10 @@ export function VulnManagementAutomationPlaybook() {
                 overdue_vulns = tenable.exports.vulns(severity='critical', first_found='&lt;30d')<br/><br/>
                 # 2. Check Jira for exceptions<br/>
                 for vuln in overdue_vulns:<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;jql = f'project = SEC_EXC AND status = Approved AND "CVE" ~ "{vuln.cve}" AND "Asset" ~ "{vuln.asset}"'<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;jql = f'project = SEC_EXC AND status = Approved AND "CVE" ~ "&#123;vuln.cve&#125;" AND "Asset" ~ "&#123;vuln.asset&#125;"'<br/>
                 &nbsp;&nbsp;&nbsp;&nbsp;tickets = jira.search_issues(jql)<br/><br/>
                 &nbsp;&nbsp;&nbsp;&nbsp;if not tickets:<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"SLA VIOLATION: {vuln.asset} - {vuln.cve} is {vuln.age} days old with no exception.")
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"SLA VIOLATION: &#123;vuln.asset&#125; - &#123;vuln.cve&#125; is &#123;vuln.age&#125; days old with no exception.")
               </code>
               <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
                 <strong>Query Concept:</strong> Automates the manual tie-out process between the security scanner and the IT ticketing system, instantly identifying unmitigated risks.<br/><br/>

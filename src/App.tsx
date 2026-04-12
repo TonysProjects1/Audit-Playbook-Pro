@@ -10,6 +10,11 @@ import { EntraIdPlaybook } from './pages/EntraIdPlaybook';
 import { AwsPlaybook } from './pages/AwsPlaybook';
 import { ShadowItPlaybook } from './pages/ShadowItPlaybook';
 import { WindowsPlaybook } from './pages/WindowsPlaybook';
+import { GcpPlaybook } from './pages/GcpPlaybook';
+import { LinuxPlaybook } from './pages/LinuxPlaybook';
+import { DatabasePlaybook } from './pages/DatabasePlaybook';
+import { ZeroTrustPlaybook } from './pages/ZeroTrustPlaybook';
+import { AuditTemplates } from './pages/AuditTemplates';
 import { NetworkAutomationPlaybook } from './pages/NetworkAutomationPlaybook';
 import { SsoAutomationPlaybook } from './pages/SsoAutomationPlaybook';
 import { EndpointAutomationPlaybook } from './pages/EndpointAutomationPlaybook';
@@ -18,6 +23,13 @@ import { OffboardingAutomationPlaybook } from './pages/OffboardingAutomationPlay
 import { VulnManagementAutomationPlaybook } from './pages/VulnManagementAutomationPlaybook';
 import { CloudIamAutomationPlaybook } from './pages/CloudIamAutomationPlaybook';
 import { SaasDlpAutomationPlaybook } from './pages/SaasDlpAutomationPlaybook';
+import { CcpaDashboard } from './pages/CcpaDashboard';
+import { CcpaAccessPlaybook } from './pages/CcpaAccessPlaybook';
+import { CcpaDataProtectionPlaybook } from './pages/CcpaDataProtectionPlaybook';
+import { CcpaInfrastructurePlaybook } from './pages/CcpaInfrastructurePlaybook';
+import { CcpaMonitoringPlaybook } from './pages/CcpaMonitoringPlaybook';
+import { CcpaIncidentPlaybook } from './pages/CcpaIncidentPlaybook';
+import { CcpaTrainingPlaybook } from './pages/CcpaTrainingPlaybook';
 
 export default function App() {
   return (
@@ -27,8 +39,13 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/playbooks/entra-id" element={<EntraIdPlaybook />} />
           <Route path="/playbooks/aws" element={<AwsPlaybook />} />
+          <Route path="/playbooks/gcp" element={<GcpPlaybook />} />
+          <Route path="/playbooks/linux" element={<LinuxPlaybook />} />
+          <Route path="/playbooks/databases" element={<DatabasePlaybook />} />
+          <Route path="/playbooks/zero-trust" element={<ZeroTrustPlaybook />} />
           <Route path="/playbooks/shadow-it" element={<ShadowItPlaybook />} />
           <Route path="/playbooks/windows" element={<WindowsPlaybook />} />
+          <Route path="/templates" element={<AuditTemplates />} />
           <Route path="/automation/network-security" element={<NetworkAutomationPlaybook />} />
           <Route path="/automation/sso-coverage" element={<SsoAutomationPlaybook />} />
           <Route path="/automation/endpoint-health" element={<EndpointAutomationPlaybook />} />
@@ -37,6 +54,16 @@ export default function App() {
           <Route path="/automation/vuln-management" element={<VulnManagementAutomationPlaybook />} />
           <Route path="/automation/cloud-iam" element={<CloudIamAutomationPlaybook />} />
           <Route path="/automation/saas-dlp" element={<SaasDlpAutomationPlaybook />} />
+          
+          {/* CCPA Routes */}
+          <Route path="/ccpa" element={<CcpaDashboard />} />
+          <Route path="/ccpa/access" element={<CcpaAccessPlaybook />} />
+          <Route path="/ccpa/data-protection" element={<CcpaDataProtectionPlaybook />} />
+          <Route path="/ccpa/infrastructure" element={<CcpaInfrastructurePlaybook />} />
+          <Route path="/ccpa/monitoring" element={<CcpaMonitoringPlaybook />} />
+          <Route path="/ccpa/incident-response" element={<CcpaIncidentPlaybook />} />
+          <Route path="/ccpa/training-vendors" element={<CcpaTrainingPlaybook />} />
+
           {/* Fallback route for other playbooks */}
           <Route path="*" element={
             <div className="flex flex-col items-center justify-center h-64 text-slate-500">
