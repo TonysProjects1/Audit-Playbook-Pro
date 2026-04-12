@@ -1,4 +1,4 @@
-import { Server, ShieldAlert, CheckCircle2, RefreshCw, Target, BookOpen, ExternalLink, Key, Network, FileCode, Activity } from 'lucide-react';
+import { Server, ShieldAlert, CheckCircle2, RefreshCw, Target, BookOpen, ExternalLink, Key, Network, FileCode, Activity, Info, FileText, Download } from 'lucide-react';
 
 export function WindowsPlaybook() {
   return (
@@ -30,6 +30,31 @@ export function WindowsPlaybook() {
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
           <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
           <div className="text-lg font-medium text-slate-900">PowerShell, Splunk, AD CS</div>
+        </div>
+      </div>
+
+      {/* Platform Overview */}
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm">
+        <div className="flex items-center gap-3 mb-4">
+          <Info className="h-6 w-6 text-slate-600" />
+          <h2 className="text-xl font-bold text-slate-900">Platform Overview: Windows Server & AD DS</h2>
+        </div>
+        <div className="space-y-4 text-sm text-slate-700">
+          <p>
+            <strong>What it is:</strong> Active Directory Domain Services (AD DS) is the traditional, on-premises directory service used by the vast majority of enterprises to manage Windows domains, authenticate users, and enforce security policies via Group Policy Objects (GPOs).
+          </p>
+          <p>
+            <strong>Auditor Context:</strong> AD DS was designed in an era where the internal network was considered trusted. It relies on legacy protocols like Kerberos, NTLM, and LDAP. Because of its complex, hierarchical nature, permissions (ACLs) often become tangled over decades, creating hidden paths for attackers to escalate privileges from a standard user to Domain Admin without triggering standard alerts.
+          </p>
+          <p>
+            <strong>Common Risks:</strong>
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Lateral Movement & Privilege Escalation:</strong> Attackers mapping out complex, hidden permission chains (using tools like BloodHound) to find the shortest path to Domain Admin.</li>
+            <li><strong>Kerberoasting & AS-REP Roasting:</strong> Extracting service account ticket hashes from Active Directory and cracking them offline to obtain plaintext passwords.</li>
+            <li><strong>AD CS Misconfigurations:</strong> Active Directory Certificate Services (AD CS) is frequently misconfigured, allowing attackers to request certificates that impersonate highly privileged users (e.g., ESC1-ESC8 vulnerabilities).</li>
+            <li><strong>Legacy Protocol Abuse:</strong> Attackers relaying insecure NTLM authentication or capturing cleartext credentials via unsigned LDAP binds.</li>
+          </ul>
         </div>
       </div>
 
@@ -176,6 +201,43 @@ export function WindowsPlaybook() {
           </div>
         </div>
       </div>
+      {/* Reporting & Open-Source Tools */}
+      <div className="mt-12 space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Reporting & Open-Source Tools</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Native Reporting */}
+          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
+                <FileText className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900">Native Platform Reports</h3>
+            </div>
+            <ul className="space-y-3 text-sm text-slate-700">
+              <li><strong>Group Policy Results (gpresult / GPMC):</strong> Generate HTML reports of applied GPOs to verify security baselines (e.g., LAPS deployment, NTLM restrictions) are actually applying to endpoints.</li>
+              <li><strong>Active Directory Administrative Center (ADAC):</strong> Use global search and filtering to export lists of users with password non-expiring flags or specific Password Settings Objects (PSOs).</li>
+              <li><strong>Windows Event Forwarding (WEF):</strong> Native capability to aggregate Security Event Logs (e.g., Event ID 4624 for logons, 4720 for user creation) into a central collector for SIEM ingestion.</li>
+            </ul>
+          </div>
+
+          {/* Open-Source Tools */}
+          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+                <Download className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900">Open-Source & Free Tools</h3>
+            </div>
+            <p className="text-xs text-slate-500 mb-3">High-impact tools for audit departments with limited budgets:</p>
+            <ul className="space-y-3 text-sm text-slate-700">
+              <li><strong>PingCastle:</strong> A fast, free tool that evaluates AD security posture and generates a highly readable, management-ready HTML report highlighting risks like stale trusts and privileged anomalies.</li>
+              <li><strong>BloodHound (Community Edition):</strong> Uses graph theory to reveal hidden, unintended privilege escalation paths in AD. Essential for finding "Shadow Admins" that traditional scripts miss.</li>
+              <li><strong>Certipy / Certify:</strong> Open-source tools specifically designed to enumerate and report on Active Directory Certificate Services (AD CS) misconfigurations (ESC1-ESC8).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
     </div>
   );
 }

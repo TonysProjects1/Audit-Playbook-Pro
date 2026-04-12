@@ -1,4 +1,4 @@
-import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function Dashboard() {
@@ -136,6 +136,120 @@ export function Dashboard() {
             <h3 className="text-lg font-bold text-white mb-2">SSO & Identity Coverage</h3>
             <p className="text-sm text-slate-400 flex-1">Reconcile IdP data with network telemetry to detect Shadow Auth.</p>
             <div className="mt-4 flex items-center text-sm font-medium text-indigo-400 group-hover:text-indigo-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* Endpoint Health Card */}
+        <Link to="/automation/endpoint-health" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                  <MonitorSmartphone className="h-6 w-6" />
+                </div>
+              </div>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">Endpoint & Agent Health</h3>
+            <p className="text-sm text-slate-400 flex-1">Multi-way reconciliation between AD, CMDB, and EDR consoles.</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-emerald-400 group-hover:text-emerald-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* CI/CD Pipeline Card */}
+        <Link to="/automation/cicd-pipeline" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                  <GitBranch className="h-6 w-6" />
+                </div>
+              </div>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">CI/CD & DevSecOps</h3>
+            <p className="text-sm text-slate-400 flex-1">Monitor source code repos for security bypasses and secrets.</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-blue-400 group-hover:text-blue-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* HR Offboarding Card */}
+        <Link to="/automation/hr-offboarding" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-rose-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-rose-500/20 flex items-center justify-center text-rose-400 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                  <UserMinus className="h-6 w-6" />
+                </div>
+              </div>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">HR Offboarding SLA</h3>
+            <p className="text-sm text-slate-400 flex-1">Mathematically prove terminated employees have access revoked.</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-rose-400 group-hover:text-rose-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* Vuln Management Card */}
+        <Link to="/automation/vuln-management" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                  <Bug className="h-6 w-6" />
+                </div>
+              </div>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">Vuln Management SLA</h3>
+            <p className="text-sm text-slate-400 flex-1">Programmatic verification of scanning coverage and SLA enforcement.</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-amber-400 group-hover:text-amber-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* Cloud IAM Card */}
+        <Link to="/automation/cloud-iam" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors">
+                  <Cloud className="h-6 w-6" />
+                </div>
+              </div>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">Cloud IAM Entitlements</h3>
+            <p className="text-sm text-slate-400 flex-1">Detect over-privileged cloud identities and unused roles.</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-cyan-400 group-hover:text-cyan-300">
+              View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
+            </div>
+          </div>
+        </Link>
+
+        {/* SaaS DLP Card */}
+        <Link to="/automation/saas-dlp" className="group block h-full">
+          <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 shadow-lg hover:shadow-xl transition-all h-full flex flex-col relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-teal-900/30 rounded-bl-full -z-10"></div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-400 group-hover:bg-teal-500 group-hover:text-white transition-colors">
+                  <FileLock className="h-6 w-6" />
+                </div>
+              </div>
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">SaaS DLP & Exposure</h3>
+            <p className="text-sm text-slate-400 flex-1">Programmatic detection of sensitive data shared publicly via SaaS.</p>
+            <div className="mt-4 flex items-center text-sm font-medium text-teal-400 group-hover:text-teal-300">
               View Automation Strategy <ArrowRight className="ml-1 h-4 w-4" />
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Info, Shield, ShieldAlert, RefreshCw, MonitorSmartphone, EyeOff, Target, BookOpen, ExternalLink } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, Shield, ShieldAlert, RefreshCw, MonitorSmartphone, EyeOff, Target, BookOpen, ExternalLink, FileText, Download } from 'lucide-react';
 
 export function EntraIdPlaybook() {
   return (
@@ -30,6 +30,31 @@ export function EntraIdPlaybook() {
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
           <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
           <div className="text-lg font-medium text-slate-900">Graph API, KQL, Sentinel</div>
+        </div>
+      </div>
+
+      {/* Platform Overview */}
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm">
+        <div className="flex items-center gap-3 mb-4">
+          <Info className="h-6 w-6 text-sky-600" />
+          <h2 className="text-xl font-bold text-slate-900">Platform Overview: Entra ID</h2>
+        </div>
+        <div className="space-y-4 text-sm text-slate-700">
+          <p>
+            <strong>What it is:</strong> Microsoft Entra ID (formerly Azure AD) is a cloud-based identity and access management (IAM) solution. It serves as the identity backbone for Microsoft 365, Azure, and thousands of third-party SaaS applications via SSO.
+          </p>
+          <p>
+            <strong>Auditor Context:</strong> Entra ID is fundamentally different from on-premises Active Directory. It relies on modern authentication protocols (SAML, OAuth 2.0, OIDC) rather than Kerberos or NTLM. Security in Entra ID is perimeter-less; it relies on <strong>Conditional Access</strong> to enforce Zero Trust principles based on user risk, device compliance, and location.
+          </p>
+          <p>
+            <strong>Common Risks:</strong>
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Token Theft & Phishing:</strong> Attackers bypassing MFA by stealing session tokens or using Adversary-in-the-Middle (AiTM) phishing frameworks.</li>
+            <li><strong>App Consent Phishing:</strong> Tricking users into granting malicious third-party applications access to their corporate data (OAuth abuse).</li>
+            <li><strong>Standing Privileges:</strong> Administrators retaining permanent Global Admin rights instead of using Just-In-Time (JIT) access via Privileged Identity Management (PIM).</li>
+            <li><strong>Conditional Access Gaps:</strong> Misconfigured exclusions or failure to block legacy authentication protocols (like IMAP/POP3) which are highly susceptible to password spraying.</li>
+          </ul>
         </div>
       </div>
 
@@ -366,6 +391,45 @@ export function EntraIdPlaybook() {
             </a>
           </li>
         </ul>
+      </div>
+
+      {/* Reporting & Open-Source Tools */}
+      <div className="mt-12 space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Reporting & Open-Source Tools</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Native Reporting */}
+          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
+                <FileText className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900">Native Platform Reports</h3>
+            </div>
+            <ul className="space-y-3 text-sm text-slate-700">
+              <li><strong>Entra ID Sign-in & Audit Logs:</strong> The foundational native reports. Can be exported to CSV directly from the portal for point-in-time audits, or streamed to Log Analytics for continuous KQL querying.</li>
+              <li><strong>Identity Protection Risk Reports:</strong> Native dashboards (requires P2) detailing "Risky Users" and "Risky Sign-ins" based on Microsoft's threat intelligence (e.g., impossible travel, anonymous IP).</li>
+              <li><strong>Microsoft Secure Score:</strong> Provides a quantifiable posture score for Identity, recommending native actions like enforcing MFA or blocking legacy authentication.</li>
+              <li><strong>Access Reviews:</strong> Native P2 feature to generate compliance reports proving that managers or resource owners have periodically recertified access for guests and privileged users.</li>
+            </ul>
+          </div>
+
+          {/* Open-Source Tools */}
+          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+                <Download className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900">Open-Source & Free Tools</h3>
+            </div>
+            <p className="text-xs text-slate-500 mb-3">High-impact tools for audit departments with limited budgets:</p>
+            <ul className="space-y-3 text-sm text-slate-700">
+              <li><strong>CISA ScubaGear:</strong> An open-source assessment tool developed by CISA that evaluates a Microsoft 365 / Entra ID tenant against CISA's secure configuration baselines, outputting an HTML report.</li>
+              <li><strong>Maester:</strong> A rapidly growing open-source PowerShell test automation framework specifically built for Microsoft 365 and Entra ID security auditing.</li>
+              <li><strong>AzureHound:</strong> The cloud counterpart to BloodHound. Collects data from Entra ID and Azure Resource Manager to map out complex, hidden privilege escalation paths in the cloud.</li>
+              <li><strong>ROADtools:</strong> The Rogue Office 365 and Azure (Active) Directory tools. A framework to dump Entra ID data into a local database for deep-dive offline analysis.</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
     </div>

@@ -10,6 +10,11 @@ import {
   EyeOff,
   Workflow,
   Fingerprint,
+  MonitorSmartphone,
+  GitBranch,
+  UserMinus,
+  Bug,
+  FileLock,
   X
 } from 'lucide-react';
 
@@ -29,6 +34,12 @@ const navigation = [
 const automationNavigation = [
   { name: 'Network Security', href: '/automation/network-security', icon: Workflow },
   { name: 'SSO & Identity Coverage', href: '/automation/sso-coverage', icon: Fingerprint },
+  { name: 'Endpoint & Agent Health', href: '/automation/endpoint-health', icon: MonitorSmartphone },
+  { name: 'CI/CD & DevSecOps', href: '/automation/cicd-pipeline', icon: GitBranch },
+  { name: 'HR Offboarding SLA', href: '/automation/hr-offboarding', icon: UserMinus },
+  { name: 'Vuln Management SLA', href: '/automation/vuln-management', icon: Bug },
+  { name: 'Cloud IAM Entitlements', href: '/automation/cloud-iam', icon: Cloud },
+  { name: 'SaaS DLP & Exposure', href: '/automation/saas-dlp', icon: FileLock },
 ];
 
 export function Sidebar({ onClose }: { onClose: () => void }) {
