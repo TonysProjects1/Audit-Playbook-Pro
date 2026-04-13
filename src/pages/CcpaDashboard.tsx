@@ -2,24 +2,24 @@ import { Key, ShieldAlert, Database, Network, Activity, AlertTriangle, Graduatio
 import { Link } from 'react-router-dom';
 
 const regulations = [
-  { section: '7123(c)(1)', desc: 'Authentication (Multi-factor authentication, strong passwords)', link: '/ccpa/access', linkText: 'Authentication & Access Controls' },
-  { section: '7123(c)(2)', desc: 'Encryption of personal information, at rest and in transit', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
-  { section: '7123(c)(3)', desc: 'Account management and access controls (Least Privilege, PAM)', link: '/ccpa/access', linkText: 'Authentication & Access Controls' },
-  { section: '7123(c)(4)', desc: 'Inventory and management of personal information, hardware, and software', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
-  { section: '7123(c)(5)', desc: 'Secure configuration of hardware and software (Patching, Masking)', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
-  { section: '7123(c)(6)', desc: 'Internal and external vulnerability scans, penetration testing', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
-  { section: '7123(c)(7)', desc: 'Audit-log management', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
-  { section: '7123(c)(8)', desc: 'Network monitoring and defenses (IDS/IPS, DLP)', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
-  { section: '7123(c)(9)', desc: 'Antivirus and antimalware protections', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
-  { section: '7123(c)(10)', desc: 'Segmentation of an information system', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
-  { section: '7123(c)(11)', desc: 'Limitation and control of ports, services, and protocols', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
-  { section: '7123(c)(12)', desc: 'Cybersecurity awareness', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
-  { section: '7123(c)(13)', desc: 'Cybersecurity education and training', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
-  { section: '7123(c)(14)', desc: 'Secure development and coding best practices', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
-  { section: '7123(c)(15)', desc: 'Oversight of service providers, contractors, and third parties', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
-  { section: '7123(c)(16)', desc: 'Retention schedules and proper disposal of personal information', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
-  { section: '7123(c)(17)', desc: 'Incident response management', link: '/ccpa/incident-response', linkText: 'Incident Response & Continuity' },
-  { section: '7123(c)(18)', desc: 'Business-continuity and disaster-recovery plans', link: '/ccpa/incident-response', linkText: 'Incident Response & Continuity' },
+  { section: '7123(c)(1)', text: 'Authentication, including: (A) Multi-factor authentication. (B) Strong passwords.', desc: 'Authentication (Multi-factor authentication, strong passwords)', link: '/ccpa/access', linkText: 'Authentication & Access Controls' },
+  { section: '7123(c)(2)', text: 'Encryption of personal information, at rest and in transit.', desc: 'Encryption of personal information, at rest and in transit', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
+  { section: '7123(c)(3)', text: 'Account management and access controls, including the concept of least privilege and privileged account management.', desc: 'Account management and access controls (Least Privilege, PAM)', link: '/ccpa/access', linkText: 'Authentication & Access Controls' },
+  { section: '7123(c)(4)', text: 'Inventory and management of personal information and of the business\'s information systems, including hardware and software.', desc: 'Inventory and management of personal information, hardware, and software', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
+  { section: '7123(c)(5)', text: 'Secure configuration of hardware and software, including data masking and patch management.', desc: 'Secure configuration of hardware and software (Patching, Masking)', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
+  { section: '7123(c)(6)', text: 'Internal and external vulnerability scans, penetration testing, and vulnerability disclosure and reporting.', desc: 'Internal and external vulnerability scans, penetration testing', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(7)', text: 'Audit-log management, including the centralized storage, retention, and monitoring of logs.', desc: 'Audit-log management', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(8)', text: 'Network monitoring and defenses, including the deployment of intrusion detection and prevention systems and data loss prevention.', desc: 'Network monitoring and defenses (IDS/IPS, DLP)', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(9)', text: 'Antivirus and antimalware protections.', desc: 'Antivirus and antimalware protections', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(10)', text: 'Segmentation of an information system to prevent the lateral movement of malicious actors.', desc: 'Segmentation of an information system', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
+  { section: '7123(c)(11)', text: 'Limitation and control of ports, services, and protocols.', desc: 'Limitation and control of ports, services, and protocols', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
+  { section: '7123(c)(12)', text: 'Cybersecurity awareness, education, and training for all personnel.', desc: 'Cybersecurity awareness', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(13)', text: 'Cybersecurity training specific to the personnel\'s job duties and responsibilities.', desc: 'Cybersecurity education and training', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(14)', text: 'Secure development and coding best practices.', desc: 'Secure development and coding best practices', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(15)', text: 'Oversight of service providers, contractors, and third parties to ensure compliance with cybersecurity requirements.', desc: 'Oversight of service providers, contractors, and third parties', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(16)', text: 'Retention schedules and proper disposal of personal information no longer necessary for the business\'s purposes.', desc: 'Retention schedules and proper disposal of personal information', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
+  { section: '7123(c)(17)', text: 'Incident response management, including the development and testing of an incident response plan.', desc: 'Incident response management', link: '/ccpa/incident-response', linkText: 'Incident Response & Continuity' },
+  { section: '7123(c)(18)', text: 'Business-continuity and disaster-recovery plans, including data backup and recovery capabilities.', desc: 'Business-continuity and disaster-recovery plans', link: '/ccpa/incident-response', linkText: 'Incident Response & Continuity' },
 ];
 
 export function CcpaDashboard() {
@@ -171,13 +171,16 @@ export function CcpaDashboard() {
           <table className="min-w-full divide-y divide-slate-300">
             <thead className="bg-slate-50">
               <tr>
-                <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-slate-900 sm:pl-6 w-1/5">
+                <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-slate-900 sm:pl-6 w-[15%]">
                   CCPA Regulation
                 </th>
-                <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900 w-2/5">
+                <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900 w-[30%]">
+                  Explicit Regulation Text
+                </th>
+                <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900 w-[25%]">
                   Requirement Description
                 </th>
-                <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900 w-2/5">
+                <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900 w-[30%]">
                   Audit Approach & Automation Playbook
                 </th>
               </tr>
@@ -185,13 +188,16 @@ export function CcpaDashboard() {
             <tbody className="divide-y divide-slate-200 bg-white">
               {regulations.map((reg) => (
                 <tr key={reg.section} className="hover:bg-slate-50 transition-colors">
-                  <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-slate-900 sm:pl-6">
+                  <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-slate-900 sm:pl-6 align-top">
                     Section {reg.section}
                   </td>
-                  <td className="py-4 px-3 text-sm text-slate-600">
+                  <td className="py-4 px-3 text-sm text-slate-600 italic align-top">
+                    "{reg.text}"
+                  </td>
+                  <td className="py-4 px-3 text-sm text-slate-600 align-top">
                     {reg.desc}
                   </td>
-                  <td className="whitespace-nowrap py-4 px-3 text-sm">
+                  <td className="whitespace-nowrap py-4 px-3 text-sm align-top">
                     <Link 
                       to={reg.link} 
                       className="inline-flex items-center font-medium text-indigo-600 hover:text-indigo-900"
