@@ -1,9 +1,30 @@
-import { ShieldAlert, Key, Database, Network, Activity, AlertTriangle, GraduationCap, ArrowRight } from 'lucide-react';
+import { Key, ShieldAlert, Database, Network, Activity, AlertTriangle, GraduationCap, ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
+const regulations = [
+  { section: '7123(c)(1)', desc: 'Authentication (Multi-factor authentication, strong passwords)', link: '/ccpa/access', linkText: 'Authentication & Access Controls' },
+  { section: '7123(c)(2)', desc: 'Encryption of personal information, at rest and in transit', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
+  { section: '7123(c)(3)', desc: 'Account management and access controls (Least Privilege, PAM)', link: '/ccpa/access', linkText: 'Authentication & Access Controls' },
+  { section: '7123(c)(4)', desc: 'Inventory and management of personal information, hardware, and software', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
+  { section: '7123(c)(5)', desc: 'Secure configuration of hardware and software (Patching, Masking)', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
+  { section: '7123(c)(6)', desc: 'Internal and external vulnerability scans, penetration testing', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(7)', desc: 'Audit-log management', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(8)', desc: 'Network monitoring and defenses (IDS/IPS, DLP)', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(9)', desc: 'Antivirus and antimalware protections', link: '/ccpa/monitoring', linkText: 'Monitoring & Defenses' },
+  { section: '7123(c)(10)', desc: 'Segmentation of an information system', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
+  { section: '7123(c)(11)', desc: 'Limitation and control of ports, services, and protocols', link: '/ccpa/infrastructure', linkText: 'Infrastructure & Network Security' },
+  { section: '7123(c)(12)', desc: 'Cybersecurity awareness', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(13)', desc: 'Cybersecurity education and training', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(14)', desc: 'Secure development and coding best practices', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(15)', desc: 'Oversight of service providers, contractors, and third parties', link: '/ccpa/training-vendors', linkText: 'Training & Vendor Management' },
+  { section: '7123(c)(16)', desc: 'Retention schedules and proper disposal of personal information', link: '/ccpa/data-protection', linkText: 'Data Protection & Inventory' },
+  { section: '7123(c)(17)', desc: 'Incident response management', link: '/ccpa/incident-response', linkText: 'Incident Response & Continuity' },
+  { section: '7123(c)(18)', desc: 'Business-continuity and disaster-recovery plans', link: '/ccpa/incident-response', linkText: 'Incident Response & Continuity' },
+];
 
 export function CcpaDashboard() {
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-10 pb-12">
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">CCPA Cybersecurity Audit Dashboard</h1>
         <p className="mt-2 text-lg text-slate-600 max-w-3xl">
@@ -11,6 +32,7 @@ export function CcpaDashboard() {
         </p>
       </div>
 
+      {/* High-Level Domains Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {/* Authentication & Access */}
         <div className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md">
@@ -136,6 +158,52 @@ export function CcpaDashboard() {
           <div className="flex items-center text-sm font-medium text-indigo-600">
             View Playbook <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </div>
+        </div>
+      </div>
+
+      {/* Detailed Regulatory Mapping Table */}
+      <div className="mt-12">
+        <div className="flex items-center gap-3 mb-6">
+          <ShieldAlert className="h-6 w-6 text-slate-700" />
+          <h2 className="text-2xl font-bold text-slate-900">Section 7123(c) Regulatory Mapping</h2>
+        </div>
+        <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-xl">
+          <table className="min-w-full divide-y divide-slate-300">
+            <thead className="bg-slate-50">
+              <tr>
+                <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-slate-900 sm:pl-6 w-1/5">
+                  CCPA Regulation
+                </th>
+                <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900 w-2/5">
+                  Requirement Description
+                </th>
+                <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-slate-900 w-2/5">
+                  Audit Approach & Automation Playbook
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 bg-white">
+              {regulations.map((reg) => (
+                <tr key={reg.section} className="hover:bg-slate-50 transition-colors">
+                  <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-slate-900 sm:pl-6">
+                    Section {reg.section}
+                  </td>
+                  <td className="py-4 px-3 text-sm text-slate-600">
+                    {reg.desc}
+                  </td>
+                  <td className="whitespace-nowrap py-4 px-3 text-sm">
+                    <Link 
+                      to={reg.link} 
+                      className="inline-flex items-center font-medium text-indigo-600 hover:text-indigo-900"
+                    >
+                      {reg.linkText}
+                      <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

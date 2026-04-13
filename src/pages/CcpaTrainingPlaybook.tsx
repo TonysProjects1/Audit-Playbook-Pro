@@ -10,13 +10,13 @@ export function CcpaTrainingPlaybook() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Training & Vendor Management</h1>
         </div>
         <p className="text-lg text-slate-600 max-w-3xl">
-          CCPA Section 7123(c)(12), (13), (14), and (15). Audit procedures for cybersecurity awareness, secure coding, and third-party oversight.
+          CCPA Section 7123(c)(12), (13), (14), and (15). Automated audit procedures for cybersecurity awareness, secure coding, and third-party oversight.
         </p>
       </div>
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Audit Procedures</h2>
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Automated Audit Procedures</h2>
 
         {/* 1. Awareness and Training */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
@@ -26,14 +26,27 @@ export function CcpaTrainingPlaybook() {
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure personnel are trained to recognize and respond to cybersecurity threats.
+              <strong>Audit Objective:</strong> Ensure 100% of active personnel have completed mandatory cybersecurity education annually.
             </p>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>Current Knowledge:</strong> Verify how the business maintains current knowledge of changing cybersecurity threats and countermeasures.</li>
-                <li><strong>Training Requirements:</strong> Review training records to ensure all employees, independent contractors, and other personnel receive cybersecurity education when their employment begins, annually thereafter, and after a personal information security breach.</li>
+                <li><strong>HR vs. LMS Reconciliation:</strong> Extract the list of all active employees from the HRIS (e.g., Workday) and perform a set-difference against the completion records in the Learning Management System (e.g., KnowBe4) to find active users who missed the training deadline.</li>
               </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Workday vs KnowBe4):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Assume 'active_hr_users' is a set of emails from Workday API<br/>
+                # Assume 'trained_users' is a set of emails from KnowBe4 API who completed the module<br/><br/>
+                untrained_active_users = active_hr_users - trained_users<br/><br/>
+                if untrained_active_users:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA VIOLATION: Found &#123;len(untrained_active_users)&#125; active employees missing training.")<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;for user in untrained_active_users:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f" - &#123;user&#125;")
+              </code>
             </div>
           </div>
         </div>
@@ -46,34 +59,29 @@ export function CcpaTrainingPlaybook() {
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure software developed by the business incorporates security best practices.
+              <strong>Audit Objective:</strong> Ensure software developed by the business incorporates security best practices and prevents unauthorized code changes.
             </p>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>Coding Standards:</strong> Review the secure development lifecycle (SDLC) documentation to verify the use of secure coding best practices (e.g., OWASP Top 10).</li>
-                <li><strong>Code Reviews & Testing:</strong> Verify that code reviews and security testing (e.g., SAST, DAST) are integrated into the development pipeline before code is deployed to production.</li>
+                <li><strong>Branch Protection:</strong> Query the version control system API (e.g., GitHub) to ensure all production repositories have branch protection rules enabled (requiring pull request reviews and passing status checks like SAST/DAST before merging).</li>
               </ul>
             </div>
-          </div>
-        </div>
-
-        {/* 3. Vendor Management */}
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
-            <Users className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">3. Oversight of Service Providers (Section 7123(c)(15))</h3>
-          </div>
-          <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure third parties handling personal information comply with CCPA requirements.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
-              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>Contractual Compliance:</strong> Review a sample of contracts with service providers, contractors, and third parties to ensure they include the mandatory CCPA clauses (Sections 7051 and 7053).</li>
-                <li><strong>Due Diligence & Audits:</strong> Verify that the business conducts due diligence before onboarding vendors and exercises its right to audit or assess their security posture periodically.</li>
-              </ul>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (GitHub Branch Protection):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                import requests<br/><br/>
+                repos = requests.get('https://api.github.com/orgs/my-org/repos', headers=auth).json()<br/><br/>
+                for repo in repos:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;repo_name = repo['name']<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;default_branch = repo['default_branch']<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;url = f'https://api.github.com/repos/my-org/&#123;repo_name&#125;/branches/&#123;default_branch&#125;/protection'<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;response = requests.get(url, headers=auth)<br/><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if response.status_code == 404:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA RISK: Repo &#123;repo_name&#125; lacks branch protection on &#123;default_branch&#125;.")
+              </code>
             </div>
           </div>
         </div>

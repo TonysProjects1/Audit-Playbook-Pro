@@ -1,4 +1,4 @@
-import { Key, ShieldAlert, CheckCircle2, UserCheck, Lock } from 'lucide-react';
+import { Key, ShieldAlert, CheckCircle2, UserCheck, Lock, Code } from 'lucide-react';
 
 export function CcpaAccessPlaybook() {
   return (
@@ -10,13 +10,13 @@ export function CcpaAccessPlaybook() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Authentication & Access Controls</h1>
         </div>
         <p className="text-lg text-slate-600 max-w-3xl">
-          CCPA Section 7123(c)(1) and (c)(3). Audit procedures for multi-factor authentication, password policies, and privileged account management.
+          CCPA Section 7123(c)(1) and (c)(3). Automated audit procedures for multi-factor authentication, password policies, and privileged account management.
         </p>
       </div>
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Audit Procedures</h2>
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Automated Audit Procedures</h2>
 
         {/* 1. Authentication */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
@@ -26,15 +26,33 @@ export function CcpaAccessPlaybook() {
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure multi-factor authentication (MFA) is implemented and resistant to phishing, and that strong password policies are enforced.
+              <strong>Audit Objective:</strong> Ensure multi-factor authentication (MFA) is implemented and resistant to phishing, and that strong password policies are enforced across 100% of the population.
             </p>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>MFA Verification:</strong> Verify that MFA is enforced for all employees, independent contractors, and third-party service providers accessing the information system.</li>
-                <li><strong>Phishing Resistance:</strong> Assess whether the MFA implementation uses phishing-resistant factors (e.g., FIDO2/WebAuthn security keys) rather than SMS or voice calls.</li>
-                <li><strong>Password Policies:</strong> If passwords are used, verify they require at least eight characters, are checked against a disallowed list of commonly used passwords, and prevent reuse.</li>
+                <li><strong>MFA Verification:</strong> Query the Identity Provider (IdP) API (e.g., Okta, Entra ID) to extract all active users and their enrolled MFA factors.</li>
+                <li><strong>Phishing Resistance:</strong> Filter the enrolled factors to identify users relying solely on SMS or Voice (non-phishing resistant) instead of FIDO2/WebAuthn or push notifications with number matching.</li>
               </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Okta MFA Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                import requests<br/><br/>
+                # Fetch all active users from Okta<br/>
+                users = requests.get('https://corp.okta.com/api/v1/users?filter=status eq "ACTIVE"', headers=auth).json()<br/><br/>
+                for user in users:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;user_id = user['id']<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;factors = requests.get(f'https://corp.okta.com/api/v1/users/&#123;user_id&#125;/factors', headers=auth).json()<br/><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;has_strong_mfa = any(f['factorType'] in ['webauthn', 'push'] for f in factors)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if not has_strong_mfa:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA VIOLATION: User &#123;user['profile']['email']&#125; lacks phishing-resistant MFA.")
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> Iterates through all active employees and checks their enrolled MFA factors, flagging anyone who hasn't enrolled in a strong, phishing-resistant factor like WebAuthn (YubiKey) or Okta Verify Push.
+              </div>
             </div>
           </div>
         </div>
@@ -47,16 +65,36 @@ export function CcpaAccessPlaybook() {
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure access to personal information is restricted to what is necessary (least privilege) and that privileged accounts are strictly managed.
+              <strong>Audit Objective:</strong> Ensure access to personal information is restricted to what is necessary (least privilege) and that privileged accounts are strictly managed and actively used.
             </p>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>Least Privilege:</strong> Review access control matrices to ensure personnel and service providers only have access to personal information required for their specific job functions or contracted purposes.</li>
-                <li><strong>Privileged Accounts:</strong> Verify that the number of privileged accounts is restricted, their use is limited to necessary functions, and a privileged-access management (PAM) solution is used (e.g., just-in-time access).</li>
-                <li><strong>Lifecycle Management:</strong> Test the onboarding and offboarding processes to ensure accounts are created securely and privileges are revoked immediately upon termination.</li>
-                <li><strong>Physical Access:</strong> Verify physical access to personal information is restricted and monitored (e.g., badges, clean-desk policies).</li>
+                <li><strong>Privileged Accounts:</strong> Query cloud environments (e.g., AWS IAM) to identify users with administrative privileges (e.g., `AdministratorAccess`).</li>
+                <li><strong>Stale Access:</strong> Cross-reference these privileged accounts against their last login date. Flag any privileged account that hasn't been used in over 30 days as a violation of least privilege and lifecycle management.</li>
               </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (AWS IAM Stale Admin Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                import boto3, datetime<br/><br/>
+                iam = boto3.client('iam')<br/>
+                report = iam.get_credential_report()['Content'].decode('utf-8').split('\n')<br/><br/>
+                for row in report[1:]:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;cols = row.split(',')<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;user, last_login = cols[0], cols[4]<br/><br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;# Check if user is in an Admin group (logic simplified)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if is_admin(user) and last_login != 'no_information':<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;login_date = datetime.datetime.strptime(last_login[:10], '%Y-%m-%d')<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;days_since = (datetime.datetime.now() - login_date).days<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if days_since &gt; 30:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA RISK: Privileged user &#123;user&#125; inactive for &#123;days_since&#125; days.")
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> Uses the AWS IAM Credential Report to programmatically find users with administrative access who have not logged in recently, indicating over-provisioned access that should be revoked.
+              </div>
             </div>
           </div>
         </div>

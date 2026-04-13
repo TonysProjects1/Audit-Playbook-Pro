@@ -1,4 +1,4 @@
-import { Network, ShieldAlert, Server, Settings, ShieldCheck } from 'lucide-react';
+import { Network, ShieldAlert, Server, Settings, ShieldCheck, Code } from 'lucide-react';
 
 export function CcpaInfrastructurePlaybook() {
   return (
@@ -10,52 +10,46 @@ export function CcpaInfrastructurePlaybook() {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Infrastructure & Network Security</h1>
         </div>
         <p className="text-lg text-slate-600 max-w-3xl">
-          CCPA Section 7123(c)(5), (10), and (11). Audit procedures for secure configuration, patch management, network segmentation, and port controls.
+          CCPA Section 7123(c)(5), (10), and (11). Automated audit procedures for secure configuration, patch management, network segmentation, and port controls.
         </p>
       </div>
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Audit Procedures</h2>
+        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Automated Audit Procedures</h2>
 
         {/* 1. Secure Configuration */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
             <Settings className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">1. Secure Configuration (Section 7123(c)(5))</h3>
+            <h3 className="text-lg font-semibold text-slate-900">1. Patch Management (Section 7123(c)(5))</h3>
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure hardware and software are securely configured, updated, and managed.
+              <strong>Audit Objective:</strong> Ensure hardware and software are securely configured and updated systematically to protect personal information.
             </p>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>Patch Management:</strong> Verify the existence of a systematic process for receiving security notifications, identifying, deploying, and verifying software updates and upgrades.</li>
-                <li><strong>Environment Security:</strong> Assess the security configurations of both on-premises and cloud-based environments against industry benchmarks (e.g., CIS).</li>
-                <li><strong>Data Masking:</strong> Verify that sensitive personal information (e.g., SSNs, financial accounts) is masked by default in applications (e.g., replacing with asterisks).</li>
-                <li><strong>Change Management:</strong> Review change management processes to ensure changes to information systems do not undermine existing safeguards.</li>
+                <li><strong>Patch SLAs:</strong> Query vulnerability scanners (e.g., Tenable, Qualys) via API to identify any critical vulnerabilities on systems processing personal information that have remained unpatched beyond the corporate SLA (e.g., 30 days).</li>
               </ul>
             </div>
-          </div>
-        </div>
-
-        {/* 2. Segmentation */}
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
-            <Server className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">2. Network Segmentation (Section 7123(c)(10))</h3>
-          </div>
-          <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure the information system is properly segmented to limit the blast radius of a potential breach.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
-              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>Firewall Rules:</strong> Review firewall, router, and switch configurations to verify that networks containing personal information are isolated from less secure networks (e.g., guest Wi-Fi, development environments).</li>
-                <li><strong>Micro-segmentation:</strong> If applicable, verify that workload-level segmentation is enforced to prevent lateral movement.</li>
-              </ul>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Tenable API SLA Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                import requests<br/><br/>
+                # Query Tenable.io for critical vulns older than 30 days<br/>
+                payload = &#123;<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;"filters": [<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#123;"filter": "severity", "quality": "eq", "value": "Critical"&#125;,<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#123;"filter": "vulnerability_discovered", "quality": "lt", "value": "30"&#125;<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;]<br/>
+                &#125;<br/>
+                response = requests.post('https://cloud.tenable.com/vulns/export', json=payload, headers=headers)<br/>
+                # Process export and flag SLA violations
+              </code>
             </div>
           </div>
         </div>
@@ -64,18 +58,34 @@ export function CcpaInfrastructurePlaybook() {
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
             <ShieldCheck className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">3. Ports, Services, and Protocols (Section 7123(c)(11))</h3>
+            <h3 className="text-lg font-semibold text-slate-900">2. Ports, Services, and Protocols (Section 7123(c)(11))</h3>
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">
-              <strong>Audit Objective:</strong> Ensure only necessary ports, services, and protocols are allowed.
+              <strong>Audit Objective:</strong> Ensure only necessary ports, services, and protocols are allowed, and management ports are not exposed to the internet.
             </p>
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Technical Test Steps:</h4>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li><strong>Attack Surface Reduction:</strong> Verify that unnecessary or insecure ports (e.g., Telnet, FTP, SMB) are disabled or strictly controlled.</li>
-                <li><strong>External Exposure:</strong> Ensure management ports (e.g., SSH, RDP) are not exposed directly to the public internet (0.0.0.0/0).</li>
+                <li><strong>External Exposure:</strong> Use Cloud Security Posture Management (CSPM) queries to continuously monitor Network Security Groups (NSGs) or Security Groups for inbound rules allowing `0.0.0.0/0` on ports 22 (SSH) or 3389 (RDP).</li>
               </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Azure Resource Graph Query (NSG Exposure):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                Resources<br/>
+                | where type =~ "microsoft.network/networksecuritygroups"<br/>
+                | mv-expand rule = properties.securityRules<br/>
+                | where rule.properties.access == "Allow" and rule.properties.direction == "Inbound"<br/>
+                | where rule.properties.sourceAddressPrefix == "*" or rule.properties.sourceAddressPrefix == "0.0.0.0/0"<br/>
+                | where rule.properties.destinationPortRange in ("22", "3389")<br/>
+                | project name, resourceGroup, subscriptionId, ruleName = rule.name
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> Continuously queries the Azure control plane to find any firewall rule that accidentally exposes management ports to the entire internet, a primary vector for ransomware.
+              </div>
             </div>
           </div>
         </div>
