@@ -27,7 +27,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Main content */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex flex-col border-b border-slate-200 bg-white">
+        <header className="flex flex-col border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-10">
           <div className="flex h-16 items-center justify-between px-4 lg:px-8">
             <div className="flex items-center gap-4">
               <button 
@@ -36,31 +36,33 @@ export function Layout({ children }: { children: ReactNode }) {
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div className="text-sm font-medium text-slate-500">
+              <div className="text-sm font-semibold text-slate-800">
                 Fortune 100 IT Audit Playbook
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="h-8 w-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-medium text-slate-600">
+              <div className="h-8 w-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xs font-bold text-indigo-600 shadow-sm">
                 AF
               </div>
             </div>
           </div>
           
           {/* Tabs */}
-          <div className="flex px-4 lg:px-8 gap-6 border-t border-slate-100 bg-slate-50/50">
-            <Link 
-              to="/" 
-              className={`py-3 text-sm font-medium border-b-2 transition-colors ${!isCcpa ? 'border-sky-600 text-sky-700' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'}`}
-            >
-              General Audit
-            </Link>
-            <Link 
-              to="/ccpa" 
-              className={`py-3 text-sm font-medium border-b-2 transition-colors ${isCcpa ? 'border-sky-600 text-sky-700' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'}`}
-            >
-              CCPA Cybersecurity Audit
-            </Link>
+          <div className="px-4 lg:px-8 pb-3">
+            <div className="inline-flex p-1 space-x-1 bg-slate-100/80 rounded-xl border border-slate-200/50">
+              <Link 
+                to="/" 
+                className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${!isCcpa ? 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}
+              >
+                General Audit
+              </Link>
+              <Link 
+                to="/ccpa" 
+                className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${isCcpa ? 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}
+              >
+                CCPA Cybersecurity Audit
+              </Link>
+            </div>
           </div>
         </header>
 
