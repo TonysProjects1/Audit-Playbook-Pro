@@ -18,11 +18,47 @@ export function CcpaIncidentPlaybook() {
       <div className="space-y-6">
         <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Automated Audit Procedures</h2>
 
+        {/* 1. Incident Response */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <ShieldAlert className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">1. Incident Response Management (Section 7123(c)(17))</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure the business has a documented incident response plan and tests its capabilities.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Tabletop Exercise Tracking:</strong> Check the compliance management system (e.g., Jira, GRC tool) to ensure an incident response tabletop exercise ticket was completed within the last 12 months.</li>
+                <li><strong>Incident SLA Monitoring:</strong> Query the ticketing system (e.g., PagerDuty, Jira Service Desk) to measure the Mean Time to Respond (MTTR) for critical security incidents against the documented SLA.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Jira Incident SLA Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                import requests<br/><br/>
+                # Query Jira for critical security incidents in the last 30 days<br/>
+                jql = 'project = SEC AND priority = Critical AND created &gt;= -30d'<br/>
+                issues = requests.get(f'https://jira.corp.com/rest/api/2/search?jql=&#123;jql&#125;', headers=auth).json()['issues']<br/><br/>
+                for issue in issues:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;created = parse_date(issue['fields']['created'])<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;resolved = parse_date(issue['fields']['resolutiondate'])<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if resolved and (resolved - created).total_seconds() &gt; 3600: # 1 hour SLA<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA RISK: Incident &#123;issue['key']&#125; breached the 1-hour resolution SLA.")
+              </code>
+            </div>
+          </div>
+        </div>
+
         {/* 2. Business Continuity */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
             <Activity className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">1. Business Continuity & Disaster Recovery (Section 7123(c)(18))</h3>
+            <h3 className="text-lg font-semibold text-slate-900">2. Business Continuity & Disaster Recovery (Section 7123(c)(18))</h3>
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">

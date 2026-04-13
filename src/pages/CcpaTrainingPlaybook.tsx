@@ -85,6 +85,38 @@ export function CcpaTrainingPlaybook() {
             </div>
           </div>
         </div>
+        {/* 3. Vendor Management */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Users className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. Oversight of Service Providers (Section 7123(c)(15))</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure service providers, contractors, and third parties comply with cybersecurity requirements.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Vendor Assessment Tracking:</strong> Query the Vendor Risk Management (VRM) platform (e.g., OneTrust) to identify any active high-risk vendors whose security assessments are expired or missing.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Vendor Assessment Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Assume 'vendors' is a list of active vendors from the VRM API<br/>
+                import datetime<br/><br/>
+                for vendor in vendors:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if vendor['risk_tier'] == 'High':<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;last_assessment = datetime.datetime.strptime(vendor['last_assessment_date'], '%Y-%m-%d')<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (datetime.datetime.now() - last_assessment).days &gt; 365:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA RISK: High-risk vendor &#123;vendor['name']&#125; has an expired security assessment.")
+              </code>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

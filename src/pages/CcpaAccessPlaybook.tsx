@@ -98,6 +98,36 @@ export function CcpaAccessPlaybook() {
             </div>
           </div>
         </div>
+        {/* 3. Physical Access */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <ShieldAlert className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. Physical Access Controls (Section 7123(c)(3)(D))</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure physical access to personal information is restricted and monitored (e.g., badges, clean-desk policies).
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Badge Access Reconciliation:</strong> Extract physical badge access logs (e.g., Lenel, Brivo) and compare against the HRIS termination list to identify active badges for terminated employees.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Terminated User Badge Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Assume 'terminated_users' is a list of recently terminated employee IDs from HRIS<br/>
+                # Assume 'active_badges' is a list of active badge assignments from the physical security system<br/><br/>
+                for user in terminated_users:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if user['id'] in active_badges:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA VIOLATION: Terminated user &#123;user['name']&#125; still has an active physical badge.")
+              </code>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

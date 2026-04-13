@@ -18,11 +18,42 @@ export function CcpaMonitoringPlaybook() {
       <div className="space-y-6">
         <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Automated Audit Procedures</h2>
 
+        {/* 1. Vulnerability Scans */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Search className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">1. Vulnerability Scans & Pen Testing (Section 7123(c)(6))</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure internal/external vulnerability scans and penetration tests are performed regularly.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Scan Coverage:</strong> Query the vulnerability management tool (e.g., Qualys) to ensure all active IP addresses from the cloud environment have been scanned within the last 30 days.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Scan Coverage Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Assume 'aws_ips' is a set of all active EC2 IP addresses<br/>
+                # Assume 'scanned_ips' is a set of IPs scanned by Qualys in the last 30 days<br/><br/>
+                unscanned_ips = aws_ips - scanned_ips<br/><br/>
+                if unscanned_ips:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA RISK: Found &#123;len(unscanned_ips)&#125; active IPs not scanned for vulnerabilities in the last 30 days.")
+              </code>
+            </div>
+          </div>
+        </div>
+
         {/* 2. Audit-log Management */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
             <FileText className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">1. Audit-log Management (Section 7123(c)(7))</h3>
+            <h3 className="text-lg font-semibold text-slate-900">2. Audit-log Management (Section 7123(c)(7))</h3>
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">
@@ -51,11 +82,30 @@ export function CcpaMonitoringPlaybook() {
           </div>
         </div>
 
+        {/* 3. Network Monitoring */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Activity className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">3. Network Monitoring & Defenses (Section 7123(c)(8))</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure IDS/IPS and DLP systems are actively monitoring the network for unauthorized access or data exfiltration.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>DLP Alert Volume:</strong> Query the DLP solution API to ensure it is actively generating alerts and that critical alerts are being triaged within the SLA.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         {/* 4. Antivirus */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
             <ShieldCheck className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">2. Antivirus and Antimalware (Section 7123(c)(9))</h3>
+            <h3 className="text-lg font-semibold text-slate-900">4. Antivirus and Antimalware (Section 7123(c)(9))</h3>
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">

@@ -54,11 +54,43 @@ export function CcpaInfrastructurePlaybook() {
           </div>
         </div>
 
+        {/* 2. Network Segmentation */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Server className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">2. Network Segmentation (Section 7123(c)(10))</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure the information system is segmented to prevent lateral movement of malicious actors.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>VPC Peering Checks:</strong> Query cloud environments (e.g., AWS EC2) to verify that production VPCs containing personal information are not broadly peered with development or testing VPCs.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (AWS VPC Peering Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                import boto3<br/><br/>
+                ec2 = boto3.client('ec2')<br/>
+                peerings = ec2.describe_vpc_peering_connections()['VpcPeeringConnections']<br/><br/>
+                for peer in peerings:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;if peer['Status']['Code'] == 'active':<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"Review Active Peering: &#123;peer['RequesterVpcInfo']['VpcId']&#125; &lt;-&gt; &#123;peer['AccepterVpcInfo']['VpcId']&#125;")
+              </code>
+            </div>
+          </div>
+        </div>
+
         {/* 3. Ports and Services */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
             <ShieldCheck className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">2. Ports, Services, and Protocols (Section 7123(c)(11))</h3>
+            <h3 className="text-lg font-semibold text-slate-900">3. Ports, Services, and Protocols (Section 7123(c)(11))</h3>
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-600">

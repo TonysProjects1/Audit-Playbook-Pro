@@ -62,6 +62,37 @@ export function CcpaDataProtectionPlaybook() {
           </div>
         </div>
 
+        {/* 2. Inventory and Management */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <HardDrive className="h-6 w-6 text-indigo-600" />
+            <h3 className="text-lg font-semibold text-slate-900">2. Inventory & Management (Section 7123(c)(4))</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <p className="text-sm text-slate-600">
+              <strong>Audit Objective:</strong> Ensure personal information, hardware, and software are inventoried, and unauthorized devices are prevented from connecting.
+            </p>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                <li><strong>Asset Inventory Reconciliation:</strong> Compare the Mobile Device Management (MDM) inventory (e.g., Jamf, Intune) against the active directory to identify unmanaged devices accessing corporate resources.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+                <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (MDM vs IdP Check):
+              </h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                # Assume 'idp_devices' is a set of device IDs authenticating via IdP<br/>
+                # Assume 'mdm_devices' is a set of managed device IDs from MDM<br/><br/>
+                unmanaged_devices = idp_devices - mdm_devices<br/><br/>
+                if unmanaged_devices:<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(f"CCPA RISK: Found &#123;len(unmanaged_devices)&#125; unmanaged devices accessing the network.")
+              </code>
+            </div>
+          </div>
+        </div>
+
         {/* 3. Retention and Disposal */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
