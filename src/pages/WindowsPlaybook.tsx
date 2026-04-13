@@ -200,8 +200,58 @@ export function WindowsPlaybook() {
             </div>
           </div>
         </div>
+        {/* 4. Validating On-Premises AD Integrations */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
+            <Network className="h-6 w-6 text-emerald-600" />
+            <h3 className="text-lg font-semibold text-slate-900">4. Validating On-Premises AD Integrations (Shadow IT)</h3>
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                <strong>Audit Objective:</strong> Programmatically identify all systems and applications integrated with on-premises Active Directory to detect Shadow IT and unmanaged service accounts.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Approach:</strong> Combine directory configuration queries, authentication telemetry, LDAP inspection, and network flow analysis to build a comprehensive inventory of AD-integrated applications.
+              </p>
+              <p className="text-sm text-slate-600">
+                <strong>Why this works:</strong> Unlike cloud identity providers (like Entra ID) that have a centralized "App Registrations" pane, on-prem AD integrations are decentralized. Relying on multiple telemetry sources ensures 100% population coverage of integrated apps.
+              </p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Continuous Auditing Methods:</h4>
+              <ul className="space-y-3 text-sm text-slate-700 list-disc pl-5">
+                <li>
+                  <strong>Directory Configuration (Static):</strong> Query AD for Service Principal Names (SPNs) and accounts with Kerberos Delegation (<code>TrustedForDelegation</code> or <code>TrustedToAuthForDelegation</code>). Any new SPN indicates a newly integrated application.
+                </li>
+                <li>
+                  <strong>Authentication Telemetry (Behavioral):</strong> Analyze Domain Controller event logs via SIEM. Look for <code>Event ID 4624</code> (Logon Type 3) spikes from specific IPs, and <code>Event ID 4769</code> (Kerberos Service Ticket Requested) to generate a dynamic inventory of Kerberos-integrated apps.
+                </li>
+                <li>
+                  <strong>LDAP Query Logging (Deep Inspection):</strong> Enable Field Engineering Diagnostic Logging to capture <code>Event ID 1644</code> (LDAP Search). This reveals legacy apps doing LDAP binds, showing the Client IP, Starting Node, and LDAP Filter.
+                </li>
+                <li>
+                  <strong>Network Telemetry:</strong> Query network flow logs (firewalls, NDR tools) for internal IPs communicating with Domain Controllers over TCP/UDP 389 (LDAP), TCP 636 (LDAPS), TCP/UDP 88 (Kerberos), and TCP 3268/3269 (Global Catalog).
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Splunk SPL Query (Kerberos Service Ticket Requests):</h4>
+              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+                index=windows sourcetype=wineventlog:security EventCode=4769<br/>
+                | stats count min(_time) as first_seen max(_time) as last_seen by Client_Address, Service_Name<br/>
+                | eval first_seen=strftime(first_seen, "%Y-%m-%d %H:%M:%S")<br/>
+                | eval last_seen=strftime(last_seen, "%Y-%m-%d %H:%M:%S")<br/>
+                | sort - count
+              </code>
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+                <strong>Query Concept:</strong> Groups Kerberos service ticket requests by the client IP and the requested service. This programmatically builds an inventory of which applications are actively authenticating against AD services.<br/><br/>
+                <strong>Enterprise Assumptions:</strong> Assumes Domain Controllers are forwarding Security Event Logs to the SIEM and that Kerberos Service Ticket Operations auditing is enabled.
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      {/* Reporting & Open-Source Tools */}
       <div className="mt-12 space-y-6">
         <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Reporting & Open-Source Tools</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

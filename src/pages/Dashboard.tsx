@@ -1,269 +1,189 @@
-import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock, LayoutDashboard, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
+const playbooks = [
+  {
+    name: "Entra ID (Azure AD)",
+    description: "Identity & Access Management, Conditional Access, PIM, and Enterprise Applications.",
+    type: "Platform",
+    path: "/playbooks/entra-id",
+    icon: ShieldAlert,
+  },
+  {
+    name: "AWS IAM & Security",
+    description: "IAM Policies, S3 Bucket Security, Security Groups, and CloudTrail monitoring.",
+    type: "Platform",
+    path: "/playbooks/aws",
+    icon: Server,
+  },
+  {
+    name: "Zero Trust Architecture",
+    description: "Micro-segmentation, continuous verification, and device posture checks.",
+    type: "Platform",
+    path: "/playbooks/zero-trust",
+    icon: Lock,
+  },
+  {
+    name: "Shadow IT & SaaS",
+    description: "Deep-dive testing strategy across SWG, EDR, CASB, and Identity.",
+    type: "Platform",
+    path: "/playbooks/shadow-it",
+    icon: EyeOff,
+  },
+  {
+    name: "Network Security",
+    description: "100% Population Coverage & Continuous Auditing",
+    type: "Automation",
+    path: "/automation/network-security",
+    icon: Workflow,
+  },
+  {
+    name: "SSO & Identity Coverage",
+    description: "Reconcile IdP data with network telemetry to detect Shadow Auth.",
+    type: "Automation",
+    path: "/automation/sso-coverage",
+    icon: Fingerprint,
+  },
+  {
+    name: "Endpoint & Agent Health",
+    description: "Multi-way reconciliation between AD, CMDB, and EDR consoles.",
+    type: "Automation",
+    path: "/automation/endpoint-health",
+    icon: MonitorSmartphone,
+  },
+  {
+    name: "CI/CD & DevSecOps",
+    description: "Monitor source code repos for security bypasses and secrets.",
+    type: "Automation",
+    path: "/automation/cicd-pipeline",
+    icon: GitBranch,
+  },
+  {
+    name: "HR Offboarding SLA",
+    description: "Mathematically prove terminated employees have access revoked.",
+    type: "Automation",
+    path: "/automation/hr-offboarding",
+    icon: UserMinus,
+  },
+  {
+    name: "Vuln Management SLA",
+    description: "Programmatic verification of scanning coverage and SLA enforcement.",
+    type: "Automation",
+    path: "/automation/vuln-management",
+    icon: Bug,
+  },
+  {
+    name: "Cloud IAM Entitlements",
+    description: "Detect over-privileged cloud identities and unused roles.",
+    type: "Automation",
+    path: "/automation/cloud-iam",
+    icon: Cloud,
+  },
+  {
+    name: "SaaS DLP & Exposure",
+    description: "Programmatic detection of sensitive data shared publicly via SaaS.",
+    type: "Automation",
+    path: "/automation/saas-dlp",
+    icon: FileLock,
+  }
+];
 
 export function Dashboard() {
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">IT Audit Dashboard</h1>
-        <p className="mt-2 text-lg text-slate-600">
-          Welcome to the Fortune 100 IT Audit Playbook. Select a platform below to view detailed audit procedures, risks, and queries.
-        </p>
+    <div className="space-y-8 pb-12">
+      {/* Intro Section */}
+      <div className="mb-10">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 mb-4">Enterprise IT Audit & Compliance Hub</h1>
+        <div className="text-slate-600 space-y-6">
+          <p className="text-lg max-w-4xl leading-relaxed">
+            Welcome to the centralized hub for enterprise IT audit procedures, risk assessments, and continuous monitoring strategies. This platform is designed to guide auditors through complex technological environments and regulatory requirements.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <LayoutDashboard className="h-5 w-5 text-indigo-600" />
+                Application Layout
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Use the top navigation to switch between our two primary tracks:
+              </p>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                <li><strong className="text-slate-900">1. General Auditing:</strong> Standard IT infrastructure, security domains, and automation strategies.</li>
+                <li><strong className="text-slate-900">2. CCPA Cyber Audit:</strong> Specialized procedures mapped directly to California Privacy Protection Agency (CPPA) Section 7123 requirements.</li>
+              </ul>
+            </div>
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <BookOpen className="h-5 w-5 text-indigo-600" />
+                Playbook Types
+              </h3>
+              <ul className="space-y-4 text-sm text-slate-600">
+                <li>
+                  <strong className="text-slate-900 block mb-1">Platform Playbooks:</strong> 
+                  Deep-dive audit procedures, risk vectors, and specific queries tailored to individual technologies (e.g., AWS, Entra ID).
+                </li>
+                <li>
+                  <strong className="text-slate-900 block mb-1">Automation Playbooks:</strong> 
+                  Strategies for continuous auditing, achieving 100% population coverage, and programmatic SLA enforcement across the enterprise.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Entra ID Card */}
-        <Link to="/playbooks/entra-id" className="group block h-full">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-              <div className="h-12 w-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                <ShieldAlert className="h-6 w-6" />
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 ring-1 ring-rose-600/10">
-                High Risk
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Entra ID (Azure AD)</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">
-              Identity & Access Management, Conditional Access, PIM, and Enterprise Applications.
-            </p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Playbook <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* AWS Card */}
-        <Link to="/playbooks/aws" className="group block h-full">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-              <div className="h-12 w-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                <Server className="h-6 w-6" />
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 ring-1 ring-rose-600/10">
-                High Risk
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">AWS IAM & Security</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">
-              IAM Policies, S3 Bucket Security, Security Groups, and CloudTrail monitoring.
-            </p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Playbook <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* Zero Trust Card */}
-        <Link to="/playbooks/zero-trust" className="group block h-full">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-              <div className="h-12 w-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                <Lock className="h-6 w-6" />
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 ring-1 ring-amber-600/20">
-                Medium Risk
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Zero Trust Architecture</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">
-              Micro-segmentation, continuous verification, and device posture checks.
-            </p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Playbook <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* Shadow IT Card */}
-        <Link to="/playbooks/shadow-it" className="group block h-full">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-rose-50/50 rounded-bl-full -z-10"></div>
-            <div className="flex items-center justify-between mb-4">
-              <div className="h-12 w-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                <EyeOff className="h-6 w-6" />
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 ring-1 ring-rose-600/20">
-                Critical Risk
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Shadow IT & SaaS</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">
-              Deep-dive testing strategy across SWG, EDR, CASB, and Identity.
-            </p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Playbook <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
+      {/* Playbooks Table Section */}
+      <div className="mt-12">
+        <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2 border-b border-slate-200 pb-2">
+          <BookOpen className="h-6 w-6 text-indigo-600" />
+          Playbook Directory
+        </h2>
         
-        {/* Automation Card */}
-        <Link to="/automation/network-security" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <Workflow className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Network Security</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">100% Population Coverage & Continuous Auditing</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm text-slate-600">
+              <thead className="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <tr>
+                  <th className="px-6 py-4 font-semibold">Playbook Name</th>
+                  <th className="px-6 py-4 font-semibold">Type</th>
+                  <th className="px-6 py-4 font-semibold">Description</th>
+                  <th className="px-6 py-4 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {playbooks.map((playbook, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50 transition-colors group">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className={`p-2 rounded-lg ${playbook.type === 'Platform' ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-700'}`}>
+                          <playbook.icon className="h-5 w-5" />
+                        </div>
+                        <span className="font-semibold text-slate-900">{playbook.name}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
+                        playbook.type === 'Platform' 
+                          ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-600/20' 
+                          : 'bg-purple-50 text-purple-700 ring-1 ring-purple-600/20'
+                      }`}>
+                        {playbook.type}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 leading-relaxed max-w-md">
+                      {playbook.description}
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <Link to={playbook.path} className="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+                        View <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </Link>
-
-        {/* SSO Automation Card */}
-        <Link to="/automation/sso-coverage" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <Fingerprint className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">SSO & Identity Coverage</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">Reconcile IdP data with network telemetry to detect Shadow Auth.</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* Endpoint Health Card */}
-        <Link to="/automation/endpoint-health" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <MonitorSmartphone className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Endpoint & Agent Health</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">Multi-way reconciliation between AD, CMDB, and EDR consoles.</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* CI/CD Pipeline Card */}
-        <Link to="/automation/cicd-pipeline" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <GitBranch className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">CI/CD & DevSecOps</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">Monitor source code repos for security bypasses and secrets.</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* HR Offboarding Card */}
-        <Link to="/automation/hr-offboarding" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <UserMinus className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">HR Offboarding SLA</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">Mathematically prove terminated employees have access revoked.</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* Vuln Management Card */}
-        <Link to="/automation/vuln-management" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <Bug className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Vuln Management SLA</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">Programmatic verification of scanning coverage and SLA enforcement.</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* Cloud IAM Card */}
-        <Link to="/automation/cloud-iam" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <Cloud className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Cloud IAM Entitlements</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">Detect over-privileged cloud identities and unused roles.</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
-
-        {/* SaaS DLP Card */}
-        <Link to="/automation/saas-dlp" className="group block h-full">
-          <div className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all duration-300 h-full flex flex-col relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                  <FileLock className="h-6 w-6" />
-                </div>
-              </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
-                Automation
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">SaaS DLP & Exposure</h3>
-            <p className="text-sm text-slate-600 flex-1 leading-relaxed">Programmatic detection of sensitive data shared publicly via SaaS.</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-              View Strategy <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
