@@ -44,22 +44,22 @@ const automationNavigation = [
 
 export function Sidebar({ onClose }: { onClose: () => void }) {
   return (
-    <div className="flex h-full flex-col bg-slate-50/50">
-      <div className="flex h-16 items-center justify-between px-6 border-b border-slate-200 bg-white">
+    <div className="flex h-full flex-col bg-slate-950">
+      <div className="flex h-16 items-center justify-between px-6 border-b border-slate-800 bg-slate-900">
         <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-sm">
-            <ShieldAlert className="h-5 w-5 text-white" />
+          <div className="h-8 w-8 rounded-sm bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shadow-[0_0_10px_rgba(6,182,212,0.2)]">
+            <ShieldAlert className="h-5 w-5 text-cyan-400" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-slate-900">AuditPlaybook</span>
+          <span className="text-lg font-bold tracking-tight text-slate-100 font-mono">AuditPlaybook</span>
         </div>
-        <button onClick={onClose} className="lg:hidden text-slate-500">
+        <button onClick={onClose} className="lg:hidden text-slate-400 hover:text-cyan-400">
           <X className="h-5 w-5" />
         </button>
       </div>
 
       <div className="flex-1 overflow-y-auto py-6">
         <nav className="space-y-1 px-3">
-          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-500 font-mono">
             Platform Playbooks
           </div>
           {navigation.map((item) => (
@@ -68,10 +68,10 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
               to={item.href}
               onClick={onClose}
               className={({ isActive }) =>
-                `group flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
+                `group flex items-center rounded-sm px-3 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/50'
-                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                    ? 'bg-slate-800 text-cyan-400 shadow-sm ring-1 ring-cyan-500/30 border-l-2 border-cyan-400'
+                    : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
                 }`
               }
             >
@@ -79,7 +79,7 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
                 <>
                   <item.icon
                     className={`mr-3 h-5 w-5 flex-shrink-0 transition-colors ${
-                      isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-500'
+                      isActive ? 'text-cyan-400' : 'text-slate-500 group-hover:text-cyan-400/70'
                     }`}
                     aria-hidden="true"
                   />
@@ -91,7 +91,7 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
         </nav>
 
         <nav className="space-y-1 px-3 mt-8">
-          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-500 font-mono">
             Automation Playbooks
           </div>
           {automationNavigation.map((item) => (
@@ -100,10 +100,10 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
               to={item.href}
               onClick={onClose}
               className={({ isActive }) =>
-                `group flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
+                `group flex items-center rounded-sm px-3 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/50'
-                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                    ? 'bg-slate-800 text-cyan-400 shadow-sm ring-1 ring-cyan-500/30 border-l-2 border-cyan-400'
+                    : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
                 }`
               }
             >
@@ -111,7 +111,7 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
                 <>
                   <item.icon
                     className={`mr-3 h-5 w-5 flex-shrink-0 transition-colors ${
-                      isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-500'
+                      isActive ? 'text-cyan-400' : 'text-slate-500 group-hover:text-cyan-400/70'
                     }`}
                     aria-hidden="true"
                   />
@@ -123,10 +123,10 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
         </nav>
       </div>
       
-      <div className="p-4 bg-slate-50/50">
-        <div className="rounded-xl bg-white p-4 border border-slate-200 shadow-sm">
-          <h4 className="text-sm font-semibold text-slate-900">Compliance Frameworks</h4>
-          <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+      <div className="p-4 bg-slate-950">
+        <div className="rounded-sm bg-slate-900 p-4 border border-slate-800 shadow-sm">
+          <h4 className="text-sm font-semibold text-slate-100 font-mono">Compliance Frameworks</h4>
+          <p className="mt-1 text-xs text-slate-400 leading-relaxed">
             Mapped to SOX, SOC 2, ISO 27001, and NIST CSF.
           </p>
         </div>

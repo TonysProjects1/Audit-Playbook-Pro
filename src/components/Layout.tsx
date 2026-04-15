@@ -11,37 +11,37 @@ export function Layout({ children }: { children: ReactNode }) {
   const isCcpa = location.pathname.startsWith('/ccpa');
 
   return (
-    <div className="flex h-screen w-full bg-[#f8fafc] overflow-hidden font-sans">
+    <div className="flex h-screen w-full bg-slate-950 overflow-hidden font-sans text-slate-300">
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 z-20 bg-slate-900/50 lg:hidden"
+          className="fixed inset-0 z-20 bg-black/80 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-30 w-64 transform bg-white border-r border-slate-200 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <div className={`fixed inset-y-0 left-0 z-30 w-64 transform bg-slate-900 border-r border-slate-800 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         {isCcpa ? <CcpaSidebar onClose={() => setSidebarOpen(false)} /> : <Sidebar onClose={() => setSidebarOpen(false)} />}
       </div>
 
       {/* Main content */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex flex-col border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-10">
+        <header className="flex flex-col border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-10">
           <div className="flex h-16 items-center justify-between px-4 lg:px-8">
             <div className="flex items-center gap-4">
               <button 
                 onClick={() => setSidebarOpen(true)}
-                className="lg:hidden p-2 -ml-2 text-slate-500 hover:text-slate-700"
+                className="lg:hidden p-2 -ml-2 text-slate-400 hover:text-cyan-400"
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div className="text-sm font-semibold text-slate-800">
-                Fortune 100 IT Audit Playbook
+              <div className="text-sm font-semibold text-slate-100 font-mono tracking-tight">
+                FORTUNE 100 IT AUDIT PLAYBOOK
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="h-8 w-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xs font-bold text-indigo-600 shadow-sm">
+              <div className="h-8 w-8 rounded-sm bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-xs font-bold text-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.2)]">
                 AF
               </div>
             </div>
@@ -49,16 +49,16 @@ export function Layout({ children }: { children: ReactNode }) {
           
           {/* Tabs */}
           <div className="px-4 lg:px-8 pb-3">
-            <div className="inline-flex p-1 space-x-1 bg-slate-100/80 rounded-xl border border-slate-200/50">
+            <div className="inline-flex p-1 space-x-1 bg-slate-900 rounded-sm border border-slate-800">
               <Link 
                 to="/" 
-                className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${!isCcpa ? 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}
+                className={`px-4 py-1.5 text-sm font-mono rounded-sm transition-all duration-200 ${!isCcpa ? 'bg-slate-800 text-cyan-400 shadow-sm ring-1 ring-cyan-500/30' : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800/50'}`}
               >
                 General Audit
               </Link>
               <Link 
                 to="/ccpa" 
-                className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${isCcpa ? 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}
+                className={`px-4 py-1.5 text-sm font-mono rounded-sm transition-all duration-200 ${isCcpa ? 'bg-slate-800 text-cyan-400 shadow-sm ring-1 ring-cyan-500/30' : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800/50'}`}
               >
                 CCPA Cybersecurity Audit
               </Link>
