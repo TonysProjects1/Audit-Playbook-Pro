@@ -252,6 +252,123 @@ export function WindowsPlaybook() {
           </div>
         </div>
       </div>
+      {/* Corpus of Best Practices */}
+      <div className="mt-12 space-y-6">
+        <div className="flex items-center gap-3 mb-4 border-b border-slate-200 pb-2">
+          <ShieldAlert className="h-6 w-6 text-emerald-600" />
+          <h2 className="text-2xl font-bold text-slate-900">Corpus of Best Practices</h2>
+        </div>
+        <p className="text-sm text-slate-600 mb-6">
+          The following configurations represent critical security baselines for On-Premises Active Directory. These settings should be explicitly verified during an audit. Deviations must be formally risk-accepted by leadership.
+        </p>
+
+        <div className="grid grid-cols-1 gap-4">
+          {/* Practice 1 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Local Administrator Password Solution (LAPS)</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                Windows LAPS automatically manages and backs up the password of a local administrator account on your Azure Active Directory-joined or Windows Server Active Directory-joined devices. Passwords must be unique, randomly generated, and rotated regularly.
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">If local admin passwords are shared across workstations (e.g., deployed via a golden image), an attacker compromising one machine can use Pass-the-Hash to move laterally across the entire network.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Query AD computer objects for the <code>ms-Mcs-AdmPwd</code> (Legacy LAPS) or <code>msLAPS-Password</code> (Windows LAPS) attribute. Verify the attribute is populated and the expiration time is within the required rotation window. Use tools like <code>Find-LAPSDelegatedGroups</code> to ensure only authorized Tier 1/Tier 2 admins have read access to these password attributes.</p>
+              </div>
+              <a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                Microsoft Docs: Windows LAPS overview <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Practice 2 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Enterprise Access Model (Tiered Administration)</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                Administrative access must be segmented into tiers (e.g., Tier 0 for Domain Controllers, Tier 1 for Servers, Tier 2 for Workstations). A Tier 0 administrator must never log into a lower-tier asset, as their credentials could be cached and stolen.
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">A Domain Admin logging into a compromised workstation leaves behind credential artifacts (e.g., in LSASS). Attackers can harvest these to instantly escalate to full domain compromise.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Review Group Policy Objects (GPOs) applied to Workstations and Servers. Verify "Deny log on locally" and "Deny access to this computer from the network" User Rights Assignments explicitly include Tier 0 (Domain Admin) groups. Use BloodHound to mathematically verify no path exists from a Tier 2 asset to a Tier 0 account.</p>
+              </div>
+              <a href="https://learn.microsoft.com/en-us/security/compass/privileged-access-access-model" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                Microsoft Docs: Enterprise access model <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Practice 3 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Secure AD CS Certificate Templates (Prevent ESC1-8)</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                Active Directory Certificate Services (AD CS) templates must be strictly controlled. Templates that allow Client Authentication and permit the enrollee to supply the Subject Alternative Name (SAN) must require manager approval or be restricted to highly privileged groups.
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">Any standard domain user can request a certificate masquerading as a Domain Admin (e.g., ESC1 vulnerability), leading to instant, unauthenticated domain takeover.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Use tools like <code>Certipy</code> or <code>Certify</code> to enumerate published templates. Look for templates where <code>Client Authentication</code> is enabled, <code>Enrollee Supplies Subject</code> is true, and enrollment rights are granted to <code>Domain Users</code> or <code>Authenticated Users</code>. Verify these templates require manager approval or are restricted to Tier 0 admins.</p>
+              </div>
+              <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                SpecterOps: Certified Pre-Owned (AD CS Whitepaper) <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Practice 4 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Disable NTLMv1 and Enforce LDAP Signing</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                Legacy authentication protocols must be disabled. NTLMv1 must be disabled via Group Policy (Network Security: Restrict NTLM). LDAP signing and channel binding must be enforced on Domain Controllers to prevent cleartext credential transmission.
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">Attackers can easily intercept and relay NTLMv1 or cleartext LDAP authentication traffic (e.g., using Responder or NTLMRelayx) to impersonate users and compromise systems.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Review the Default Domain Controllers Policy GPO. Verify "Domain controller: LDAP server signing requirements" is set to "Require signing". Verify "Network security: Restrict NTLM: NTLM authentication in this domain" is configured to deny. Corroborate by checking DC Event Logs for Event ID 2889 (Insecure LDAP bind) and Event ID 4624 (NTLMv1).</p>
+              </div>
+              <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                Microsoft Docs: Enable LDAP signing in Windows Server <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="mt-12 space-y-6">
         <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Reporting & Open-Source Tools</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

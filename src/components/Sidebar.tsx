@@ -60,7 +60,7 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
       <div className="flex-1 overflow-y-auto py-6">
         <nav className="space-y-1 px-3">
           <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Playbooks
+            Platform Playbooks
           </div>
           {navigation.map((item) => (
             <NavLink

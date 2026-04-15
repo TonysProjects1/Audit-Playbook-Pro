@@ -234,163 +234,121 @@ export function EntraIdPlaybook() {
         </div>
       </div>
 
-      {/* Best Practices */}
-      <div className="bg-slate-900 rounded-xl p-6 text-white shadow-lg">
-        <div className="flex items-center gap-3 mb-4">
-          <Shield className="h-6 w-6 text-emerald-400" />
-          <h2 className="text-xl font-bold">Industry Best Practices</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <h3 className="text-emerald-400 font-semibold mb-2">Break-Glass Accounts</h3>
-            <p className="text-slate-300 text-sm">
-              Maintain 2+ emergency access accounts. They should be excluded from Conditional Access MFA policies but heavily monitored via Azure Monitor alerts. Passwords should be split-knowledge and stored in physical safes or secure vaults.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-emerald-400 font-semibold mb-2">Continuous Access Evaluation (CAE)</h3>
-            <p className="text-slate-300 text-sm">
-              Enable CAE to allow Entra ID to revoke access tokens in near real-time based on critical events (e.g., password reset, user location change, account disablement).
-            </p>
-          </div>
-          <div>
-            <h3 className="text-emerald-400 font-semibold mb-2">Identity Protection</h3>
-            <p className="text-slate-300 text-sm">
-              Implement user risk and sign-in risk policies. High-risk sign-ins should automatically require MFA or block access. High-risk users should be forced to perform a secure password reset.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-emerald-400 font-semibold mb-2">Log Retention</h3>
-            <p className="text-slate-300 text-sm">
-              Entra ID default log retention is 30 days (P1/P2). Ensure sign-in and audit logs are exported to a SIEM (e.g., Microsoft Sentinel, Splunk) or Azure Storage Account for long-term retention (1+ years).
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Continuous Auditing & Advanced Controls */}
+      {/* Corpus of Best Practices */}
       <div className="mt-12 space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Continuous Auditing & Ecosystem Controls</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Continuous Auditing */}
-          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-sky-100 rounded-lg text-sky-600">
-                <RefreshCw className="h-5 w-5" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900">Continuous Auditing</h3>
-            </div>
-            <p className="text-sm text-slate-600 mb-4">
-              Transition from point-in-time audits to continuous control monitoring using native Microsoft tooling.
-            </p>
-            <ul className="space-y-2 text-sm text-slate-700">
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" /> Monitor <strong>Azure AD Identity Protection</strong> for real-time user and sign-in risks.</li>
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" /> Ingest Entra ID diagnostic logs into <strong>Microsoft Sentinel</strong> with automated playbooks for PIM activations.</li>
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" /> Implement <strong>Continuous Access Evaluation (CAE)</strong> for immediate session revocation.</li>
-            </ul>
-          </div>
-
-          {/* Infrastructure Controls */}
-          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600">
-                <MonitorSmartphone className="h-5 w-5" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900">Infrastructure Adoption</h3>
-            </div>
-            <p className="text-sm text-slate-600 mb-4">
-              Ensure Microsoft security controls are uniformly applied across all infrastructure assets.
-            </p>
-            <ul className="space-y-2 text-sm text-slate-700">
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 flex-shrink-0" /> Validate <strong>Defender for Servers / Endpoint</strong> coverage across all VMs and endpoints.</li>
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 flex-shrink-0" /> Audit <strong>Azure Policy</strong> compliance states to ensure baseline security configurations are enforced.</li>
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 flex-shrink-0" /> Check <strong>Azure Arc</strong> enrollment for on-premises and multi-cloud server management.</li>
-            </ul>
-          </div>
-
-          {/* Shadow IT Remediation */}
-          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-rose-100 rounded-lg text-rose-600">
-                <EyeOff className="h-5 w-5" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900">Shadow IT Remediation</h3>
-            </div>
-            <p className="text-sm text-slate-600 mb-4">
-              Identify and control unsanctioned applications accessing corporate data.
-            </p>
-            <ul className="space-y-2 text-sm text-slate-700">
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 flex-shrink-0" /> Utilize <strong>Defender for Cloud Apps (MDA)</strong> to discover unsanctioned SaaS usage.</li>
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 flex-shrink-0" /> Audit <strong>OAuth Consent Grants</strong> to identify malicious or overly permissive third-party apps.</li>
-              <li className="flex gap-2"><div className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 flex-shrink-0" /> Review policies blocking unsanctioned apps at the endpoint via Defender network protection.</li>
-            </ul>
-          </div>
+        <div className="flex items-center gap-3 mb-4 border-b border-slate-200 pb-2">
+          <Shield className="h-6 w-6 text-emerald-600" />
+          <h2 className="text-2xl font-bold text-slate-900">Corpus of Best Practices</h2>
         </div>
-      </div>
-
-      {/* 100% Testing Advised */}
-      <div className="mt-12 bg-red-50 border border-red-200 rounded-xl p-6 shadow-sm">
-        <div className="flex items-center gap-3 mb-4">
-          <Target className="h-6 w-6 text-red-600" />
-          <h3 className="text-xl font-bold text-red-900">Areas Requiring 100% Population Testing</h3>
-        </div>
-        <p className="text-sm text-red-800 mb-4">
-          For Fortune 100 environments, sampling is insufficient for highly privileged or critical control areas. The following domains <strong>must</strong> be tested across the entire population (100% coverage):
+        <p className="text-sm text-slate-600 mb-6">
+          The following configurations represent critical security baselines for Entra ID. These settings should be explicitly verified during an audit. Deviations must be formally risk-accepted by leadership.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white p-4 rounded-lg border border-red-100 shadow-sm">
-            <h4 className="font-semibold text-slate-900 mb-1">1. Global & Privileged Administrators</h4>
-            <p className="text-xs text-slate-600">100% verification that all Global Admin, Privileged Role Admin, and Security Admin accounts are tied to authorized personnel, use PIM, and enforce MFA.</p>
-          </div>
-          <div className="bg-white p-4 rounded-lg border border-red-100 shadow-sm">
-            <h4 className="font-semibold text-slate-900 mb-1">2. Conditional Access Exclusions</h4>
-            <p className="text-xs text-slate-600">100% review of all users, groups, and service principals excluded from core Conditional Access policies (e.g., MFA requirements, legacy auth blocking).</p>
-          </div>
-          <div className="bg-white p-4 rounded-lg border border-red-100 shadow-sm">
-            <h4 className="font-semibold text-slate-900 mb-1">3. Break-Glass / Emergency Accounts</h4>
-            <p className="text-xs text-slate-600">100% validation of emergency access accounts, ensuring passwords are rotated, stored securely, and monitoring alerts are active and untested.</p>
-          </div>
-          <div className="bg-white p-4 rounded-lg border border-red-100 shadow-sm">
-            <h4 className="font-semibold text-slate-900 mb-1">4. High-Privilege Service Principals</h4>
-            <p className="text-xs text-slate-600">100% audit of App Registrations and Enterprise Apps holding Directory.ReadWrite.All, RoleManagement.ReadWrite.Directory, or AppRoleAssignment.ReadWrite.All permissions.</p>
-          </div>
-        </div>
-      </div>
 
-      {/* References & Further Reading */}
-      <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm">
-        <div className="flex items-center gap-3 mb-4">
-          <BookOpen className="h-6 w-6 text-slate-600" />
-          <h3 className="text-xl font-bold text-slate-900">Vendor Documentation & Further Reading</h3>
+        <div className="grid grid-cols-1 gap-4">
+          {/* Practice 1 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Block Legacy Authentication</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                Legacy authentication protocols (e.g., POP, IMAP, SMTP) do not support modern Multi-Factor Authentication (MFA). They are the primary vector for password spraying and credential stuffing attacks. A Conditional Access policy must be configured to block these protocols tenant-wide.
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">Attackers can bypass MFA entirely by authenticating via legacy endpoints, leading to immediate account compromise if a password is guessed or leaked.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Review Conditional Access policies. Verify a policy exists where "Client apps" includes "Exchange ActiveSync" and "Other clients", and the "Grant" control is set to "Block access". Corroborate by querying <code>SigninLogs</code> in Sentinel for <code>ClientAppUsed</code> matching legacy protocols with a <code>ResultType == 0</code> (Success).</p>
+              </div>
+              <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/block-legacy-authentication" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                Microsoft Docs: Block legacy authentication <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Practice 2 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Maintain Emergency Access (Break-Glass) Accounts</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                Organizations must maintain two or more emergency access accounts assigned the Global Administrator role. These accounts must be excluded from Conditional Access MFA policies to prevent tenant lockout if the primary MFA provider or network experiences an outage.
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">Complete loss of tenant access (tenant lockout) during a Microsoft MFA outage or a misconfigured Conditional Access policy that blocks all administrators.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Identify designated break-glass accounts. Verify they hold the Global Administrator role. Inspect all Conditional Access policies to ensure these specific accounts are explicitly excluded. Verify Azure Monitor alerts are configured to trigger a high-severity incident if these accounts successfully log in.</p>
+              </div>
+              <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                Microsoft Docs: Manage emergency access accounts <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Practice 3 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Restrict User Consent to Applications</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                By default, users can grant third-party applications access to their corporate data (e.g., reading emails, accessing files). This must be restricted so that users can only consent to apps from verified publishers or apps requiring low-impact permissions. High-impact apps must require admin consent.
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">Illicit consent grants (OAuth Phishing). Attackers trick users into granting a malicious app access to their mailbox, allowing data exfiltration without ever stealing a password or bypassing MFA.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Navigate to <code>Entra ID &gt; Enterprise applications &gt; Consent and permissions</code>. Verify "User consent for applications" is set to "Do not allow user consent" or restricted to verified publishers. Query Graph API for existing Service Principals with high-impact delegated permissions (e.g., <code>Mail.Read</code>) granted by non-admin users.</p>
+              </div>
+              <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                Microsoft Docs: Configure how users consent to applications <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Practice 4 */}
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+            <div className="flex-shrink-0 mt-1">
+              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-1">Implement Continuous Access Evaluation (CAE)</h3>
+              <p className="text-sm text-slate-700 mb-3">
+                CAE allows Entra ID to revoke active access tokens in near real-time based on critical security events (e.g., password reset, user location change, account disablement), rather than waiting for the token to naturally expire (typically 1 hour).
+              </p>
+              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
+                <p className="text-sm text-rose-900 mt-1">If an employee is terminated or an account is compromised, the attacker or former employee can continue accessing corporate resources for up to an hour until the access token expires.</p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-700 mt-1">Navigate to <code>Entra ID &gt; Security &gt; Continuous access evaluation</code>. Verify CAE is enabled (Strict enforcement preferred). Review Sign-in logs, filtering for <code>IsInteractive == false</code>, and check the <code>ContinuousAccessEvaluation</code> details in the authentication context to confirm token revocation events are actively processing.</p>
+              </div>
+              <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+                Microsoft Docs: Continuous access evaluation <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
         </div>
-        <ul className="space-y-3">
-          <li>
-            <a href="https://learn.microsoft.com/en-us/entra/architecture/security-operations-introduction" target="_blank" rel="noopener noreferrer" className="text-sm text-sky-600 hover:text-sky-800 flex items-center gap-1.5 w-fit">
-              Microsoft Entra security operations guide <ExternalLink className="h-3 w-3" />
-            </a>
-          </li>
-          <li>
-            <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access" target="_blank" rel="noopener noreferrer" className="text-sm text-sky-600 hover:text-sky-800 flex items-center gap-1.5 w-fit">
-              Conditional Access architecture and deployment <ExternalLink className="h-3 w-3" />
-            </a>
-          </li>
-          <li>
-            <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure" target="_blank" rel="noopener noreferrer" className="text-sm text-sky-600 hover:text-sky-800 flex items-center gap-1.5 w-fit">
-              What is Microsoft Entra Privileged Identity Management? <ExternalLink className="h-3 w-3" />
-            </a>
-          </li>
-          <li>
-            <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation" target="_blank" rel="noopener noreferrer" className="text-sm text-sky-600 hover:text-sky-800 flex items-center gap-1.5 w-fit">
-              Continuous access evaluation in Microsoft Entra <ExternalLink className="h-3 w-3" />
-            </a>
-          </li>
-          <li>
-            <a href="https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps" target="_blank" rel="noopener noreferrer" className="text-sm text-sky-600 hover:text-sky-800 flex items-center gap-1.5 w-fit">
-              Microsoft Defender for Cloud Apps overview <ExternalLink className="h-3 w-3" />
-            </a>
-          </li>
-        </ul>
       </div>
 
       {/* Reporting & Open-Source Tools */}
