@@ -66,8 +66,8 @@ export default function App() {
 
           {/* Fallback route for other playbooks */}
           <Route path="*" element={
-            <div className="flex flex-col items-center justify-center h-64 text-slate-500">
-              <h2 className="text-xl font-semibold text-slate-900 mb-2">Page Not Found</h2>
+            <div className="flex flex-col items-center justify-center h-64 text-slate-400">
+              <h2 className="text-xl font-semibold text-slate-100 mb-2 font-mono">Page Not Found</h2>
               <p>This playbook is either under construction or does not exist.</p>
             </div>
           } />

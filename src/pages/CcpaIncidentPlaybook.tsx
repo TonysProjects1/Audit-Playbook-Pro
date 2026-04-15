@@ -6,40 +6,40 @@ export function CcpaIncidentPlaybook() {
       {/* Header Section */}
       <div>
         <div className="flex items-center gap-3 mb-2">
-          <AlertTriangle className="h-8 w-8 text-indigo-600" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Incident Response & Continuity</h1>
+          <AlertTriangle className="h-8 w-8 text-cyan-400" />
+          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Incident Response & Continuity</h1>
         </div>
-        <p className="text-lg text-slate-600 max-w-3xl">
+        <p className="text-lg text-slate-400 max-w-3xl">
           CCPA Section 7123(c)(17) and (18). Automated audit procedures for incident response management, testing capabilities, and disaster recovery plans.
         </p>
       </div>
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Automated Audit Procedures</h2>
+        <h2 className="text-2xl font-bold text-slate-100 border-b border-slate-800 pb-2 font-mono">Automated Audit Procedures</h2>
 
         {/* 1. Incident Response */}
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
-            <ShieldAlert className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">1. Incident Response Management (Section 7123(c)(17))</h3>
+        <div className="bg-slate-900 rounded-sm border border-slate-800 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-800 bg-slate-950 px-6 py-4 flex items-center gap-3">
+            <ShieldAlert className="h-6 w-6 text-cyan-400" />
+            <h3 className="text-lg font-semibold text-slate-100 font-mono">1. Incident Response Management (Section 7123(c)(17))</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-400">
               <strong>Audit Objective:</strong> Ensure the business has a documented incident response plan and tests its capabilities.
             </p>
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
-              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <div className="bg-slate-950 p-4 rounded-sm border border-slate-800">
+              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-400 list-disc pl-5">
                 <li><strong>Tabletop Exercise Tracking:</strong> Check the compliance management system (e.g., Jira, GRC tool) to ensure an incident response tabletop exercise ticket was completed within the last 12 months.</li>
                 <li><strong>Incident SLA Monitoring:</strong> Query the ticketing system (e.g., PagerDuty, Jira Service Desk) to measure the Mean Time to Respond (MTTR) for critical security incidents against the documented SLA.</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+              <h4 className="font-semibold text-slate-100 mb-2 text-sm flex items-center gap-2">
                 <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (Jira Incident SLA Check):
               </h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
                 import requests<br/><br/>
                 # Query Jira for critical security incidents in the last 30 days<br/>
                 jql = 'project = SEC AND priority = Critical AND created &gt;= -30d'<br/>
@@ -55,27 +55,27 @@ export function CcpaIncidentPlaybook() {
         </div>
 
         {/* 2. Business Continuity */}
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="border-b border-slate-200 bg-slate-50 px-6 py-4 flex items-center gap-3">
-            <Activity className="h-6 w-6 text-indigo-600" />
-            <h3 className="text-lg font-semibold text-slate-900">2. Business Continuity & Disaster Recovery (Section 7123(c)(18))</h3>
+        <div className="bg-slate-900 rounded-sm border border-slate-800 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-800 bg-slate-950 px-6 py-4 flex items-center gap-3">
+            <Activity className="h-6 w-6 text-cyan-400" />
+            <h3 className="text-lg font-semibold text-slate-100 font-mono">2. Business Continuity & Disaster Recovery (Section 7123(c)(18))</h3>
           </div>
           <div className="p-6 space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-400">
               <strong>Audit Objective:</strong> Ensure the business can recover personal information and maintain operations following a disruptive event or ransomware attack via immutable backups.
             </p>
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm">Automation Logic:</h4>
-              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <div className="bg-slate-950 p-4 rounded-sm border border-slate-800">
+              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Automation Logic:</h4>
+              <ul className="space-y-2 text-sm text-slate-400 list-disc pl-5">
                 <li><strong>Backup Verification:</strong> Query the enterprise backup solution API (e.g., AWS Backup, Rubrik) to verify that all critical databases containing personal information are assigned to an active backup plan.</li>
                 <li><strong>Job Success Rate:</strong> Automate the daily checking of backup job statuses to flag any critical databases where backups have failed for consecutive days.</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-900 mb-2 text-sm flex items-center gap-2">
+              <h4 className="font-semibold text-slate-100 mb-2 text-sm flex items-center gap-2">
                 <Code className="h-4 w-4 text-slate-500" /> Python Automation Snippet (AWS Backup Compliance):
               </h4>
-              <code className="block p-3 bg-slate-900 rounded-lg text-xs font-mono text-emerald-400 break-all mb-3">
+              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
                 import boto3<br/><br/>
                 backup = boto3.client('backup')<br/>
                 jobs = backup.list_backup_jobs(ByState='FAILED')['BackupJobs']<br/><br/>
@@ -86,7 +86,7 @@ export function CcpaIncidentPlaybook() {
                 # Additionally, check if critical DynamoDB/RDS instances lack a backup plan<br/>
                 # using backup.get_supported_resource_types() and comparing against active plans.
               </code>
-              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-sm text-slate-700">
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
                 <strong>Query Concept:</strong> Instead of manually sampling 10 servers to see if they backed up successfully, this script queries the central backup orchestrator to identify 100% of failed backup jobs across the environment, ensuring data availability requirements under CCPA are met.
               </div>
             </div>

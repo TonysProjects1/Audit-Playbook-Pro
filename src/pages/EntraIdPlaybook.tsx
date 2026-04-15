@@ -325,26 +325,26 @@ export function EntraIdPlaybook() {
           </div>
 
           {/* Practice 4 */}
-          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-start gap-4">
+          <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm flex flex-col md:flex-row md:items-start gap-4 hover:border-cyan-500/30 transition-colors">
             <div className="flex-shrink-0 mt-1">
-              <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              <div className="h-8 w-8 rounded-sm bg-emerald-500/10 flex items-center justify-center border border-emerald-500/30">
+                <CheckCircle2 className="h-5 w-5 text-emerald-400" />
               </div>
             </div>
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-slate-900 mb-1">Implement Continuous Access Evaluation (CAE)</h3>
-              <p className="text-sm text-slate-700 mb-3">
+              <h3 className="text-lg font-semibold text-slate-100 mb-1 font-mono">Implement Continuous Access Evaluation (CAE)</h3>
+              <p className="text-sm text-slate-400 mb-3">
                 CAE allows Entra ID to revoke active access tokens in near real-time based on critical security events (e.g., password reset, user location change, account disablement), rather than waiting for the token to naturally expire (typically 1 hour).
               </p>
-              <div className="bg-rose-50 border border-rose-100 rounded-md p-3 mb-3">
-                <span className="text-xs font-bold text-rose-800 uppercase tracking-wider">Risk if not set:</span>
-                <p className="text-sm text-rose-900 mt-1">If an employee is terminated or an account is compromised, the attacker or former employee can continue accessing corporate resources for up to an hour until the access token expires.</p>
+              <div className="bg-rose-500/10 border border-rose-500/30 rounded-sm p-3 mb-3">
+                <span className="text-xs font-bold text-rose-400 uppercase tracking-wider font-mono">Risk if not set:</span>
+                <p className="text-sm text-rose-300 mt-1">If an employee is terminated or an account is compromised, the attacker or former employee can continue accessing corporate resources for up to an hour until the access token expires.</p>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
-                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
-                <p className="text-sm text-slate-700 mt-1">Navigate to <code>Entra ID &gt; Security &gt; Continuous access evaluation</code>. Verify CAE is enabled (Strict enforcement preferred). Review Sign-in logs, filtering for <code>IsInteractive == false</code>, and check the <code>ContinuousAccessEvaluation</code> details in the authentication context to confirm token revocation events are actively processing.</p>
+              <div className="bg-slate-950 border border-slate-800 rounded-sm p-3 mb-3">
+                <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1 font-mono"><Target className="h-3 w-3" /> Audit / Testing Procedure:</span>
+                <p className="text-sm text-slate-300 mt-1">Navigate to <code className="text-emerald-400 bg-black px-1 py-0.5 rounded">Entra ID &gt; Security &gt; Continuous access evaluation</code>. Verify CAE is enabled (Strict enforcement preferred). Review Sign-in logs, filtering for <code className="text-emerald-400 bg-black px-1 py-0.5 rounded">IsInteractive == false</code>, and check the <code className="text-emerald-400 bg-black px-1 py-0.5 rounded">ContinuousAccessEvaluation</code> details in the authentication context to confirm token revocation events are actively processing.</p>
               </div>
-              <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 w-fit">
+              <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation" target="_blank" rel="noopener noreferrer" className="text-sm font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 w-fit">
                 Microsoft Docs: Continuous access evaluation <ExternalLink className="h-3 w-3" />
               </a>
             </div>
@@ -354,38 +354,38 @@ export function EntraIdPlaybook() {
 
       {/* Reporting & Open-Source Tools */}
       <div className="mt-12 space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2">Reporting & Open-Source Tools</h2>
+        <h2 className="text-2xl font-bold text-slate-100 border-b border-slate-800 pb-2 font-mono">Reporting & Open-Source Tools</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Native Reporting */}
-          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-slate-900 p-6 rounded-sm border border-slate-800 shadow-sm hover:border-cyan-500/30 transition-colors">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
+              <div className="p-2 bg-cyan-500/10 rounded-sm text-cyan-400 border border-cyan-500/30">
                 <FileText className="h-5 w-5" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">Native Platform Reports</h3>
+              <h3 className="text-lg font-semibold text-slate-100 font-mono">Native Platform Reports</h3>
             </div>
-            <ul className="space-y-3 text-sm text-slate-700">
-              <li><strong>Entra ID Sign-in & Audit Logs:</strong> The foundational native reports. Can be exported to CSV directly from the portal for point-in-time audits, or streamed to Log Analytics for continuous KQL querying.</li>
-              <li><strong>Identity Protection Risk Reports:</strong> Native dashboards (requires P2) detailing "Risky Users" and "Risky Sign-ins" based on Microsoft's threat intelligence (e.g., impossible travel, anonymous IP).</li>
-              <li><strong>Microsoft Secure Score:</strong> Provides a quantifiable posture score for Identity, recommending native actions like enforcing MFA or blocking legacy authentication.</li>
-              <li><strong>Access Reviews:</strong> Native P2 feature to generate compliance reports proving that managers or resource owners have periodically recertified access for guests and privileged users.</li>
+            <ul className="space-y-3 text-sm text-slate-400">
+              <li><strong className="text-slate-200">Entra ID Sign-in & Audit Logs:</strong> The foundational native reports. Can be exported to CSV directly from the portal for point-in-time audits, or streamed to Log Analytics for continuous KQL querying.</li>
+              <li><strong className="text-slate-200">Identity Protection Risk Reports:</strong> Native dashboards (requires P2) detailing "Risky Users" and "Risky Sign-ins" based on Microsoft's threat intelligence (e.g., impossible travel, anonymous IP).</li>
+              <li><strong className="text-slate-200">Microsoft Secure Score:</strong> Provides a quantifiable posture score for Identity, recommending native actions like enforcing MFA or blocking legacy authentication.</li>
+              <li><strong className="text-slate-200">Access Reviews:</strong> Native P2 feature to generate compliance reports proving that managers or resource owners have periodically recertified access for guests and privileged users.</li>
             </ul>
           </div>
 
           {/* Open-Source Tools */}
-          <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <div className="bg-slate-900 p-6 rounded-sm border border-slate-800 shadow-sm hover:border-cyan-500/30 transition-colors">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+              <div className="p-2 bg-emerald-500/10 rounded-sm text-emerald-400 border border-emerald-500/30">
                 <Download className="h-5 w-5" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">Open-Source & Free Tools</h3>
+              <h3 className="text-lg font-semibold text-slate-100 font-mono">Open-Source & Free Tools</h3>
             </div>
-            <p className="text-xs text-slate-500 mb-3">High-impact tools for audit departments with limited budgets:</p>
-            <ul className="space-y-3 text-sm text-slate-700">
-              <li><strong>CISA ScubaGear:</strong> An open-source assessment tool developed by CISA that evaluates a Microsoft 365 / Entra ID tenant against CISA's secure configuration baselines, outputting an HTML report.</li>
-              <li><strong>Maester:</strong> A rapidly growing open-source PowerShell test automation framework specifically built for Microsoft 365 and Entra ID security auditing.</li>
-              <li><strong>AzureHound:</strong> The cloud counterpart to BloodHound. Collects data from Entra ID and Azure Resource Manager to map out complex, hidden privilege escalation paths in the cloud.</li>
-              <li><strong>ROADtools:</strong> The Rogue Office 365 and Azure (Active) Directory tools. A framework to dump Entra ID data into a local database for deep-dive offline analysis.</li>
+            <p className="text-xs text-slate-500 mb-3 font-mono">High-impact tools for audit departments with limited budgets:</p>
+            <ul className="space-y-3 text-sm text-slate-400">
+              <li><strong className="text-slate-200">CISA ScubaGear:</strong> An open-source assessment tool developed by CISA that evaluates a Microsoft 365 / Entra ID tenant against CISA's secure configuration baselines, outputting an HTML report.</li>
+              <li><strong className="text-slate-200">Maester:</strong> A rapidly growing open-source PowerShell test automation framework specifically built for Microsoft 365 and Entra ID security auditing.</li>
+              <li><strong className="text-slate-200">AzureHound:</strong> The cloud counterpart to BloodHound. Collects data from Entra ID and Azure Resource Manager to map out complex, hidden privilege escalation paths in the cloud.</li>
+              <li><strong className="text-slate-200">ROADtools:</strong> The Rogue Office 365 and Azure (Active) Directory tools. A framework to dump Entra ID data into a local database for deep-dive offline analysis.</li>
             </ul>
           </div>
         </div>
