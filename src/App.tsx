@@ -17,6 +17,16 @@ import { DatabasePlaybook } from './pages/DatabasePlaybook';
 import { ZeroTrustPlaybook } from './pages/ZeroTrustPlaybook';
 import { AuditTemplates } from './pages/AuditTemplates';
 import { NetworkAutomationPlaybook } from './pages/NetworkAutomationPlaybook';
+import { KubernetesPlaybook } from './pages/KubernetesPlaybook';
+import { SaaSPlaybook } from './pages/SaaSPlaybook';
+import { CICDPlaybook } from './pages/CICDPlaybook';
+import { MainframePlaybook } from './pages/MainframePlaybook';
+import { OTPlaybook } from './pages/OTPlaybook';
+import { UARAutomationPlaybook } from './pages/UARAutomationPlaybook';
+import { IaCDriftAutomationPlaybook } from './pages/IaCDriftAutomationPlaybook';
+import { ThirdPartyRiskAutomationPlaybook } from './pages/ThirdPartyRiskAutomationPlaybook';
+import { SecretScanningAutomationPlaybook } from './pages/SecretScanningAutomationPlaybook';
+import { PAMAutomationPlaybook } from './pages/PAMAutomationPlaybook';
 import { SsoAutomationPlaybook } from './pages/SsoAutomationPlaybook';
 import { EndpointAutomationPlaybook } from './pages/EndpointAutomationPlaybook';
 import { CicdAutomationPlaybook } from './pages/CicdAutomationPlaybook';
@@ -42,6 +52,11 @@ export default function App() {
           <Route path="/playbooks/entra-id" element={<EntraIdPlaybook />} />
           <Route path="/playbooks/aws" element={<AwsPlaybook />} />
           <Route path="/playbooks/gcp" element={<GcpPlaybook />} />
+          <Route path="/playbooks/kubernetes" element={<KubernetesPlaybook />} />
+          <Route path="/playbooks/saas" element={<SaaSPlaybook />} />
+          <Route path="/playbooks/cicd" element={<CICDPlaybook />} />
+          <Route path="/playbooks/mainframe" element={<MainframePlaybook />} />
+          <Route path="/playbooks/ot" element={<OTPlaybook />} />
           <Route path="/playbooks/linux" element={<LinuxPlaybook />} />
           <Route path="/playbooks/databases" element={<DatabasePlaybook />} />
           <Route path="/playbooks/zero-trust" element={<ZeroTrustPlaybook />} />
@@ -49,6 +64,11 @@ export default function App() {
           <Route path="/playbooks/windows" element={<WindowsPlaybook />} />
           <Route path="/templates" element={<AuditTemplates />} />
           <Route path="/automation/network-security" element={<NetworkAutomationPlaybook />} />
+          <Route path="/automation/uar" element={<UARAutomationPlaybook />} />
+          <Route path="/automation/iac-drift" element={<IaCDriftAutomationPlaybook />} />
+          <Route path="/automation/third-party-risk" element={<ThirdPartyRiskAutomationPlaybook />} />
+          <Route path="/automation/secret-scanning" element={<SecretScanningAutomationPlaybook />} />
+          <Route path="/automation/pam-jit" element={<PAMAutomationPlaybook />} />
           <Route path="/automation/sso-coverage" element={<SsoAutomationPlaybook />} />
           <Route path="/automation/endpoint-health" element={<EndpointAutomationPlaybook />} />
           <Route path="/automation/cicd-pipeline" element={<CicdAutomationPlaybook />} />

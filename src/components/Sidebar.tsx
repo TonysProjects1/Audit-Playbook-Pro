@@ -15,7 +15,14 @@ import {
   UserMinus,
   Bug,
   FileLock,
-  X
+  X,
+  Hexagon,
+  Cpu,
+  Building,
+  Key,
+  Clock,
+  Users,
+  Code
 } from 'lucide-react';
 
 const navigation = [
@@ -24,6 +31,11 @@ const navigation = [
   { name: 'Entra ID / Azure AD', href: '/playbooks/entra-id', icon: ShieldAlert },
   { name: 'AWS IAM & Security', href: '/playbooks/aws', icon: Cloud },
   { name: 'GCP Security', href: '/playbooks/gcp', icon: Cloud },
+  { name: 'Kubernetes & Containers', href: '/playbooks/kubernetes', icon: Hexagon },
+  { name: 'Enterprise SaaS', href: '/playbooks/saas', icon: Cloud },
+  { name: 'CI/CD & Supply Chain', href: '/playbooks/cicd', icon: GitBranch },
+  { name: 'Mainframe (RACF)', href: '/playbooks/mainframe', icon: Server },
+  { name: 'OT & ICS Security', href: '/playbooks/ot', icon: Cpu },
   { name: 'Active Directory', href: '/playbooks/windows', icon: Server },
   { name: 'Linux Infrastructure', href: '/playbooks/linux', icon: Server },
   { name: 'Database Systems', href: '/playbooks/databases', icon: Database },
@@ -34,6 +46,11 @@ const navigation = [
 
 const automationNavigation = [
   { name: 'Network Security', href: '/automation/network-security', icon: Workflow },
+  { name: 'User Access Reviews (UAR)', href: '/automation/uar', icon: Users },
+  { name: 'IaC Drift Detection', href: '/automation/iac-drift', icon: Code },
+  { name: 'Third-Party Risk', href: '/automation/third-party-risk', icon: Building },
+  { name: 'Secret Scanning', href: '/automation/secret-scanning', icon: Key },
+  { name: 'PAM JIT Auditing', href: '/automation/pam-jit', icon: Clock },
   { name: 'SSO & Identity Coverage', href: '/automation/sso-coverage', icon: Fingerprint },
   { name: 'Endpoint & Agent Health', href: '/automation/endpoint-health', icon: MonitorSmartphone },
   { name: 'CI/CD & DevSecOps', href: '/automation/cicd-pipeline', icon: GitBranch },
