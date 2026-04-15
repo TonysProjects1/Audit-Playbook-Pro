@@ -47,6 +47,15 @@ export function LinuxPlaybook() {
             <strong>Auditor Context:</strong> Unlike Windows environments which are heavily centralized via Active Directory, Linux environments can be highly fragmented. Configuration management tools (Ansible, Puppet, Chef) are critical for maintaining consistent security baselines across fleets of servers.
           </p>
           <p>
+            <strong>Application Integration Architectures:</strong> Enterprise applications running on Linux typically integrate with identity and access management systems using the following methods:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Pluggable Authentication Modules (PAM):</strong> The core framework for Linux authentication. PAM can be configured to authenticate users locally (`/etc/shadow`), via LDAP, or against Active Directory (using tools like `sssd` or `winbind`).</li>
+            <li><strong>System Security Services Daemon (SSSD):</strong> A system daemon that provides access to remote identity and authentication resources (like AD, LDAP, or Kerberos) and caches credentials for offline use. This is the modern standard for joining Linux servers to an Active Directory domain.</li>
+            <li><strong>SSH Keys (Service-to-Service):</strong> Applications or automation scripts often use SSH key pairs (without passphrases) for automated, non-interactive logins between servers. This creates a significant risk of lateral movement if private keys are not secured.</li>
+            <li><strong>Local Service Accounts:</strong> Applications often run under dedicated, unprivileged local accounts (e.g., `nginx`, `postgres`). While secure in isolation, misconfigured `sudoers` files can allow these accounts to escalate to root.</li>
+          </ul>
+          <p>
             <strong>Common Risks:</strong>
           </p>
           <ul className="list-disc pl-5 space-y-1">

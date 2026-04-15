@@ -20,10 +20,11 @@ import {
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+  { name: 'Network Security', href: '/playbooks/network', icon: Workflow },
   { name: 'Entra ID / Azure AD', href: '/playbooks/entra-id', icon: ShieldAlert },
   { name: 'AWS IAM & Security', href: '/playbooks/aws', icon: Cloud },
   { name: 'GCP Security', href: '/playbooks/gcp', icon: Cloud },
-  { name: 'Windows Server / AD', href: '/playbooks/windows', icon: Server },
+  { name: 'Active Directory', href: '/playbooks/windows', icon: Server },
   { name: 'Linux Infrastructure', href: '/playbooks/linux', icon: Server },
   { name: 'Database Systems', href: '/playbooks/databases', icon: Database },
   { name: 'Zero Trust Architecture', href: '/playbooks/zero-trust', icon: Lock },

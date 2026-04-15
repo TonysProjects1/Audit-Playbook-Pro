@@ -6,6 +6,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Dashboard } from './pages/Dashboard';
+import { NetworkPlaybook } from './pages/NetworkPlaybook';
 import { EntraIdPlaybook } from './pages/EntraIdPlaybook';
 import { AwsPlaybook } from './pages/AwsPlaybook';
 import { ShadowItPlaybook } from './pages/ShadowItPlaybook';
@@ -37,6 +38,7 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/playbooks/network" element={<NetworkPlaybook />} />
           <Route path="/playbooks/entra-id" element={<EntraIdPlaybook />} />
           <Route path="/playbooks/aws" element={<AwsPlaybook />} />
           <Route path="/playbooks/gcp" element={<GcpPlaybook />} />

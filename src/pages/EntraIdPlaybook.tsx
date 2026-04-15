@@ -48,6 +48,14 @@ export function EntraIdPlaybook() {
             <strong className="text-slate-200">Auditor Context:</strong> Entra ID is fundamentally different from on-premises Active Directory. It relies on modern authentication protocols (SAML, OAuth 2.0, OIDC) rather than Kerberos or NTLM. Security in Entra ID is perimeter-less; it relies on <strong className="text-slate-200">Conditional Access</strong> to enforce Zero Trust principles based on user risk, device compliance, and location.
           </p>
           <p>
+            <strong className="text-slate-200">Application Integration Architectures:</strong> Applications typically integrate with Entra ID using the following methods:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong className="text-slate-200">App Registrations (OAuth 2.0 / OIDC):</strong> Used for custom-developed applications or modern SaaS apps. They define how the app requests tokens and what API permissions (e.g., Microsoft Graph) it requires.</li>
+            <li><strong className="text-slate-200">Enterprise Applications (SAML / SSO):</strong> The instantiation of an App Registration within a specific tenant, often used for configuring SAML-based Single Sign-On for third-party SaaS applications (like Salesforce or Workday).</li>
+            <li><strong className="text-slate-200">Managed Identities:</strong> Automatically managed service principals used by Azure resources (like VMs or App Services) to authenticate to other Azure services (like Key Vault or SQL) without managing credentials in code.</li>
+          </ul>
+          <p>
             <strong className="text-slate-200">Common Risks:</strong>
           </p>
           <ul className="list-disc pl-5 space-y-1">

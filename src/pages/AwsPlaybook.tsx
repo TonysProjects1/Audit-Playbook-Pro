@@ -47,6 +47,15 @@ export function AwsPlaybook() {
             <strong>Auditor Context:</strong> Cloud security is a shared responsibility. AWS secures the infrastructure, but the customer is responsible for securing their data, identity, and configurations. Misconfigurations in AWS (like public S3 buckets or overly permissive IAM roles) are the leading cause of cloud data breaches.
           </p>
           <p>
+            <strong>Application Integration Architectures:</strong> Applications typically integrate with AWS using the following methods:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>IAM Roles for EC2/EKS/Lambda:</strong> The most secure method. Applications running on AWS compute assume an IAM role dynamically via the instance metadata service (IMDSv2), eliminating the need for hardcoded credentials.</li>
+            <li><strong>IAM Users with Access Keys:</strong> Often used by external or legacy applications. Long-lived access keys (Access Key ID and Secret Access Key) are generated and stored within the application to make API calls to AWS. This is a high-risk pattern if keys are leaked.</li>
+            <li><strong>OIDC Federation (Web Identity):</strong> Used by external CI/CD pipelines (like GitHub Actions) or Kubernetes clusters to assume an AWS IAM role temporarily without storing long-lived credentials, using OpenID Connect.</li>
+            <li><strong>Amazon Cognito:</strong> Used for customer-facing applications (CIAM) to handle user sign-up, sign-in, and access control to web and mobile apps, often federating with social identity providers or enterprise SAML.</li>
+          </ul>
+          <p>
             <strong>Common Risks:</strong>
           </p>
           <ul className="list-disc pl-5 space-y-1">
