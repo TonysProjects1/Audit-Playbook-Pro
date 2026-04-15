@@ -7,10 +7,10 @@ export function WindowsPlaybook() {
       <div>
         <div className="flex items-center gap-3 mb-2">
           <Server className="h-8 w-8 text-slate-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Windows Server & Active Directory Playbook</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Active Directory Playbook</h1>
         </div>
         <p className="text-lg text-slate-400 max-w-3xl">
-          Deep-dive continuous auditing procedures for on-premises Windows Server infrastructure and Active Directory Domain Services (AD DS). Focuses on programmatic detection of privilege escalation paths, AD CS vulnerabilities, and legacy protocol risks.
+          Deep-dive continuous auditing procedures for on-premises Active Directory Domain Services (AD DS). Focuses on programmatic detection of privilege escalation paths, AD CS vulnerabilities, and legacy protocol risks.
         </p>
       </div>
 
@@ -37,7 +37,7 @@ export function WindowsPlaybook() {
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
           <Info className="h-6 w-6 text-slate-400" />
-          <h2 className="text-xl font-bold text-slate-100 font-mono">Platform Overview: Windows Server & AD DS</h2>
+          <h2 className="text-xl font-bold text-slate-100 font-mono">Platform Overview: Active Directory Domain Services (AD DS)</h2>
         </div>
         <div className="space-y-4 text-sm text-slate-400">
           <p>
@@ -46,6 +46,14 @@ export function WindowsPlaybook() {
           <p>
             <strong>Auditor Context:</strong> AD DS was designed in an era where the internal network was considered trusted. It relies on legacy protocols like Kerberos, NTLM, and LDAP. Because of its complex, hierarchical nature, permissions (ACLs) often become tangled over decades, creating hidden paths for attackers to escalate privileges from a standard user to Domain Admin without triggering standard alerts.
           </p>
+          <p>
+            <strong>Application Integration Architectures:</strong> Applications typically integrate with AD DS using one of three primary methods:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>LDAP/LDAPS (Direct Directory Access):</strong> Applications directly query the directory to verify credentials or retrieve user attributes. This usually requires a dedicated "bind" service account with read access to the directory.</li>
+            <li><strong>Kerberos / NTLM (Windows Integrated Authentication):</strong> Applications (like IIS web servers or SQL databases) rely on the underlying Windows OS to negotiate authentication via Kerberos tickets. This relies heavily on Service Principal Names (SPNs) mapped to service accounts.</li>
+            <li><strong>Federation (AD FS):</strong> Modern web applications use SAML or OIDC to redirect authentication to an Active Directory Federation Services (AD FS) server, which acts as a bridge between the legacy AD environment and modern claims-based authentication.</li>
+          </ul>
           <p>
             <strong>Common Risks:</strong>
           </p>
