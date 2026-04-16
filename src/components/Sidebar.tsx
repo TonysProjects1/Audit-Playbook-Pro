@@ -24,11 +24,13 @@ import {
   Users,
   Code,
   Archive,
-  Webhook
+  Webhook,
+  BookOpen
 } from 'lucide-react';
 
 const navigation = [
   { name: 'Overview', href: '/', icon: LayoutDashboard },
+  { name: 'Audit Best Practices', href: '/playbooks/general', icon: BookOpen },
   { name: 'Network Security', href: '/playbooks/network', icon: Workflow },
   { name: 'Entra ID / Azure AD', href: '/playbooks/entra-id', icon: ShieldAlert },
   { name: 'AWS IAM & Security', href: '/playbooks/aws', icon: Cloud },

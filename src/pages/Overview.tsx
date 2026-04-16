@@ -2,6 +2,16 @@ import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflo
 import { Link } from 'react-router-dom';
 
 const playbooks = [
+  // General Playbooks
+  {
+    name: "Audit Best Practices",
+    description: "Core methodologies, evidence reliability, and sampling.",
+    type: "General",
+    path: "/playbooks/general",
+    icon: BookOpen,
+    priority: "Foundation",
+    maturity: "High"
+  },
   // Platform Playbooks
   {
     name: "Network Security",

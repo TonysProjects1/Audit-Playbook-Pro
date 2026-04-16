@@ -23,6 +23,7 @@ import { CICDPlaybook } from './pages/CICDPlaybook';
 import { MainframePlaybook } from './pages/MainframePlaybook';
 import { LegacySystemsPlaybook } from './pages/LegacySystemsPlaybook';
 import { APISecurityPlaybook } from './pages/APISecurityPlaybook';
+import { GeneralPlaybook } from './pages/GeneralPlaybook';
 import { OTPlaybook } from './pages/OTPlaybook';
 import { UARAutomationPlaybook } from './pages/UARAutomationPlaybook';
 import { IaCDriftAutomationPlaybook } from './pages/IaCDriftAutomationPlaybook';
@@ -50,6 +51,7 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Overview />} />
+          <Route path="/playbooks/general" element={<GeneralPlaybook />} />
           <Route path="/playbooks/network" element={<NetworkPlaybook />} />
           <Route path="/playbooks/entra-id" element={<EntraIdPlaybook />} />
           <Route path="/playbooks/aws" element={<AwsPlaybook />} />
