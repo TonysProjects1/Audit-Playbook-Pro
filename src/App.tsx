@@ -21,6 +21,7 @@ import { KubernetesPlaybook } from './pages/KubernetesPlaybook';
 import { SaaSPlaybook } from './pages/SaaSPlaybook';
 import { CICDPlaybook } from './pages/CICDPlaybook';
 import { MainframePlaybook } from './pages/MainframePlaybook';
+import { LegacySystemsPlaybook } from './pages/LegacySystemsPlaybook';
 import { OTPlaybook } from './pages/OTPlaybook';
 import { UARAutomationPlaybook } from './pages/UARAutomationPlaybook';
 import { IaCDriftAutomationPlaybook } from './pages/IaCDriftAutomationPlaybook';
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/playbooks/saas" element={<SaaSPlaybook />} />
           <Route path="/playbooks/cicd" element={<CICDPlaybook />} />
           <Route path="/playbooks/mainframe" element={<MainframePlaybook />} />
+          <Route path="/playbooks/legacy-systems" element={<LegacySystemsPlaybook />} />
           <Route path="/playbooks/ot" element={<OTPlaybook />} />
           <Route path="/playbooks/linux" element={<LinuxPlaybook />} />
           <Route path="/playbooks/databases" element={<DatabasePlaybook />} />

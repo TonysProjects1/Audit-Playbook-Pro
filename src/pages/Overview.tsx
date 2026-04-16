@@ -76,6 +76,15 @@ const playbooks = [
     maturity: "Complex"
   },
   {
+    name: "Legacy Systems",
+    description: "Non-AD LDAP directories, cleartext protocols, and unsupported OS.",
+    type: "Platform",
+    path: "/playbooks/legacy-systems",
+    icon: Archive,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
+  {
     name: "OT & ICS Security",
     description: "Purdue Model, network isolation, and industrial protocols.",
     type: "Platform",

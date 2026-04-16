@@ -22,7 +22,8 @@ import {
   Key,
   Clock,
   Users,
-  Code
+  Code,
+  Archive
 } from 'lucide-react';
 
 const navigation = [
@@ -35,6 +36,7 @@ const navigation = [
   { name: 'Enterprise SaaS', href: '/playbooks/saas', icon: Cloud },
   { name: 'CI/CD & Supply Chain', href: '/playbooks/cicd', icon: GitBranch },
   { name: 'Mainframe (RACF)', href: '/playbooks/mainframe', icon: Server },
+  { name: 'Legacy Systems', href: '/playbooks/legacy-systems', icon: Archive },
   { name: 'OT & ICS Security', href: '/playbooks/ot', icon: Cpu },
   { name: 'Active Directory', href: '/playbooks/windows', icon: Server },
   { name: 'Linux Infrastructure', href: '/playbooks/linux', icon: Server },
