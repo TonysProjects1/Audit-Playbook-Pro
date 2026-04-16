@@ -1,41 +1,189 @@
-import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock, LayoutDashboard, BookOpen } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const playbooks = [
+  // Platform Playbooks
+  {
+    name: "Network Security",
+    description: "Firewalls, VPNs, SDN, and NAC configuration reviews.",
+    type: "Platform",
+    path: "/playbooks/network",
+    icon: Workflow,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
   {
     name: "Entra ID (Azure AD)",
-    description: "Identity & Access Management, Conditional Access, PIM, and Enterprise Applications.",
+    description: "Identity & Access Management, Conditional Access, PIM.",
     type: "Platform",
     path: "/playbooks/entra-id",
     icon: ShieldAlert,
+    priority: "Critical",
+    maturity: "Moderate"
   },
   {
     name: "AWS IAM & Security",
-    description: "IAM Policies, S3 Bucket Security, Security Groups, and CloudTrail monitoring.",
+    description: "IAM Policies, S3 Bucket Security, Security Groups.",
     type: "Platform",
     path: "/playbooks/aws",
+    icon: Cloud,
+    priority: "Critical",
+    maturity: "Complex"
+  },
+  {
+    name: "GCP Security",
+    description: "Google Cloud IAM, VPC Service Controls, and Storage.",
+    type: "Platform",
+    path: "/playbooks/gcp",
+    icon: Cloud,
+    priority: "High",
+    maturity: "Complex"
+  },
+  {
+    name: "Kubernetes & Containers",
+    description: "RBAC, Pod Security Admission, and Network Policies.",
+    type: "Platform",
+    path: "/playbooks/kubernetes",
+    icon: Hexagon,
+    priority: "High",
+    maturity: "Complex"
+  },
+  {
+    name: "Enterprise SaaS",
+    description: "M365, Google Workspace, external sharing, and OAuth.",
+    type: "Platform",
+    path: "/playbooks/saas",
+    icon: Cloud,
+    priority: "High",
+    maturity: "Quick Win"
+  },
+  {
+    name: "CI/CD & Supply Chain",
+    description: "Pipeline security, branch protection, and runner isolation.",
+    type: "Platform",
+    path: "/playbooks/cicd",
+    icon: GitBranch,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
+  {
+    name: "Mainframe (RACF)",
+    description: "IBM zSystems RACF access controls and dataset protection.",
+    type: "Platform",
+    path: "/playbooks/mainframe",
     icon: Server,
+    priority: "Critical",
+    maturity: "Complex"
+  },
+  {
+    name: "OT & ICS Security",
+    description: "Purdue Model, network isolation, and industrial protocols.",
+    type: "Platform",
+    path: "/playbooks/ot",
+    icon: Cpu,
+    priority: "Critical",
+    maturity: "Transformational"
+  },
+  {
+    name: "Active Directory",
+    description: "On-prem AD, Group Policy, Kerberos, and Domain Controllers.",
+    type: "Platform",
+    path: "/playbooks/windows",
+    icon: Server,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
+  {
+    name: "Linux Infrastructure",
+    description: "SSH configurations, sudoers, and OS hardening.",
+    type: "Platform",
+    path: "/playbooks/linux",
+    icon: Server,
+    priority: "High",
+    maturity: "Moderate"
+  },
+  {
+    name: "Database Systems",
+    description: "SQL/NoSQL access controls, encryption, and auditing.",
+    type: "Platform",
+    path: "/playbooks/databases",
+    icon: Database,
+    priority: "High",
+    maturity: "Complex"
   },
   {
     name: "Zero Trust Architecture",
-    description: "Micro-segmentation, continuous verification, and device posture checks.",
+    description: "Micro-segmentation, continuous verification, and posture.",
     type: "Platform",
     path: "/playbooks/zero-trust",
     icon: Lock,
+    priority: "High",
+    maturity: "Transformational"
   },
   {
     name: "Shadow IT & SaaS",
-    description: "Deep-dive testing strategy across SWG, EDR, CASB, and Identity.",
+    description: "Deep-dive testing across SWG, EDR, CASB, and Identity.",
     type: "Platform",
     path: "/playbooks/shadow-it",
     icon: EyeOff,
+    priority: "Medium",
+    maturity: "Moderate"
   },
+
+  // Automation Playbooks
   {
-    name: "Network Security",
-    description: "100% Population Coverage & Continuous Auditing",
+    name: "Network Security Auto",
+    description: "100% Population Coverage & Continuous Auditing.",
     type: "Automation",
     path: "/automation/network-security",
     icon: Workflow,
+    priority: "High",
+    maturity: "Complex"
+  },
+  {
+    name: "User Access Reviews (UAR)",
+    description: "Automated HR-to-IGA reconciliation for terminations.",
+    type: "Automation",
+    path: "/automation/uar",
+    icon: Users,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
+  {
+    name: "IaC Drift Detection",
+    description: "Auto-revert manual cloud console changes via AWS Config.",
+    type: "Automation",
+    path: "/automation/iac-drift",
+    icon: Code,
+    priority: "High",
+    maturity: "Complex"
+  },
+  {
+    name: "Third-Party Risk",
+    description: "Continuous API monitoring of vendor security posture.",
+    type: "Automation",
+    path: "/automation/third-party-risk",
+    icon: Building,
+    priority: "Medium",
+    maturity: "Quick Win"
+  },
+  {
+    name: "Secret Scanning",
+    description: "Auto-revoke hardcoded secrets in code repositories.",
+    type: "Automation",
+    path: "/automation/secret-scanning",
+    icon: Key,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
+  {
+    name: "PAM JIT Auditing",
+    description: "Reconcile privileged sessions against change tickets.",
+    type: "Automation",
+    path: "/automation/pam-jit",
+    icon: Clock,
+    priority: "High",
+    maturity: "Complex"
   },
   {
     name: "SSO & Identity Coverage",
@@ -43,20 +191,26 @@ const playbooks = [
     type: "Automation",
     path: "/automation/sso-coverage",
     icon: Fingerprint,
+    priority: "High",
+    maturity: "Moderate"
   },
   {
     name: "Endpoint & Agent Health",
-    description: "Multi-way reconciliation between AD, CMDB, and EDR consoles.",
+    description: "Multi-way reconciliation between AD, CMDB, and EDR.",
     type: "Automation",
     path: "/automation/endpoint-health",
     icon: MonitorSmartphone,
+    priority: "Critical",
+    maturity: "Complex"
   },
   {
     name: "CI/CD & DevSecOps",
-    description: "Monitor source code repos for security bypasses and secrets.",
+    description: "Monitor source code repos for security bypasses.",
     type: "Automation",
     path: "/automation/cicd-pipeline",
     icon: GitBranch,
+    priority: "High",
+    maturity: "Moderate"
   },
   {
     name: "HR Offboarding SLA",
@@ -64,13 +218,17 @@ const playbooks = [
     type: "Automation",
     path: "/automation/hr-offboarding",
     icon: UserMinus,
+    priority: "Critical",
+    maturity: "Moderate"
   },
   {
     name: "Vuln Management SLA",
-    description: "Programmatic verification of scanning coverage and SLA enforcement.",
+    description: "Programmatic verification of scanning coverage and SLA.",
     type: "Automation",
     path: "/automation/vuln-management",
     icon: Bug,
+    priority: "Critical",
+    maturity: "Complex"
   },
   {
     name: "Cloud IAM Entitlements",
@@ -78,17 +236,40 @@ const playbooks = [
     type: "Automation",
     path: "/automation/cloud-iam",
     icon: Cloud,
+    priority: "High",
+    maturity: "Complex"
   },
   {
     name: "SaaS DLP & Exposure",
-    description: "Programmatic detection of sensitive data shared publicly via SaaS.",
+    description: "Programmatic detection of sensitive data shared publicly.",
     type: "Automation",
     path: "/automation/saas-dlp",
     icon: FileLock,
+    priority: "Medium",
+    maturity: "Moderate"
   }
 ];
 
-export function Dashboard() {
+const getPriorityColor = (priority: string) => {
+  switch (priority) {
+    case 'Critical': return 'bg-red-500/10 text-red-400 ring-red-500/30';
+    case 'High': return 'bg-orange-500/10 text-orange-400 ring-orange-500/30';
+    case 'Medium': return 'bg-yellow-500/10 text-yellow-400 ring-yellow-500/30';
+    default: return 'bg-slate-500/10 text-slate-400 ring-slate-500/30';
+  }
+};
+
+const getMaturityColor = (maturity: string) => {
+  switch (maturity) {
+    case 'Quick Win': return 'bg-emerald-500/10 text-emerald-400 ring-emerald-500/30';
+    case 'Moderate': return 'bg-blue-500/10 text-blue-400 ring-blue-500/30';
+    case 'Complex': return 'bg-indigo-500/10 text-indigo-400 ring-indigo-500/30';
+    case 'Transformational': return 'bg-purple-500/10 text-purple-400 ring-purple-500/30';
+    default: return 'bg-slate-500/10 text-slate-400 ring-slate-500/30';
+  }
+};
+
+export function Overview() {
   return (
     <div className="space-y-8 pb-12">
       {/* Intro Section */}
@@ -146,6 +327,8 @@ export function Dashboard() {
                 <tr>
                   <th className="px-6 py-4 font-semibold">Playbook Name</th>
                   <th className="px-6 py-4 font-semibold">Type</th>
+                  <th className="px-6 py-4 font-semibold">Priority</th>
+                  <th className="px-6 py-4 font-semibold">Maturity (Effort)</th>
                   <th className="px-6 py-4 font-semibold">Description</th>
                   <th className="px-6 py-4 font-semibold text-right">Action</th>
                 </tr>
@@ -158,7 +341,7 @@ export function Dashboard() {
                         <div className={`p-2 rounded-sm ${playbook.type === 'Platform' ? 'bg-cyan-500/10 text-cyan-400' : 'bg-fuchsia-500/10 text-fuchsia-400'}`}>
                           <playbook.icon className="h-5 w-5" />
                         </div>
-                        <span className="font-semibold text-slate-200">{playbook.name}</span>
+                        <span className="font-semibold text-slate-200 whitespace-nowrap">{playbook.name}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
@@ -170,11 +353,21 @@ export function Dashboard() {
                         {playbook.type}
                       </span>
                     </td>
-                    <td className="px-6 py-4 leading-relaxed max-w-md">
+                    <td className="px-6 py-4">
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-mono font-medium ring-1 ${getPriorityColor(playbook.priority)}`}>
+                        {playbook.priority}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-mono font-medium ring-1 whitespace-nowrap ${getMaturityColor(playbook.maturity)}`}>
+                        {playbook.maturity}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 leading-relaxed min-w-[250px]">
                       {playbook.description}
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <Link to={playbook.path} className="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                      <Link to={playbook.path} className="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300 whitespace-nowrap">
                         View <ArrowRight className="ml-1.5 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                       </Link>
                     </td>
@@ -186,6 +379,7 @@ export function Dashboard() {
         </div>
       </div>
 
+      {/* Recent Updates & Resources */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
         <div className="bg-slate-900 rounded-sm border border-slate-800 p-6 shadow-sm hover:border-cyan-500/50 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)] transition-all duration-300">
           <h3 className="text-lg font-bold text-slate-100 mb-6 flex items-center gap-2 font-mono">

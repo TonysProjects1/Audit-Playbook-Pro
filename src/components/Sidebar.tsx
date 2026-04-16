@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 
 const navigation = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+  { name: 'Overview', href: '/', icon: LayoutDashboard },
   { name: 'Network Security', href: '/playbooks/network', icon: Workflow },
   { name: 'Entra ID / Azure AD', href: '/playbooks/entra-id', icon: ShieldAlert },
   { name: 'AWS IAM & Security', href: '/playbooks/aws', icon: Cloud },

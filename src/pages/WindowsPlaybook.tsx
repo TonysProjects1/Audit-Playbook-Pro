@@ -312,6 +312,32 @@ export function WindowsPlaybook() {
                     <li><strong>Testing Approach:</strong> Export the complete list of Relying Party Trusts. Each trust represents a distinct integrated application (often SaaS or third-party). Reconcile this list with the central application inventory to ensure all federated apps are tracked.</li>
                   </ul>
                 </div>
+
+                {/* Raw LDAP Querying */}
+                <div className="border-l-2 border-purple-500/50 pl-4 mt-4">
+                  <h5 className="text-sm font-semibold text-purple-400 mb-1">Method D: Raw LDAP Querying (Softerra / LDP.exe)</h5>
+                  <p className="text-xs text-slate-400 mb-2">Using direct LDAP browsers like Softerra to extract service accounts without relying on PowerShell modules.</p>
+                  <ul className="text-xs text-slate-400 list-disc pl-5 space-y-2">
+                    <li><strong>Discovery:</strong> Connect to the Domain Controller (TCP 389 or 636) using an LDAP browser. This is highly effective for auditors who may not have PowerShell remoting access but can bind via LDAP.</li>
+                    <li>
+                      <strong>Testing Approach:</strong> Execute raw LDAP filters against the domain root to extract vulnerable configurations and service accounts. Export the results to CSV for CMDB reconciliation.
+                      <div className="mt-2 space-y-2">
+                        <div className="bg-slate-900 p-2 rounded border border-slate-800 font-mono text-emerald-400 text-[11px] break-all">
+                          <span className="text-slate-500 block mb-1">// 1. Find all User objects with an SPN (Kerberoasting targets)</span>
+                          (&amp;(objectCategory=person)(objectClass=user)(servicePrincipalName=*))
+                        </div>
+                        <div className="bg-slate-900 p-2 rounded border border-slate-800 font-mono text-emerald-400 text-[11px] break-all">
+                          <span className="text-slate-500 block mb-1">// 2. Find accounts with Unconstrained Delegation (TrustedForDelegation)</span>
+                          (userAccountControl:1.2.840.113556.1.4.803:=524288)
+                        </div>
+                        <div className="bg-slate-900 p-2 rounded border border-slate-800 font-mono text-emerald-400 text-[11px] break-all">
+                          <span className="text-slate-500 block mb-1">// 3. Find generic/service accounts where "Password Never Expires" is set</span>
+                          (&amp;(objectCategory=person)(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=65536))
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
 
