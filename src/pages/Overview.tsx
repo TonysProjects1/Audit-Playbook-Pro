@@ -1,4 +1,4 @@
-import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database, Archive } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database, Archive, Webhook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const playbooks = [
@@ -9,6 +9,15 @@ const playbooks = [
     type: "Platform",
     path: "/playbooks/network",
     icon: Workflow,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
+  {
+    name: "API Security & Discovery",
+    description: "Shadow APIs, BOLA/IDOR, and schema validation.",
+    type: "Platform",
+    path: "/playbooks/api-security",
+    icon: Webhook,
     priority: "Critical",
     maturity: "Moderate"
   },

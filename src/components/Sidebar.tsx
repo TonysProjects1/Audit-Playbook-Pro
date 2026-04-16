@@ -23,7 +23,8 @@ import {
   Clock,
   Users,
   Code,
-  Archive
+  Archive,
+  Webhook
 } from 'lucide-react';
 
 const navigation = [
@@ -37,6 +38,7 @@ const navigation = [
   { name: 'CI/CD & Supply Chain', href: '/playbooks/cicd', icon: GitBranch },
   { name: 'Mainframe (RACF)', href: '/playbooks/mainframe', icon: Server },
   { name: 'Legacy Systems', href: '/playbooks/legacy-systems', icon: Archive },
+  { name: 'API Security & Discovery', href: '/playbooks/api-security', icon: Webhook },
   { name: 'OT & ICS Security', href: '/playbooks/ot', icon: Cpu },
   { name: 'Active Directory', href: '/playbooks/windows', icon: Server },
   { name: 'Linux Infrastructure', href: '/playbooks/linux', icon: Server },
