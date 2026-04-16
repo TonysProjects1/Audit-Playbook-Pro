@@ -28,9 +28,12 @@ import {
   BookOpen
 } from 'lucide-react';
 
-const navigation = [
+const generalNavigation = [
   { name: 'Overview', href: '/', icon: LayoutDashboard },
   { name: 'Audit Best Practices', href: '/playbooks/general', icon: BookOpen },
+];
+
+const navigation = [
   { name: 'Network Security', href: '/playbooks/network', icon: Workflow },
   { name: 'Entra ID / Azure AD', href: '/playbooks/entra-id', icon: ShieldAlert },
   { name: 'AWS IAM & Security', href: '/playbooks/aws', icon: Cloud },
@@ -83,6 +86,38 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
 
       <div className="flex-1 overflow-y-auto py-6">
         <nav className="space-y-1 px-3">
+          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-500 font-mono">
+            General
+          </div>
+          {generalNavigation.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.href}
+              onClick={onClose}
+              className={({ isActive }) =>
+                `group flex items-center rounded-sm px-3 py-2 text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'bg-slate-800 text-cyan-400 shadow-sm ring-1 ring-cyan-500/30 border-l-2 border-cyan-400'
+                    : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <item.icon
+                    className={`mr-3 h-5 w-5 flex-shrink-0 transition-colors ${
+                      isActive ? 'text-cyan-400' : 'text-slate-500 group-hover:text-cyan-400/70'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {item.name}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <nav className="space-y-1 px-3 mt-8">
           <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-500 font-mono">
             Platform Playbooks
           </div>
