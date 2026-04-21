@@ -1,38 +1,17 @@
 import { Server, ShieldAlert, CheckCircle2, RefreshCw, Target, BookOpen, ExternalLink, Key, Network, FileCode, Activity, Info, FileText, Download, Database } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function WindowsPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Server className="h-8 w-8 text-slate-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Active Directory Playbook</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Deep-dive continuous auditing procedures for on-premises Active Directory Domain Services (AD DS). Focuses on programmatic detection of privilege escalation paths, AD CS vulnerabilities, and legacy protocol risks.
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-slate-600"></div>
-            <span className="text-xl font-semibold text-slate-100">API & Telemetry Driven</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Lateral Movement, Kerberoasting</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
-          <div className="text-lg font-medium text-slate-100">PowerShell, Splunk, AD CS</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="Active Directory Playbook"
+      description="Deep-dive continuous auditing procedures for on-premises Active Directory Domain Services (AD DS). Focuses on programmatic detection of privilege escalation paths, AD CS vulnerabilities, and legacy protocol risks."
+      icon={Server}
+      complexity="High"
+      tools="PowerShell, Splunk, AD CS"
+      focus="Lateral Movement, Kerberoasting"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -106,14 +85,12 @@ export function WindowsPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">PowerShell Query (Active Directory Module):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                # Check Machine Account Quota (Should be 0)<br/>
-                Get-ADObject -Identity (Get-ADDomain).DistinguishedName -Properties ms-DS-MachineAccountQuota<br/><br/>
-                # Find users with SPNs (Potential Shadow Infrastructure)<br/>
-                Get-ADUser -Filter &#123;ServicePrincipalNames -like "*"&#125; -Properties ServicePrincipalNames | Select-Object Name, ServicePrincipalNames
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># PowerShell Query (Active Directory Module)</div>
+              <CodeBlock 
+                language="powershell" 
+                code={`# Check Machine Account Quota (Should be 0)\nGet-ADObject -Identity (Get-ADDomain).DistinguishedName -Properties ms-DS-MachineAccountQuota\n\n# Find users with SPNs (Potential Shadow Infrastructure)\nGet-ADUser -Filter {ServicePrincipalNames -like "*"} -Properties ServicePrincipalNames | Select-Object Name, ServicePrincipalNames`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> The script queries the domain root for the <code>ms-DS-MachineAccountQuota</code> attribute (which allows standard users to add up to 10 machines to the domain by default) and extracts all user accounts with Service Principal Names (SPNs) which are vulnerable to Kerberoasting.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes the auditor has a standard domain user account (read access to AD is usually sufficient for these queries) and the ActiveDirectory PowerShell module is available on the jump host.
               </div>
@@ -148,17 +125,12 @@ export function WindowsPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">PowerShell Query (Conceptual ESC1 Check):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                $ConfigNC = (Get-ADRootDSE).ConfigurationNamingContext<br/>
-                $Templates = Get-ADObject -SearchBase "CN=Certificate Templates,CN=Public Key Services,CN=Services,$ConfigNC" -Filter * -Properties mspki-certificate-name-flag, pKIExtendedKeyUsage<br/><br/>
-                foreach ($Template in $Templates) &#123;<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;if (($Template.'mspki-certificate-name-flag' -band 1) -and ($Template.pKIExtendedKeyUsage -contains "1.3.6.1.5.5.7.3.2")) &#123;<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Write-Host "VULNERABLE TEMPLATE (ESC1): $($Template.Name)" -ForegroundColor Red<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;&#125;<br/>
-                &#125;
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># PowerShell Query (Conceptual ESC1 Check)</div>
+              <CodeBlock 
+                language="powershell" 
+                code={`$ConfigNC = (Get-ADRootDSE).ConfigurationNamingContext\n$Templates = Get-ADObject -SearchBase "CN=Certificate Templates,CN=Public Key Services,CN=Services,$ConfigNC" -Filter * -Properties mspki-certificate-name-flag, pKIExtendedKeyUsage\n\nforeach ($Template in $Templates) {\n    if (($Template.'mspki-certificate-name-flag' -band 1) -and ($Template.pKIExtendedKeyUsage -contains "1.3.6.1.5.5.7.3.2")) {\n        Write-Host "VULNERABLE TEMPLATE (ESC1): $($Template.Name)" -ForegroundColor Red\n    }\n}`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> This script queries the AD configuration partition for certificate templates, checking if the template allows client authentication (OID `1.3.6.1.5.5.7.3.2`) AND allows the requester to specify the Subject Alternative Name (SAN) via the bitwise flag check.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes an Enterprise CA is deployed and integrated with Active Directory. Assumes the auditor has read access to the Configuration Naming Context (standard for authenticated users).
               </div>
@@ -193,15 +165,12 @@ export function WindowsPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Splunk SPL Query (Insecure LDAP Detection):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                index=windows sourcetype=wineventlog:security EventCode=2889<br/>
-                | stats count min(_time) as first_seen max(_time) as last_seen by Client_IP, Account_Name<br/>
-                | eval first_seen=strftime(first_seen, "%Y-%m-%d %H:%M:%S")<br/>
-                | eval last_seen=strftime(last_seen, "%Y-%m-%d %H:%M:%S")<br/>
-                | sort - count
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Splunk SPL Query (Insecure LDAP Detection)</div>
+              <CodeBlock 
+                language="splunk" 
+                code={`index=windows sourcetype=wineventlog:security EventCode=2889\n| stats count min(_time) as first_seen max(_time) as last_seen by Client_IP, Account_Name\n| eval first_seen=strftime(first_seen, "%Y-%m-%d %H:%M:%S")\n| eval last_seen=strftime(last_seen, "%Y-%m-%d %H:%M:%S")\n| sort - count`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> Searches DC event logs for Event ID 2889, which triggers when a client performs an LDAP bind without signing or encryption. Aggregates by client IP and Account Name to create a prioritized remediation hit list.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes Domain Controllers have the "LDAP Interface Events" diagnostic logging level increased to at least 2 (Basic) in the registry, and that these logs are actively forwarded to Splunk.
               </div>
@@ -244,15 +213,12 @@ export function WindowsPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Splunk SPL Query (Kerberos Service Ticket Requests):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                index=windows sourcetype=wineventlog:security EventCode=4769<br/>
-                | stats count min(_time) as first_seen max(_time) as last_seen by Client_Address, Service_Name<br/>
-                | eval first_seen=strftime(first_seen, "%Y-%m-%d %H:%M:%S")<br/>
-                | eval last_seen=strftime(last_seen, "%Y-%m-%d %H:%M:%S")<br/>
-                | sort - count
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Splunk SPL Query (Kerberos Service Ticket Requests)</div>
+              <CodeBlock 
+                language="splunk" 
+                code={`index=windows sourcetype=wineventlog:security EventCode=4769\n| stats count min(_time) as first_seen max(_time) as last_seen by Client_Address, Service_Name\n| eval first_seen=strftime(first_seen, "%Y-%m-%d %H:%M:%S")\n| eval last_seen=strftime(last_seen, "%Y-%m-%d %H:%M:%S")\n| sort - count`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> Groups Kerberos service ticket requests by the client IP and the requested service. This programmatically builds an inventory of which applications are actively authenticating against AD services.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes Domain Controllers are forwarding Security Event Logs to the SIEM and that Kerberos Service Ticket Operations auditing is enabled.
               </div>
@@ -507,6 +473,6 @@ export function WindowsPlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

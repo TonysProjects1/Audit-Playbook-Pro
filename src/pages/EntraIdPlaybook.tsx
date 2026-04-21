@@ -1,38 +1,17 @@
 import { AlertTriangle, CheckCircle2, Info, Shield, ShieldAlert, RefreshCw, MonitorSmartphone, EyeOff, Target, BookOpen, ExternalLink, FileText, Download } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function EntraIdPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <ShieldAlert className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Entra ID (Azure AD) Audit Playbook</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Deep-dive continuous auditing procedures for Microsoft Entra ID (Azure AD). Focuses on programmatic detection of privileged role abuse, Conditional Access bypasses, and Service Principal vulnerabilities.
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors">
-          <div className="text-sm font-medium text-slate-500 mb-1 font-mono">Audit Methodology</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-full bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
-            <span className="text-xl font-semibold text-slate-200">API & Telemetry Driven</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors">
-          <div className="text-sm font-medium text-slate-500 mb-1 font-mono">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-200">Token Theft, App Consent Phishing</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors">
-          <div className="text-sm font-medium text-slate-500 mb-1 font-mono">Key Technologies</div>
-          <div className="text-lg font-medium text-slate-200">Graph API, KQL, Sentinel</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="Entra ID (Azure AD) Audit Playbook"
+      description="Deep-dive continuous auditing procedures for Microsoft Entra ID (Azure AD). Focuses on programmatic detection of privileged role abuse, Conditional Access bypasses, and Service Principal vulnerabilities."
+      icon={ShieldAlert}
+      complexity="High"
+      tools="Graph API, KQL, Sentinel"
+      focus="Token Theft, App Consent Phishing"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-900 border border-slate-800 rounded-sm p-6 shadow-sm relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
@@ -98,14 +77,12 @@ export function EntraIdPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-200 mb-2 text-sm font-mono">Microsoft Graph API Query (Role Assignments):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 break-all mb-3 shadow-inner">
-                # Fetch all active role assignments<br/>
-                GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?$expand=principal,roleDefinition<br/><br/>
-                # Fetch PIM eligible assignments<br/>
-                GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleEligibilitySchedules
-              </code>
-              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Microsoft Graph API Query (Role Assignments)</div>
+              <CodeBlock 
+                language="http" 
+                code={`# Fetch all active role assignments\nGET https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?$expand=principal,roleDefinition\n\n# Fetch PIM eligible assignments\nGET https://graph.microsoft.com/v1.0/roleManagement/directory/roleEligibilitySchedules`}
+              />
+              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong className="text-slate-300">Query Concept:</strong> These endpoints extract the actual active role assignments and the PIM eligibility schedules. By diffing the two datasets, auditors can mathematically prove which users have bypassed PIM to obtain standing privileges.<br/><br/>
                 <strong className="text-slate-300">Enterprise Assumptions:</strong> Assumes the auditor's service principal or account has <code>RoleManagement.Read.Directory</code> permissions. Assumes Entra ID P2 licenses are deployed for PIM functionality.
               </div>
@@ -140,15 +117,12 @@ export function EntraIdPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-200 mb-2 text-sm font-mono">KQL Query (Microsoft Sentinel - Legacy Auth Success):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 break-all mb-3 shadow-inner">
-                SigninLogs<br/>
-                | where ResultType == 0 // Success<br/>
-                | where ClientAppUsed in ("Exchange ActiveSync", "IMAP4", "POP3", "SMTP", "Other clients")<br/>
-                | summarize Count=count(), Latest=max(TimeGenerated) by UserPrincipalName, ClientAppUsed, IPAddress<br/>
-                | sort by Count desc
-              </code>
-              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># KQL Query (Microsoft Sentinel - Legacy Auth Success)</div>
+              <CodeBlock 
+                language="kql" 
+                code={`SigninLogs\n| where ResultType == 0 // Success\n| where ClientAppUsed in ("Exchange ActiveSync", "IMAP4", "POP3", "SMTP", "Other clients")\n| summarize Count=count(), Latest=max(TimeGenerated) by UserPrincipalName, ClientAppUsed, IPAddress\n| sort by Count desc`}
+              />
+              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong className="text-slate-300">Query Concept:</strong> This Kusto Query Language (KQL) script searches the SigninLogs table for successful authentications utilizing legacy protocols that do not support modern MFA. Any results indicate a failure or bypass in the tenant's Conditional Access baseline.<br/><br/>
                 <strong className="text-slate-300">Enterprise Assumptions:</strong> Assumes Entra ID diagnostic settings are configured to send SigninLogs to a Log Analytics Workspace.
               </div>
@@ -183,17 +157,12 @@ export function EntraIdPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-200 mb-2 text-sm font-mono">PowerShell Snippet (High-Privilege App Detection):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 break-all mb-3 shadow-inner">
-                # Using Microsoft.Graph module<br/>
-                $CriticalRoles = @("RoleManagement.ReadWrite.Directory", "AppRoleAssignment.ReadWrite.All")<br/>
-                $ServicePrincipals = Get-MgServicePrincipal -Property Id, DisplayName, AppRoles<br/><br/>
-                foreach ($sp in $ServicePrincipals) &#123;<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;$assignments = Get-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $sp.Id<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;# Logic to match $assignments against $CriticalRoles and flag the SP<br/>
-                &#125;
-              </code>
-              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># PowerShell Snippet (High-Privilege App Detection)</div>
+              <CodeBlock 
+                language="powershell" 
+                code={`# Using Microsoft.Graph module\n$CriticalRoles = @("RoleManagement.ReadWrite.Directory", "AppRoleAssignment.ReadWrite.All")\n$ServicePrincipals = Get-MgServicePrincipal -Property Id, DisplayName, AppRoles\n\nforeach ($sp in $ServicePrincipals) {\n    $assignments = Get-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $sp.Id\n    # Logic to match $assignments against $CriticalRoles and flag the SP\n}`}
+              />
+              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong className="text-slate-300">Query Concept:</strong> Iterates through all Service Principals in the tenant and retrieves their App Role Assignments. It flags any application that has been granted permissions capable of modifying the directory or assigning roles, which are Tier 0 equivalent privileges.<br/><br/>
                 <strong className="text-slate-300">Enterprise Assumptions:</strong> Assumes the auditor has <code>Application.Read.All</code> permissions. In a Fortune 100, this script must handle pagination gracefully due to the massive volume of service principals.
               </div>
@@ -228,13 +197,12 @@ export function EntraIdPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-200 mb-2 text-sm font-mono">Microsoft Graph API Query (Device Trust):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 break-all mb-3 shadow-inner">
-                # Find unmanaged devices accessing the tenant<br/>
-                GET https://graph.microsoft.com/v1.0/devices?$filter=isManaged eq false and approximateLastSignInDateTime ge 2024-01-01T00:00:00Z<br/>
-                &$select=displayName,operatingSystem,trustType,isManaged,approximateLastSignInDateTime
-              </code>
-              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Microsoft Graph API Query (Device Trust)</div>
+              <CodeBlock 
+                language="http" 
+                code={`# Find unmanaged devices accessing the tenant\nGET https://graph.microsoft.com/v1.0/devices?$filter=isManaged eq false and approximateLastSignInDateTime ge 2024-01-01T00:00:00Z\n&$select=displayName,operatingSystem,trustType,isManaged,approximateLastSignInDateTime`}
+              />
+              <div className="bg-slate-950 p-3 rounded-sm border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong className="text-slate-300">Query Concept:</strong> This Graph API call filters the device directory for endpoints that are not managed by MDM (<code>isManaged eq false</code>) but have a recent sign-in timestamp, indicating active rogue devices accessing corporate cloud resources.<br/><br/>
                 <strong className="text-slate-300">Enterprise Assumptions:</strong> Assumes Intune or a third-party MDM is integrated with Entra ID for device compliance state syncing.
               </div>
@@ -399,6 +367,6 @@ export function EntraIdPlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

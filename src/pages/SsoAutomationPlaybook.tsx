@@ -1,37 +1,14 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Fingerprint, Network, Key, Database, AlertTriangle, RefreshCw, SplitSquareHorizontal, ShieldCheck } from 'lucide-react';
 
 export function SsoAutomationPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Fingerprint className="h-8 w-8 text-fuchsia-600" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">SSO & Identity Coverage Automation</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
+    <PlaybookTemplate title="SSO & Identity Coverage Automation" description="
           Continuous auditing strategies to reconcile Single Sign-On (SSO) coverage across environments. Focuses on leveraging network telemetry, CASB, and IdP APIs to detect local-auth applications and Shadow IT.
-        </p>
-      </div>
+        " icon={Fingerprint} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-fuchsia-500"></div>
-            <span className="text-xl font-semibold text-slate-100">Data Reconciliation</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vector</div>
-          <div className="text-lg font-medium text-slate-100">Local Auth / Credential Theft</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
-          <div className="text-lg font-medium text-slate-100">Splunk, Okta/Entra, SWG</div>
-        </div>
-      </div>
+      
 
       {/* Deep Dive: Automation Strategies */}
       <div className="space-y-6">
@@ -196,6 +173,6 @@ export function SsoAutomationPlaybook() {
         </div>
 
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

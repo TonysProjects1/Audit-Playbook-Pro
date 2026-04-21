@@ -1,38 +1,17 @@
 import { Database, ShieldAlert, Key, Lock, FileCode, Info, FileText, Download } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function DatabasePlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Database className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Database Systems Playbook</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Comprehensive audit procedures for relational and NoSQL databases (SQL Server, PostgreSQL, MongoDB). Focuses on access control, encryption, and auditing.
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-100">Critical</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">SQL Injection, Data Exfiltration</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">SQL Queries & Config Review</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="Database Systems Playbook"
+      description="Comprehensive audit procedures for relational and NoSQL databases (SQL Server, PostgreSQL, MongoDB). Focuses on access control, encryption, and auditing."
+      icon={Database}
+      complexity="Critical"
+      tools="SQL Queries & Config Review"
+      focus="SQL Injection, Data Exfiltration"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -81,12 +60,11 @@ export function DatabasePlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">SQL Server Query (Sysadmins):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                SELECT name, type_desc, is_disabled <br/>
-                FROM sys.server_principals <br/>
-                WHERE IS_SRVROLEMEMBER('sysadmin', name) = 1;
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># SQL Server Query (Sysadmins)</div>
+              <CodeBlock 
+                language="sql" 
+                code={`SELECT name, type_desc, is_disabled \nFROM sys.server_principals \nWHERE IS_SRVROLEMEMBER('sysadmin', name) = 1;`}
+              />
             </div>
           </div>
         </div>
@@ -110,12 +88,11 @@ export function DatabasePlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">SQL Server Query (TDE Status):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                SELECT db.name, dek.encryption_state <br/>
-                FROM sys.databases db <br/>
-                LEFT JOIN sys.dm_database_encryption_keys dek ON db.database_id = dek.database_id;
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># SQL Server Query (TDE Status)</div>
+              <CodeBlock 
+                language="sql" 
+                code={`SELECT db.name, dek.encryption_state \nFROM sys.databases db \nLEFT JOIN sys.dm_database_encryption_keys dek ON db.database_id = dek.database_id;`}
+              />
             </div>
           </div>
         </div>
@@ -152,6 +129,6 @@ export function DatabasePlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

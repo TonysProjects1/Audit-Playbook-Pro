@@ -1,18 +1,11 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Database, ShieldAlert, FileText, HardDrive, Lock, Code } from 'lucide-react';
 
 export function CcpaDataProtectionPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Database className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Data Protection & Inventory</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
+    <PlaybookTemplate title="Data Protection & Inventory" description="
           CCPA Section 7123(c)(2), (4), and (16). Automated audit procedures for encryption, data mapping, hardware/software inventories, and retention schedules.
-        </p>
-      </div>
+        " icon={Database} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
@@ -130,6 +123,6 @@ export function CcpaDataProtectionPlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

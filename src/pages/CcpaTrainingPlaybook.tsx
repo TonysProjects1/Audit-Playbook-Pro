@@ -1,18 +1,11 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { GraduationCap, ShieldAlert, BookOpen, Code, Users } from 'lucide-react';
 
 export function CcpaTrainingPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <GraduationCap className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Training & Vendor Management</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
+    <PlaybookTemplate title="Training & Vendor Management" description="
           CCPA Section 7123(c)(12), (13), (14), and (15). Automated audit procedures for cybersecurity awareness, secure coding, and third-party oversight.
-        </p>
-      </div>
+        " icon={GraduationCap} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
@@ -118,6 +111,6 @@ export function CcpaTrainingPlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

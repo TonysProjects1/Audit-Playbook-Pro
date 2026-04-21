@@ -1,37 +1,14 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { GitBranch, ShieldAlert, Info, FileText, Download } from 'lucide-react';
 
 export function CicdAutomationPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <GitBranch className="h-8 w-8 text-slate-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">CI/CD Pipeline & DevSecOps Automation</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
+    <PlaybookTemplate title="CI/CD Pipeline & DevSecOps Automation" description="
           Deep-dive continuous auditing procedures for source code repositories and deployment pipelines. Focuses on programmatic detection of security bypasses and hardcoded secrets.
-        </p>
-      </div>
+        " icon={GitBranch} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-slate-600"></div>
-            <span className="text-xl font-semibold text-slate-100">API & Telemetry Driven</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Supply Chain Attacks, Secrets Leakage</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
-          <div className="text-lg font-medium text-slate-100">GitHub, GitLab, Azure DevOps</div>
-        </div>
-      </div>
+      
 
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
@@ -140,6 +117,6 @@ export function CicdAutomationPlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

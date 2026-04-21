@@ -1,18 +1,11 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Activity, ShieldAlert, Search, FileText, ShieldCheck, Code } from 'lucide-react';
 
 export function CcpaMonitoringPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Activity className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Monitoring & Defenses</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
+    <PlaybookTemplate title="Monitoring & Defenses" description="
           CCPA Section 7123(c)(6), (7), (8), and (9). Automated audit procedures for vulnerability scans, audit-log management, network monitoring, and antimalware protections.
-        </p>
-      </div>
+        " icon={Activity} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
@@ -136,6 +129,6 @@ export function CcpaMonitoringPlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

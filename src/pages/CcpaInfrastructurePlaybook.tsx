@@ -1,18 +1,11 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Network, ShieldAlert, Server, Settings, ShieldCheck, Code } from 'lucide-react';
 
 export function CcpaInfrastructurePlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Network className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Infrastructure & Network Security</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
+    <PlaybookTemplate title="Infrastructure & Network Security" description="
           CCPA Section 7123(c)(5), (10), and (11). Automated audit procedures for secure configuration, patch management, network segmentation, and port controls.
-        </p>
-      </div>
+        " icon={Network} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
@@ -122,6 +115,6 @@ export function CcpaInfrastructurePlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

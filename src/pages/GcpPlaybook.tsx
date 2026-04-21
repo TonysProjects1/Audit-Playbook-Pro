@@ -1,38 +1,17 @@
 import { Cloud, ShieldAlert, Key, Database, Network, Info, FileText, Download } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function GcpPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Cloud className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">GCP Security Playbook</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Comprehensive audit procedures for Google Cloud Platform. Focuses on Cloud IAM, Google Cloud Storage (GCS), and VPC Service Controls.
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-100">High / Critical</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Data Exfiltration, Privilege Escalation</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">API & CLI Driven</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="GCP Security Playbook"
+      description="Comprehensive audit procedures for Google Cloud Platform. Focuses on Cloud IAM, Google Cloud Storage (GCS), and VPC Service Controls."
+      icon={Cloud}
+      complexity="High"
+      tools="gcloud CLI, Security Command Center"
+      focus="Data Exfiltration, Privilege Escalation"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -81,10 +60,11 @@ export function GcpPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">gcloud CLI Query (IAM Policy):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                gcloud projects get-iam-policy &lt;PROJECT_ID&gt; --format=json
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># gcloud CLI Query (IAM Policy)</div>
+              <CodeBlock 
+                language="bash" 
+                code={`gcloud projects get-iam-policy <PROJECT_ID> --format=json`}
+              />
             </div>
           </div>
         </div>
@@ -108,10 +88,11 @@ export function GcpPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">gcloud CLI Query (Bucket IAM):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                gcloud storage buckets get-iam-policy gs://&lt;BUCKET_NAME&gt;
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># gcloud CLI Query (Bucket IAM)</div>
+              <CodeBlock 
+                language="bash" 
+                code={`gcloud storage buckets get-iam-policy gs://<BUCKET_NAME>`}
+              />
             </div>
           </div>
         </div>
@@ -148,6 +129,6 @@ export function GcpPlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

@@ -1,44 +1,17 @@
 import { Network, ShieldAlert, Lock, Server, Activity, Info, FileText, Download, CheckCircle2, Target, Wifi } from 'lucide-react';
-import { ExportButtons } from '../components/ExportButtons';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function NetworkPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
-            <Network className="h-8 w-8 text-indigo-400" />
-            <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Network Security Playbook</h1>
-          </div>
-          <p className="text-lg text-slate-400 max-w-3xl">
-            Comprehensive audit procedures for enterprise network infrastructure. Focuses on firewalls, VPNs, virtualization (SDN), network access control (NAC), and wireless security.
-          </p>
-        </div>
-        <div className="shrink-0">
-          <ExportButtons title="Network Security Playbook" />
-        </div>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-100">High / Critical</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Lateral Movement, Initial Access</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">Config Review & Architecture</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="Network Security Playbook"
+      description="Comprehensive audit procedures for enterprise network infrastructure. Focuses on firewalls, VPNs, virtualization (SDN), network access control (NAC), and wireless security."
+      icon={Network}
+      complexity="High"
+      tools="Config Review & Architecture"
+      focus="Lateral Movement, Initial Access"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -230,6 +203,6 @@ export function NetworkPlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

@@ -1,18 +1,11 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Key, ShieldAlert, CheckCircle2, UserCheck, Lock, Code } from 'lucide-react';
 
 export function CcpaAccessPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Key className="h-8 w-8 text-cyan-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Authentication & Access Controls</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
+    <PlaybookTemplate title="Authentication & Access Controls" description="
           CCPA Section 7123(c)(1) and (c)(3). Automated audit procedures for multi-factor authentication, password policies, and privileged account management.
-        </p>
-      </div>
+        " icon={Key} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Deep Dive: Testing Strategy */}
       <div className="space-y-6">
@@ -129,6 +122,6 @@ export function CcpaAccessPlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

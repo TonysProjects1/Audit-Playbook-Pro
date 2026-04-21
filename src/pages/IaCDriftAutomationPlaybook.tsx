@@ -1,35 +1,16 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Code, Workflow, ShieldCheck, Activity, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 export function IaCDriftAutomationPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Workflow className="h-8 w-8 text-fuchsia-600" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">IaC Drift Detection & Remediation</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Continuous auditing strategies for Cloud Infrastructure. Detecting and automatically reverting manual changes made outside the CI/CD pipeline.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Audit Methodology</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-fuchsia-500"></div>
-            <span className="text-xl font-semibold text-slate-100">Event-Driven / Auto-Remediation</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Population Coverage</div>
-          <div className="text-lg font-medium text-slate-100">100% Automated Testing</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Key Technologies</div>
-          <div className="text-lg font-medium text-slate-100">Terraform, AWS Config, Lambda</div>
-        </div>
-      </div>
+    <PlaybookTemplate
+      title="IaC Drift Detection & Remediation"
+      description="Continuous auditing strategies for Cloud Infrastructure. Detecting and automatically reverting manual changes made outside the CI/CD pipeline."
+      icon={Workflow}
+      complexity="Event-Driven / Auto-Remediation"
+      tools="Terraform, AWS Config, Lambda"
+      focus="100% Automated Testing"
+    >
 
       <div className="space-y-6">
         <h2 className="text-2xl font-bold text-slate-100 border-b border-slate-800 pb-2 font-mono">Continuous Auditing Solutions</h2>
@@ -59,6 +40,6 @@ export function IaCDriftAutomationPlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

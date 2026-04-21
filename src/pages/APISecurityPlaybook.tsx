@@ -1,38 +1,17 @@
 import { Webhook, ShieldAlert, Lock, Info, FileText, Download, CheckCircle2, Target, Search, Database, Activity, Code } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function APISecurityPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Webhook className="h-8 w-8 text-pink-500" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">API Security & Discovery</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Deep-dive continuous auditing procedures for discovering, inventorying, and securing APIs (REST, GraphQL, gRPC). Focuses on shadow APIs, BOLA/IDOR vulnerabilities, and schema validation.
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-100">Critical</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Shadow APIs, BOLA (IDOR)</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">Traffic Analysis, Fuzzing</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="API Security & Discovery Playbook"
+      description="Deep-dive continuous auditing procedures for discovering, inventorying, and securing APIs (REST, GraphQL, gRPC). Focuses on shadow APIs, BOLA/IDOR vulnerabilities, and schema validation."
+      icon={Webhook}
+      complexity="High"
+      tools="Traffic Analysis, Fuzzing"
+      focus="Shadow APIs, BOLA (IDOR)"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -125,13 +104,11 @@ export function APISecurityPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Testing Example (cURL):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                # Attempting to access User A's data (ID: 1001) using User B's Token<br/>
-                curl -X GET https://api.target.com/v1/accounts/1001/statements \<br/>
-                &nbsp;&nbsp;-H "Authorization: Bearer &lt;USER_B_JWT_TOKEN&gt;" \<br/>
-                &nbsp;&nbsp;-H "Accept: application/json"
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Testing Example (cURL)</div>
+              <CodeBlock 
+                language="bash" 
+                code={`# Attempting to access User A's data (ID: 1001) using User B's Token\ncurl -X GET https://api.target.com/v1/accounts/1001/statements \\\n  -H "Authorization: Bearer <USER_B_JWT_TOKEN>" \\\n  -H "Accept: application/json"`}
+              />
             </div>
           </div>
         </div>
@@ -245,6 +222,6 @@ export function APISecurityPlaybook() {
           </div>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

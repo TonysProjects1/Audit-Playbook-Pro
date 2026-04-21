@@ -1,38 +1,17 @@
 import { Server, ShieldAlert, Key, Terminal, FileCode, Info, FileText, Download } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function LinuxPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Server className="h-8 w-8 text-slate-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Linux Infrastructure Playbook</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Comprehensive audit procedures for Linux server environments. Focuses on SSH configuration, Sudoers privileges, and system logging.
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-100">High</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Privilege Escalation, Lateral Movement</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">Configuration Review & Scripts</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="Linux Infrastructure Playbook"
+      description="Comprehensive audit procedures for Linux server environments. Focuses on SSH configuration, Sudoers privileges, and system logging."
+      icon={Server}
+      complexity="High"
+      tools="Configuration Review & Scripts"
+      focus="Privilege Escalation, Lateral Movement"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -90,10 +69,11 @@ export function LinuxPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Bash Command:</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                grep -E "^PermitRootLogin|^PasswordAuthentication" /etc/ssh/sshd_config
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Bash Command</div>
+              <CodeBlock 
+                language="bash" 
+                code={`grep -E "^PermitRootLogin|^PasswordAuthentication" /etc/ssh/sshd_config`}
+              />
             </div>
           </div>
         </div>
@@ -117,10 +97,11 @@ export function LinuxPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Bash Command:</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                cat /etc/sudoers | grep -v "^#" | grep -i "NOPASSWD"
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Bash Command</div>
+              <CodeBlock 
+                language="bash" 
+                code={`cat /etc/sudoers | grep -v "^#" | grep -i "NOPASSWD"`}
+              />
             </div>
           </div>
         </div>
@@ -157,6 +138,6 @@ export function LinuxPlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

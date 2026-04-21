@@ -1,38 +1,17 @@
 import { EyeOff, CheckCircle2, Shield, ShieldAlert, Network, MonitorSmartphone, Key, Cloud, Database, RefreshCw, Server, Info, FileText, Download } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function ShadowItPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <EyeOff className="h-8 w-8 text-rose-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Shadow IT & Unsanctioned Apps Playbook</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Deep-dive audit procedures for detecting, monitoring, and remediating Shadow IT. Focuses on Fortune 100 enterprise platforms including Secure Web Gateways (Zscaler), EDR (CrowdStrike), CASB (MDA/Netskope), and Identity (Okta/Entra ID).
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-100">High / Critical</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Data Exfiltration, OAuth Abuse</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">100% Log Analytics / Query Based</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="Shadow IT & Unsanctioned Apps Playbook"
+      description="Deep-dive audit procedures for detecting, monitoring, and remediating Shadow IT. Focuses on Fortune 100 enterprise platforms including Secure Web Gateways (Zscaler), EDR (CrowdStrike), CASB (MDA/Netskope), and Identity (Okta/Entra ID)."
+      icon={EyeOff}
+      complexity="High / Critical"
+      tools="Log Analytics / Query Based"
+      focus="Data Exfiltration, OAuth Abuse"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -89,13 +68,11 @@ export function ShadowItPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Splunk SPL Query (Zscaler NSS Logs):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all">
-                index=zscaler sourcetype=zscalernss action=allowed urlcategory IN ("Online Storage", "File Sharing") url!="*sharepoint.com" url!="*onedrive.live.com" <br/>
-                | stats sum(bytes_out) as total_upload_bytes by user, urlclass, url <br/>
-                | where total_upload_bytes &gt; 104857600 <br/>
-                | sort - total_upload_bytes
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Splunk SPL Query (Zscaler NSS Logs)</div>
+              <CodeBlock 
+                language="splunk" 
+                code={`index=zscaler sourcetype=zscalernss action=allowed urlcategory IN ("Online Storage", "File Sharing") url!="*sharepoint.com" url!="*onedrive.live.com"\n| stats sum(bytes_out) as total_upload_bytes by user, urlclass, url\n| where total_upload_bytes > 104857600\n| sort - total_upload_bytes`}
+              />
             </div>
           </div>
         </div>
@@ -128,14 +105,11 @@ export function ShadowItPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">CrowdStrike Falcon LogScale Query:</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all">
-                #event_simpleName=ProcessRollup2 <br/>
-                | FileName IN ("nordvpn.exe", "dropbox.exe", "telegram.exe", "tor.exe") <br/>
-                | FilePath="*\\AppData\\Local\\*" OR FilePath="*\\Temp\\*" <br/>
-                | groupBy([ComputerName, UserName, FileName], function=count()) <br/>
-                | sort(count, order=desc)
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># CrowdStrike Falcon LogScale Query</div>
+              <CodeBlock 
+                language="splunk" 
+                code={`#event_simpleName=ProcessRollup2\n| FileName IN ("nordvpn.exe", "dropbox.exe", "telegram.exe", "tor.exe")\n| FilePath="*\\\\AppData\\\\Local\\\\*" OR FilePath="*\\\\Temp\\\\*"\n| groupBy([ComputerName, UserName, FileName], function=count())\n| sort(count, order=desc)`}
+              />
             </div>
           </div>
         </div>
@@ -169,15 +143,11 @@ export function ShadowItPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Microsoft Graph API Query (KQL via Sentinel):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all">
-                AuditLogs <br/>
-                | where OperationName == "Consent to application" <br/>
-                | extend AppName = tostring(TargetResources[0].displayName) <br/>
-                | extend Scopes = tostring(parse_json(tostring(TargetResources[0].modifiedProperties))[0].newValue) <br/>
-                | where Scopes has_any ("Files.ReadWrite.All", "Mail.Read", "offline_access") <br/>
-                | project TimeGenerated, InitiatedBy.user.userPrincipalName, AppName, Scopes
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Microsoft Graph API Query (KQL via Sentinel)</div>
+              <CodeBlock 
+                language="kql" 
+                code={`AuditLogs\n| where OperationName == "Consent to application"\n| extend AppName = tostring(TargetResources[0].displayName)\n| extend Scopes = tostring(parse_json(tostring(TargetResources[0].modifiedProperties))[0].newValue)\n| where Scopes has_any ("Files.ReadWrite.All", "Mail.Read", "offline_access")\n| project TimeGenerated, InitiatedBy.user.userPrincipalName, AppName, Scopes`}
+              />
             </div>
           </div>
         </div>
@@ -210,14 +180,11 @@ export function ShadowItPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Audit Verification Check (MDA):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all">
-                1. Navigate to Microsoft Defender XDR &gt; Cloud Apps &gt; Policies &gt; Policy management.<br/>
-                2. Locate policy: "Block apps with risk score &lt; 4".<br/>
-                3. Verify Action is set to: "Tag app as unsanctioned".<br/>
-                4. Navigate to Settings &gt; Cloud Apps &gt; Cloud Discovery &gt; Microsoft Defender for Endpoint.<br/>
-                5. Verify "Enforce app access" is ENABLED.
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Audit Verification Check (MDA)</div>
+              <CodeBlock 
+                language="txt" 
+                code={`1. Navigate to Microsoft Defender XDR > Cloud Apps > Policies > Policy management.\n2. Locate policy: "Block apps with risk score < 4".\n3. Verify Action is set to: "Tag app as unsanctioned".\n4. Navigate to Settings > Cloud Apps > Cloud Discovery > Microsoft Defender for Endpoint.\n5. Verify "Enforce app access" is ENABLED.`}
+              />
             </div>
           </div>
         </div>
@@ -277,6 +244,6 @@ export function ShadowItPlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

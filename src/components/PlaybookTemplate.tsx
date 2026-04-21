@@ -6,7 +6,7 @@ interface PlaybookTemplateProps {
   title: string;
   description: string;
   icon: LucideIcon;
-  complexity?: 'Low' | 'Moderate' | 'High' | 'Critical';
+  complexity?: string;
   tools?: string;
   focus?: string;
   children: ReactNode;
@@ -56,7 +56,7 @@ export function PlaybookTemplate({
   };
 
   return (
-    <div className="space-y-8 pb-12">
+    <div id="playbook-content" className="space-y-8 pb-12">
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
         <div>
           <div className="flex items-center gap-3 mb-2">

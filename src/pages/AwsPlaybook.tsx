@@ -1,44 +1,17 @@
 import { Cloud, ShieldAlert, CheckCircle2, RefreshCw, Target, BookOpen, ExternalLink, Key, Network, FileCode, Activity, Info, FileText, Download, Database } from 'lucide-react';
-import { ExportButtons } from '../components/ExportButtons';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function AwsPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
-            <Cloud className="h-8 w-8 text-orange-400" />
-            <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">AWS IAM & Security Playbook</h1>
-          </div>
-          <p className="text-lg text-slate-400 max-w-3xl">
-            Comprehensive audit procedures for Amazon Web Services. Focuses on Identity and Access Management (IAM), S3 bucket security, and VPC configurations.
-          </p>
-        </div>
-        <div className="shrink-0">
-          <ExportButtons title="AWS IAM & Security Playbook" />
-        </div>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-red-500"></div>
-            <span className="text-xl font-semibold text-slate-100">High / Critical</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Data Exfiltration, Account Takeover</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">API & CLI Driven</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="AWS IAM & Security Playbook"
+      description="Comprehensive audit procedures for Amazon Web Services. Focuses on Identity and Access Management (IAM), S3 bucket security, and VPC configurations."
+      icon={Cloud}
+      complexity="High"
+      tools="AWS CLI, Prowler, Security Hub"
+      focus="IAM Exfiltration & Compute Misconfiguration"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -97,11 +70,11 @@ export function AwsPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">AWS CLI Query (Credential Report):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                aws iam generate-credential-report<br/>
-                aws iam get-credential-report --query 'Content' --output text | base64 -d &gt; cred_report.csv
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># AWS CLI Query (Credential Report)</div>
+              <CodeBlock 
+                language="bash" 
+                code={`aws iam generate-credential-report\naws iam get-credential-report --query 'Content' --output text | base64 -d > cred_report.csv`}
+              />
             </div>
           </div>
         </div>
@@ -125,10 +98,11 @@ export function AwsPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">AWS CLI Query (Block Public Access):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                aws s3control get-public-access-block --account-id &lt;YOUR_ACCOUNT_ID&gt;
-              </code>
+              <div className="text-slate-500 mb-2 text-sm font-mono"># AWS CLI Query (Block Public Access)</div>
+              <CodeBlock 
+                language="bash" 
+                code={`aws s3control get-public-access-block --account-id <YOUR_ACCOUNT_ID>`}
+              />
             </div>
           </div>
         </div>
@@ -167,6 +141,6 @@ export function AwsPlaybook() {
         </div>
       </div>
 
-    </div>
+    </PlaybookTemplate>
   );
 }

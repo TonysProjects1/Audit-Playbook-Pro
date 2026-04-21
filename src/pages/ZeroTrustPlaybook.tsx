@@ -1,38 +1,16 @@
 import { Lock, ShieldAlert, Fingerprint, MonitorSmartphone, Network, Info, FileText, Download } from 'lucide-react';
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 
 export function ZeroTrustPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Lock className="h-8 w-8 text-emerald-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Zero Trust Architecture Playbook</h1>
-        </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Comprehensive audit procedures for Zero Trust implementations. Focuses on identity verification, device posture, and micro-segmentation.
-        </p>
-      </div>
-
-      {/* Quick Stats / Risk Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Inherent Risk Rating</div>
-          <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm bg-orange-500"></div>
-            <span className="text-xl font-semibold text-slate-100">Medium</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Threat Vectors</div>
-          <div className="text-lg font-medium text-slate-100">Compromised Credentials, Lateral Movement</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Testing Methodology</div>
-          <div className="text-lg font-medium text-slate-100">Policy Review & Telemetry</div>
-        </div>
-      </div>
-
+    <PlaybookTemplate
+      title="Zero Trust Architecture Playbook"
+      description="Comprehensive audit procedures for Zero Trust implementations. Focuses on identity verification, device posture, and micro-segmentation."
+      icon={Lock}
+      complexity="Medium"
+      tools="Policy Review & Telemetry"
+      focus="Compromised Credentials, Lateral Movement"
+    >
       {/* Platform Overview */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
@@ -134,7 +112,6 @@ export function ZeroTrustPlaybook() {
           </div>
         </div>
       </div>
-
-    </div>
+    </PlaybookTemplate>
   );
 }

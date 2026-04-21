@@ -1,51 +1,11 @@
+import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { UserX, RefreshCw, Database, AlertTriangle, Workflow, FileText, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { CodeBlock } from '../components/CodeBlock';
 import { ExportButtons } from '../components/ExportButtons';
 
 export function IdentityTerminationAutomationPlaybook() {
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
-            <UserX className="h-8 w-8 text-cyan-500" />
-            <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">
-              Identity Login vs. Termination Automation
-            </h1>
-          </div>
-          <p className="text-lg text-slate-400 max-w-3xl">
-            Automated reconciliation comparing the full Workday HR directory (active and terminated) against Entra ID 
-            interactive sign-in logs. Detects post-termination logins and identifies rogue/ghost accounts missing from HR.
-          </p>
-        </div>
-        <div className="shrink-0">
-          <ExportButtons title="Identity Login vs Termination Automation" />
-        </div>
-      </div>
-
-      {/* Quick Stats / Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Architecture Complexity</div>
-          <div className="flex items-center gap-2">
-            <div className="flex gap-1.5 mt-1">
-              <div className="w-2.5 h-6 bg-cyan-500 rounded-sm shadow-[0_0_8px_rgba(6,182,212,0.6)]"></div>
-              <div className="w-2.5 h-6 bg-cyan-500 rounded-sm shadow-[0_0_8px_rgba(6,182,212,0.6)]"></div>
-              <div className="w-2.5 h-6 bg-slate-700 rounded-sm"></div>
-            </div>
-            <span className="text-sm font-semibold text-slate-100 ml-2 mt-1">Moderate</span>
-          </div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Primary Tools</div>
-          <div className="text-lg font-medium text-slate-100">Workday (RaaS), Entra ID, Node/Python</div>
-        </div>
-        <div className="bg-slate-900 p-5 rounded-sm border border-slate-800 shadow-sm">
-          <div className="text-sm font-medium text-slate-500 mb-1">Alerting Focus</div>
-          <div className="text-lg font-medium text-slate-100 text-rose-400">Post-Term Auth Events</div>
-        </div>
-      </div>
+    <PlaybookTemplate title="Identity Login vs. Termination Automation" description="Automated reconciliation comparing the full Workday HR directory (active and terminated) against Entra ID interactive sign-in logs. Detects post-termination logins and identifies rogue/ghost accounts missing from HR." icon={UserX} complexity="Medium / High" tools="API querying" focus="Access Control / IAM">
 
       {/* Architecture Concepts */}
       <div className="bg-slate-950 border border-slate-800 rounded-sm p-6 shadow-sm">
@@ -245,6 +205,6 @@ export function IdentityTerminationAutomationPlaybook() {
           </table>
         </div>
       </div>
-    </div>
+    </PlaybookTemplate>
   );
 }

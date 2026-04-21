@@ -1,6 +1,6 @@
 import { FileText, FileSpreadsheet, File } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import html2canvas from 'html2canvas';
+import { toPng } from 'html-to-image';
 
 interface ExportButtonsProps {
   title?: string;
@@ -12,13 +12,49 @@ export function ExportButtons({ title = 'Blueprint', targetId = 'playbook-conten
   const handleExportPDF = async () => {
     const element = document.getElementById(targetId) || document.body;
     try {
-      const canvas = await html2canvas(element, { scale: 2, useCORS: true });
-      const imgData = canvas.toDataURL('image/png');
-      const pdf = new jsPDF('p', 'mm', 'a4');
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      // Force element to minimum width to prevent mobile layout squishing during export
+      const originalWidth = element.style.width;
+      if (element.offsetWidth < 800) {
+        element.style.width = '1024px';
+      }
+
+      // Generate image with dark background matching the theme
+      const imgData = await toPng(element, { 
+        quality: 1.0, 
+        pixelRatio: 2, 
+        backgroundColor: '#0f172a',
+        style: {
+          transform: 'scale(1)',
+          transformOrigin: 'top left'
+        }
+      });
       
-      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      // Restore original width
+      element.style.width = originalWidth;
+      
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const imgProps = pdf.getImageProperties(imgData);
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      
+      // Calculate true aspect ratio
+      const imgHeight = (imgProps.height * pdfWidth) / imgProps.width;
+      
+      let heightLeft = imgHeight;
+      let position = 0;
+      
+      // First page
+      pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
+      heightLeft -= pageHeight;
+      
+      // Add new pages if the content overflows
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight; // This moves the image up
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+      
       pdf.save(`${title.replace(/\s+/g, '_')}_Export.pdf`);
     } catch (error) {
       console.error('Error generating PDF', error);
