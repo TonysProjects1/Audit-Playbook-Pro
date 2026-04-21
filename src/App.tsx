@@ -14,10 +14,12 @@ import { WindowsPlaybook } from './pages/WindowsPlaybook';
 import { GcpPlaybook } from './pages/GcpPlaybook';
 import { LinuxPlaybook } from './pages/LinuxPlaybook';
 import { DatabasePlaybook } from './pages/DatabasePlaybook';
+import { SnowflakePlaybook } from './pages/SnowflakePlaybook';
 import { ZeroTrustPlaybook } from './pages/ZeroTrustPlaybook';
 import { AuditTemplates } from './pages/AuditTemplates';
 import { NetworkAutomationPlaybook } from './pages/NetworkAutomationPlaybook';
 import { KubernetesPlaybook } from './pages/KubernetesPlaybook';
+import { TerraformPlaybook } from './pages/TerraformPlaybook';
 import { SaaSPlaybook } from './pages/SaaSPlaybook';
 import { CICDPlaybook } from './pages/CICDPlaybook';
 import { MainframePlaybook } from './pages/MainframePlaybook';
@@ -58,6 +60,8 @@ export default function App() {
           <Route path="/playbooks/aws" element={<AwsPlaybook />} />
           <Route path="/playbooks/gcp" element={<GcpPlaybook />} />
           <Route path="/playbooks/kubernetes" element={<KubernetesPlaybook />} />
+          <Route path="/playbooks/terraform" element={<TerraformPlaybook />} />
+          <Route path="/playbooks/snowflake" element={<SnowflakePlaybook />} />
           <Route path="/playbooks/saas" element={<SaaSPlaybook />} />
           <Route path="/playbooks/cicd" element={<CICDPlaybook />} />
           <Route path="/playbooks/mainframe" element={<MainframePlaybook />} />

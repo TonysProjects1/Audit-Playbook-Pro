@@ -66,7 +66,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-4 lg:p-8">
+        <main id="playbook-content" className="flex-1 overflow-y-auto p-4 lg:p-8">
           <div className="mx-auto max-w-5xl">
             {children}
           </div>

@@ -1,5 +1,6 @@
 import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, UserX, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database, Archive, Webhook } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ExportButtons } from '../components/ExportButtons';
 
 const playbooks = [
   // General Playbooks
@@ -311,7 +312,12 @@ export function Overview() {
     <div className="space-y-8 pb-12">
       {/* Intro Section */}
       <div className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-100 mb-4 font-mono">Enterprise IT Audit & Compliance Hub</h1>
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-4">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Enterprise IT Audit & Compliance Hub</h1>
+          <div className="shrink-0">
+            <ExportButtons title="Complete Enterprise Catalog" targetId="playbook-content" />
+          </div>
+        </div>
         <div className="text-slate-400 space-y-6">
           <p className="text-lg max-w-4xl leading-relaxed">
             Welcome to the centralized hub for enterprise IT audit procedures, risk assessments, and continuous monitoring strategies. This platform is designed to guide auditors through complex technological environments and regulatory requirements.

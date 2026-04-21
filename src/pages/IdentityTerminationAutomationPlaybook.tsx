@@ -1,20 +1,27 @@
 import { UserX, RefreshCw, Database, AlertTriangle, Workflow, FileText, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
+import { ExportButtons } from '../components/ExportButtons';
 
 export function IdentityTerminationAutomationPlaybook() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <UserX className="h-8 w-8 text-cyan-500" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">
-            Identity Login vs. Termination Automation
-          </h1>
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <UserX className="h-8 w-8 text-cyan-500" />
+            <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">
+              Identity Login vs. Termination Automation
+            </h1>
+          </div>
+          <p className="text-lg text-slate-400 max-w-3xl">
+            Automated reconciliation comparing the full Workday HR directory (active and terminated) against Entra ID 
+            interactive sign-in logs. Detects post-termination logins and identifies rogue/ghost accounts missing from HR.
+          </p>
         </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Automated reconciliation comparing the full Workday HR directory (active and terminated) against Entra ID 
-          interactive sign-in logs. Detects post-termination logins and identifies rogue/ghost accounts missing from HR.
-        </p>
+        <div className="shrink-0">
+          <ExportButtons title="Identity Login vs Termination Automation" />
+        </div>
       </div>
 
       {/* Quick Stats / Overview */}
@@ -89,14 +96,12 @@ export function IdentityTerminationAutomationPlaybook() {
             <p className="text-sm text-slate-400">
               Set up a Custom Report in Workday exposed as a Service (RaaS) or use Workday Query Language (WQL) to pull the complete enterprise directory. Do not filter solely by Terminated.
             </p>
-            <div className="bg-slate-950 p-4 rounded-sm border border-slate-800 font-mono text-sm">
-              <div className="text-slate-500 mb-2"># Conceptual WQL / Report Filter (All Identities)</div>
-              <div className="text-pink-300">
-                SELECT Worker_ID, Primary_Work_Email, Alternate_Emails, Worker_Status, Termination_Date<br/>
-                FROM allWorkers<br/>
-                WHERE (Worker_Status = 'Active' OR Worker_Status = 'On Leave')<br/>
-                &nbsp;&nbsp;OR (Worker_Status = 'Terminated' AND Termination_Date &gt;= '2025-01-01')
-              </div>
+            <div className="mt-4">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Conceptual WQL / Report Filter (All Identities)</div>
+              <CodeBlock 
+                language="sql" 
+                code={`SELECT Worker_ID, Primary_Work_Email, Alternate_Emails, Worker_Status, Termination_Date\nFROM allWorkers\nWHERE (Worker_Status = 'Active' OR Worker_Status = 'On Leave')\n  OR (Worker_Status = 'Terminated' AND Termination_Date >= '2025-01-01')`} 
+              />
             </div>
             <p className="text-xs text-slate-500 mt-2 flex items-center gap-2">
               <AlertTriangle className="h-4 w-4" /> Pulling canonical keys (Worker_ID + all known emails) handles name changes or domains seamlessly.
@@ -115,15 +120,12 @@ export function IdentityTerminationAutomationPlaybook() {
               Query the Microsoft Graph API for sign-in logs, or stream them via <strong>Entra Diagnostic Settings</strong> to an Event Hub to avoid API pagination limits. <strong>Crucially</strong>, filter out Service Principals 
               and Managed Identities to focus strictly on human interactive logins.
             </p>
-            <div className="bg-slate-950 p-4 rounded-sm border border-slate-800 font-mono text-sm">
-              <div className="text-slate-500 mb-2"># Graph API Endpoint</div>
-              <div className="text-blue-300">
-                GET https://graph.microsoft.com/v1.0/auditLogs/signIns<br/>
-                ?$filter=createdDateTime ge 2026-04-20T00:00:00Z <br/>
-                &nbsp;&nbsp;and status/errorCode eq 0 <br/>
-                &nbsp;&nbsp;and isInteractive eq true<br/>
-                &$select=userPrincipalName,createdDateTime,appDisplayName
-              </div>
+            <div className="mt-4">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># Graph API Endpoint</div>
+              <CodeBlock 
+                language="http" 
+                code={`GET https://graph.microsoft.com/v1.0/auditLogs/signIns\n?$filter=createdDateTime ge 2026-04-20T00:00:00Z\n  and status/errorCode eq 0\n  and isInteractive eq true\n&$select=userPrincipalName,createdDateTime,appDisplayName`}
+              />
             </div>
           </div>
         </div>
@@ -139,31 +141,12 @@ export function IdentityTerminationAutomationPlaybook() {
               As Entra ID logs stream in, perform an UPSERT (Update if exists, Insert if new) based on UPN. 
               This ensures the database always holds the most recent sign-in per user.
             </p>
-            <div className="bg-slate-950 p-4 rounded-sm border border-slate-800 font-mono text-sm">
-              <div className="text-slate-500 mb-2"># T-SQL Conceptual Upsert & Join</div>
-              <div className="text-emerald-300">
-                -- Proper T-SQL MERGE (Upsert) for streaming sign-in logs<br/>
-                MERGE IdentityWarehouse AS target<br/>
-                USING IncomingSignIns AS source<br/>
-                ON target.UPN = source.userPrincipalName<br/>
-                WHEN MATCHED AND source.createdDateTime &gt; target.LastLogin THEN<br/>
-                &nbsp;&nbsp;UPDATE SET target.LastLogin = source.createdDateTime<br/>
-                WHEN NOT MATCHED BY TARGET THEN<br/>
-                &nbsp;&nbsp;INSERT (UPN, LastLogin)<br/>
-                &nbsp;&nbsp;VALUES (source.userPrincipalName, source.createdDateTime);<br/><br/>
-                -- Violation 1: Post-Term Access<br/>
-                SELECT u.UPN, u.LastLogin, hr.Termination_Date<br/>
-                FROM IdentityWarehouse u<br/>
-                JOIN WorkdayDirectory hr ON u.UPN = hr.Primary_Work_Email<br/>
-                WHERE hr.Worker_Status = 'Terminated'<br/>
-                AND u.LastLogin &gt; DATEADD(day, 1, CAST(hr.Termination_Date AS DATETIME));<br/><br/>
-                -- Violation 2: Rogue/Ghost Account (Active in Entra, Missing in HR)<br/>
-                SELECT entra.UPN, entra.AccountEnabled, login.LastLogin<br/>
-                FROM EntraDirectory entra<br/>
-                LEFT JOIN WorkdayDirectory hr ON entra.UPN = hr.Primary_Work_Email<br/>
-                LEFT JOIN IdentityWarehouse login ON entra.UPN = login.UPN<br/>
-                WHERE entra.AccountEnabled = 1 AND hr.Worker_ID IS NULL;
-              </div>
+            <div className="mt-4">
+              <div className="text-slate-500 mb-2 text-sm font-mono"># T-SQL Conceptual Upsert & Join</div>
+              <CodeBlock 
+                language="sql" 
+                code={`-- Proper T-SQL MERGE (Upsert) for streaming sign-in logs\nMERGE IdentityWarehouse AS target\nUSING IncomingSignIns AS source\nON target.UPN = source.userPrincipalName\nWHEN MATCHED AND source.createdDateTime > target.LastLogin THEN\n  UPDATE SET target.LastLogin = source.createdDateTime\nWHEN NOT MATCHED BY TARGET THEN\n  INSERT (UPN, LastLogin)\n  VALUES (source.userPrincipalName, source.createdDateTime);\n\n-- Violation 1: Post-Term Access\nSELECT u.UPN, u.LastLogin, hr.Termination_Date\nFROM IdentityWarehouse u\nJOIN WorkdayDirectory hr ON u.UPN = hr.Primary_Work_Email\nWHERE hr.Worker_Status = 'Terminated'\nAND u.LastLogin > DATEADD(day, 1, CAST(hr.Termination_Date AS DATETIME));\n\n-- Violation 2: Rogue/Ghost Account (Active in Entra, Missing in HR)\nSELECT entra.UPN, entra.AccountEnabled, login.LastLogin\nFROM EntraDirectory entra\nLEFT JOIN WorkdayDirectory hr ON entra.UPN = hr.Primary_Work_Email\nLEFT JOIN IdentityWarehouse login ON entra.UPN = login.UPN\nWHERE entra.AccountEnabled = 1 AND hr.Worker_ID IS NULL;`}
+              />
             </div>
             <p className="text-xs text-slate-500 mt-2">
               Note: A generic buffer of +1 day is typically added to account for timezone differences or individuals finishing tasks on their official last day. Bringing in active users guarantees you can also spot active directory accounts that have no matching HR profile.

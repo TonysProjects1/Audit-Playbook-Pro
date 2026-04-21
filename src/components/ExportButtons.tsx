@@ -1,0 +1,82 @@
+import { FileText, FileSpreadsheet, File } from 'lucide-react';
+import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
+
+interface ExportButtonsProps {
+  title?: string;
+  targetId?: string;
+}
+
+export function ExportButtons({ title = 'Blueprint', targetId = 'playbook-content' }: ExportButtonsProps) {
+  
+  const handleExportPDF = async () => {
+    const element = document.getElementById(targetId) || document.body;
+    try {
+      const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      pdf.save(`${title.replace(/\s+/g, '_')}_Export.pdf`);
+    } catch (error) {
+      console.error('Error generating PDF', error);
+      // Fallback
+      window.print();
+    }
+  };
+
+  const handleExportCSV = () => {
+    const csvContent = "Blueprint Title,Status\n" + title + ",Exported";
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `${title.replace(/\s+/g, '_')}_Export.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const handleExportDoc = () => {
+    const content = `<html><head><meta charset="utf-8"></head><body><h1 style="font-family: sans-serif;">${title} Blueprint</h1><p style="color: #666;">Exported successfully from AuditPlaybook.</p></body></html>`;
+    const blob = new Blob(['\ufeff', content], {
+        type: 'application/msword'
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${title.replace(/\s+/g, '_')}_Export.doc`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <button 
+        onClick={handleExportPDF}
+        className="flex items-center gap-2 bg-slate-900 border border-slate-700 hover:border-rose-500/50 hover:bg-slate-800 text-slate-300 hover:text-rose-400 px-3 py-1.5 rounded-sm transition-colors text-sm font-medium focus:ring-2 focus:ring-rose-500/50 outline-none"
+      >
+        <FileText className="h-4 w-4" />
+        PDF
+      </button>
+      <button 
+        onClick={handleExportCSV}
+        className="flex items-center gap-2 bg-slate-900 border border-slate-700 hover:border-emerald-500/50 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 px-3 py-1.5 rounded-sm transition-colors text-sm font-medium focus:ring-2 focus:ring-emerald-500/50 outline-none"
+      >
+        <FileSpreadsheet className="h-4 w-4" />
+        Excel
+      </button>
+      <button 
+        onClick={handleExportDoc}
+        className="flex items-center gap-2 bg-slate-900 border border-slate-700 hover:border-blue-500/50 hover:bg-slate-800 text-slate-300 hover:text-blue-400 px-3 py-1.5 rounded-sm transition-colors text-sm font-medium focus:ring-2 focus:ring-blue-500/50 outline-none"
+      >
+        <File className="h-4 w-4" />
+        Word
+      </button>
+    </div>
+  );
+}

@@ -1,17 +1,23 @@
 import { Network, ShieldAlert, Lock, Server, Activity, Info, FileText, Download, CheckCircle2, Target, Wifi } from 'lucide-react';
+import { ExportButtons } from '../components/ExportButtons';
 
 export function NetworkPlaybook() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Network className="h-8 w-8 text-indigo-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Network Security Playbook</h1>
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <Network className="h-8 w-8 text-indigo-400" />
+            <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">Network Security Playbook</h1>
+          </div>
+          <p className="text-lg text-slate-400 max-w-3xl">
+            Comprehensive audit procedures for enterprise network infrastructure. Focuses on firewalls, VPNs, virtualization (SDN), network access control (NAC), and wireless security.
+          </p>
         </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Comprehensive audit procedures for enterprise network infrastructure. Focuses on firewalls, VPNs, virtualization (SDN), network access control (NAC), and wireless security.
-        </p>
+        <div className="shrink-0">
+          <ExportButtons title="Network Security Playbook" />
+        </div>
       </div>
 
       {/* Quick Stats / Risk Overview */}

@@ -1,17 +1,23 @@
 import { Cloud, ShieldAlert, CheckCircle2, RefreshCw, Target, BookOpen, ExternalLink, Key, Network, FileCode, Activity, Info, FileText, Download, Database } from 'lucide-react';
+import { ExportButtons } from '../components/ExportButtons';
 
 export function AwsPlaybook() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <Cloud className="h-8 w-8 text-orange-400" />
-          <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">AWS IAM & Security Playbook</h1>
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <Cloud className="h-8 w-8 text-orange-400" />
+            <h1 className="text-3xl font-bold tracking-tight text-slate-100 font-mono">AWS IAM & Security Playbook</h1>
+          </div>
+          <p className="text-lg text-slate-400 max-w-3xl">
+            Comprehensive audit procedures for Amazon Web Services. Focuses on Identity and Access Management (IAM), S3 bucket security, and VPC configurations.
+          </p>
         </div>
-        <p className="text-lg text-slate-400 max-w-3xl">
-          Comprehensive audit procedures for Amazon Web Services. Focuses on Identity and Access Management (IAM), S3 bucket security, and VPC configurations.
-        </p>
+        <div className="shrink-0">
+          <ExportButtons title="AWS IAM & Security Playbook" />
+        </div>
       </div>
 
       {/* Quick Stats / Risk Overview */}
