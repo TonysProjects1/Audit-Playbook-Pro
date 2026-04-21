@@ -1,4 +1,4 @@
-import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database, Archive, Webhook } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, UserX, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database, Archive, Webhook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const playbooks = [
@@ -246,6 +246,15 @@ const playbooks = [
     type: "Automation",
     path: "/automation/hr-offboarding",
     icon: UserMinus,
+    priority: "Critical",
+    maturity: "Moderate"
+  },
+  {
+    name: "Identity Login vs Termination",
+    description: "Compare Workday terms against Entra ID recent sign-ins.",
+    type: "Automation",
+    path: "/automation/identity-termination",
+    icon: UserX,
     priority: "Critical",
     maturity: "Moderate"
   },

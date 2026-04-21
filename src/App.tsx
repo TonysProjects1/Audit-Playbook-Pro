@@ -34,6 +34,7 @@ import { SsoAutomationPlaybook } from './pages/SsoAutomationPlaybook';
 import { EndpointAutomationPlaybook } from './pages/EndpointAutomationPlaybook';
 import { CicdAutomationPlaybook } from './pages/CicdAutomationPlaybook';
 import { OffboardingAutomationPlaybook } from './pages/OffboardingAutomationPlaybook';
+import { IdentityTerminationAutomationPlaybook } from './pages/IdentityTerminationAutomationPlaybook';
 import { VulnManagementAutomationPlaybook } from './pages/VulnManagementAutomationPlaybook';
 import { CloudIamAutomationPlaybook } from './pages/CloudIamAutomationPlaybook';
 import { SaasDlpAutomationPlaybook } from './pages/SaasDlpAutomationPlaybook';
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/automation/endpoint-health" element={<EndpointAutomationPlaybook />} />
           <Route path="/automation/cicd-pipeline" element={<CicdAutomationPlaybook />} />
           <Route path="/automation/hr-offboarding" element={<OffboardingAutomationPlaybook />} />
+          <Route path="/automation/identity-termination" element={<IdentityTerminationAutomationPlaybook />} />
           <Route path="/automation/vuln-management" element={<VulnManagementAutomationPlaybook />} />
           <Route path="/automation/cloud-iam" element={<CloudIamAutomationPlaybook />} />
           <Route path="/automation/saas-dlp" element={<SaasDlpAutomationPlaybook />} />
