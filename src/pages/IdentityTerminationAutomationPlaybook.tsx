@@ -57,11 +57,10 @@ export function IdentityTerminationAutomationPlaybook() {
           <ul className="list-disc pl-5 space-y-2">
             <li>
               <span className="text-slate-200 font-semibold">Source 1 (Workday):</span> Pull a daily or hourly feed of 
-              <em>all</em> workers (active, on-leave, and terminated), mapping their standard Email or UPN.
+              <em>all</em> workers (active, on-leave, and terminated). Crucially, extract their canonical UPN, alongside alternate emails and Employee IDs to reduce join misses.
             </li>
             <li>
-              <span className="text-slate-200 font-semibold">Source 2 (Entra ID):</span> Query the Microsoft Graph API for 
-              successful interactive sign-in events.
+              <span className="text-slate-200 font-semibold">Source 2 (Entra ID):</span> Extract successful interactive sign-in events. For high-scale enterprise environments, stream logs via Entra Diagnostic Settings to an Event Hub instead of polling the Graph API to avoid paging latency.
             </li>
             <li>
               <span className="text-slate-200 font-semibold">Data Synchronization (Upsert):</span> The automation pipeline strictly stores 
@@ -93,14 +92,14 @@ export function IdentityTerminationAutomationPlaybook() {
             <div className="bg-slate-950 p-4 rounded-sm border border-slate-800 font-mono text-sm">
               <div className="text-slate-500 mb-2"># Conceptual WQL / Report Filter (All Identities)</div>
               <div className="text-pink-300">
-                SELECT Worker_ID, Primary_Work_Email, Worker_Status, Termination_Date<br/>
+                SELECT Worker_ID, Primary_Work_Email, Alternate_Emails, Worker_Status, Termination_Date<br/>
                 FROM allWorkers<br/>
                 WHERE (Worker_Status = 'Active' OR Worker_Status = 'On Leave')<br/>
                 &nbsp;&nbsp;OR (Worker_Status = 'Terminated' AND Termination_Date &gt;= '2025-01-01')
               </div>
             </div>
             <p className="text-xs text-slate-500 mt-2 flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4" /> Ensure you capture standard email or UPN for reliable joining.
+              <AlertTriangle className="h-4 w-4" /> Pulling canonical keys (Worker_ID + all known emails) handles name changes or domains seamlessly.
             </p>
           </div>
         </div>
@@ -113,7 +112,7 @@ export function IdentityTerminationAutomationPlaybook() {
           </div>
           <div className="p-6 space-y-4">
             <p className="text-sm text-slate-400">
-              Query the Microsoft Graph API for sign-in logs. <strong>Crucially</strong>, filter out Service Principals 
+              Query the Microsoft Graph API for sign-in logs, or stream them via <strong>Entra Diagnostic Settings</strong> to an Event Hub to avoid API pagination limits. <strong>Crucially</strong>, filter out Service Principals 
               and Managed Identities to focus strictly on human interactive logins.
             </p>
             <div className="bg-slate-950 p-4 rounded-sm border border-slate-800 font-mono text-sm">
@@ -143,26 +142,65 @@ export function IdentityTerminationAutomationPlaybook() {
             <div className="bg-slate-950 p-4 rounded-sm border border-slate-800 font-mono text-sm">
               <div className="text-slate-500 mb-2"># T-SQL Conceptual Upsert & Join</div>
               <div className="text-emerald-300">
-                -- Update existing records with the newest login<br/>
-                UPDATE IdentityWarehouse<br/>
-                SET LastLogin = incoming.createdDateTime<br/>
-                WHERE UPN = incoming.userPrincipalName<br/>
-                AND incoming.createdDateTime &gt; LastLogin;<br/><br/>
+                -- Proper T-SQL MERGE (Upsert) for streaming sign-in logs<br/>
+                MERGE IdentityWarehouse AS target<br/>
+                USING IncomingSignIns AS source<br/>
+                ON target.UPN = source.userPrincipalName<br/>
+                WHEN MATCHED AND source.createdDateTime &gt; target.LastLogin THEN<br/>
+                &nbsp;&nbsp;UPDATE SET target.LastLogin = source.createdDateTime<br/>
+                WHEN NOT MATCHED BY TARGET THEN<br/>
+                &nbsp;&nbsp;INSERT (UPN, LastLogin)<br/>
+                &nbsp;&nbsp;VALUES (source.userPrincipalName, source.createdDateTime);<br/><br/>
                 -- Violation 1: Post-Term Access<br/>
                 SELECT u.UPN, u.LastLogin, hr.Termination_Date<br/>
                 FROM IdentityWarehouse u<br/>
                 JOIN WorkdayDirectory hr ON u.UPN = hr.Primary_Work_Email<br/>
                 WHERE hr.Worker_Status = 'Terminated'<br/>
-                AND u.LastLogin &gt; DATEADD(day, 1, hr.Termination_Date);<br/><br/>
-                -- Violation 2: Rogue/Ghost Account (Active in AD, Missing in HR)<br/>
-                SELECT ad.UPN, ad.LastLogin<br/>
-                FROM ActiveDirectoryUsers ad<br/>
-                LEFT JOIN WorkdayDirectory hr ON ad.UPN = hr.Primary_Work_Email<br/>
-                WHERE ad.AccountEnabled = 1 AND hr.Worker_ID IS NULL;
+                AND u.LastLogin &gt; DATEADD(day, 1, CAST(hr.Termination_Date AS DATETIME));<br/><br/>
+                -- Violation 2: Rogue/Ghost Account (Active in Entra, Missing in HR)<br/>
+                SELECT entra.UPN, entra.AccountEnabled, login.LastLogin<br/>
+                FROM EntraDirectory entra<br/>
+                LEFT JOIN WorkdayDirectory hr ON entra.UPN = hr.Primary_Work_Email<br/>
+                LEFT JOIN IdentityWarehouse login ON entra.UPN = login.UPN<br/>
+                WHERE entra.AccountEnabled = 1 AND hr.Worker_ID IS NULL;
               </div>
             </div>
             <p className="text-xs text-slate-500 mt-2">
               Note: A generic buffer of +1 day is typically added to account for timezone differences or individuals finishing tasks on their official last day. Bringing in active users guarantees you can also spot active directory accounts that have no matching HR profile.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Enterprise Operational Controls */}
+      <div className="mt-12 space-y-6">
+        <div className="flex items-center gap-3 mb-4 border-b border-slate-800 pb-2">
+          <ShieldAlert className="h-6 w-6 text-indigo-400" />
+          <h2 className="text-2xl font-bold text-slate-100 font-mono">Enterprise Operational Controls</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-slate-900 border border-slate-800 p-5 rounded-sm">
+            <h3 className="text-indigo-400 font-semibold mb-2">Time-Zone Aware Term Windows</h3>
+            <p className="text-sm text-slate-400">
+              Implement a 24-hour Workday termination lookahead, paired with time-zone normalization. This prevents false positives when a termination hasn't propagated across global AD forests yet.
+            </p>
+          </div>
+          <div className="bg-slate-900 border border-slate-800 p-5 rounded-sm">
+            <h3 className="text-indigo-400 font-semibold mb-2">Idempotent Ingestion & Dedupe</h3>
+            <p className="text-sm text-slate-400">
+              Integrate Event IDs and processing watermarks in your logs. When streaming millions of events, late arrivals happen. Only update <code>LastLogin</code> when the incoming <code>createdDateTime</code> is strictly newer.
+            </p>
+          </div>
+          <div className="bg-slate-900 border border-slate-800 p-5 rounded-sm">
+            <h3 className="text-indigo-400 font-semibold mb-2">False-Positive Filters</h3>
+            <p className="text-sm text-slate-400">
+              Actively exclude known shared accounts, break-glass accounts, and service accounts using an explicit exclusion list. Apply a 24-72 hour human review window before auto-disabling.
+            </p>
+          </div>
+          <div className="bg-slate-900 border border-slate-800 p-5 rounded-sm">
+            <h3 className="text-indigo-400 font-semibold mb-2">Rehire Edge Cases</h3>
+            <p className="text-sm text-slate-400">
+              If an employee is rehired, their old termination record might persist. Canonicalize identities by <code>Worker_ID</code> to ensure newer "Active" status effectively overlaps the old "Terminated" event.
             </p>
           </div>
         </div>
