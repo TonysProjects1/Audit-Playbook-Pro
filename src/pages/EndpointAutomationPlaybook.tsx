@@ -1,5 +1,6 @@
 import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { MonitorSmartphone, ShieldAlert, Info, FileText, Download } from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function EndpointAutomationPlaybook() {
   return (
@@ -65,20 +66,11 @@ export function EndpointAutomationPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-100 mb-2 text-sm">Python Automation Snippet (Conceptual Reconciliation):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                import requests<br/><br/>
-                # 1. Get Active AD Computers (Mocked)<br/>
-                ad_hosts = get_active_ad_computers()<br/><br/>
-                # 2. Get CrowdStrike Hosts<br/>
-                headers = &#123;'Authorization': f'Bearer &#123;cs_token&#125;'&#125;<br/>
-                cs_response = requests.get('https://api.crowdstrike.com/devices/queries/devices/v1', headers=headers)<br/>
-                cs_hosts = cs_response.json()['resources']<br/><br/>
-                # 3. Reconcile<br/>
-                unmonitored_hosts = set(ad_hosts) - set(cs_hosts)<br/>
-                if unmonitored_hosts:<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;trigger_alert(f"Found &#123;len(unmonitored_hosts)&#125; active AD hosts missing EDR sensor.")
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <CodeBlock
+                language="python"
+                code={`import requests\n\n# 1. Get Active AD/MDM Computers (Fetch canonical list from directory)\nad_hosts = get_active_ad_computers()\n\n# 2. Get CrowdStrike Falcon Active Hosts\nheaders = {'Authorization': f'Bearer {cs_token}'}\ncs_response = requests.get('https://api.crowdstrike.com/devices/queries/devices/v1', headers=headers)\ncs_hosts = cs_response.json()['resources']\n\n# 3. Perform Set Difference reconciliation\nunmonitored_hosts = set(ad_hosts) - set(cs_hosts)\nif unmonitored_hosts:\n    trigger_alert(f"Found {len(unmonitored_hosts)} active AD hosts missing EDR sensor.")`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> This script acts as a reconciliation engine, pulling the "source of truth" for active devices from the directory and subtracting the devices known to the EDR platform. The remainder represents the coverage gap.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes AD computer objects are actively lifecycle-managed (e.g., stale computers are disabled after 90 days), otherwise the reconciliation will produce massive false positives.
               </div>

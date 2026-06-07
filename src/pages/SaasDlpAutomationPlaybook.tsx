@@ -1,5 +1,6 @@
 import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { FileLock, ShieldAlert, Info, FileText, Download } from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function SaasDlpAutomationPlaybook() {
   return (
@@ -64,16 +65,14 @@ export function SaasDlpAutomationPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Google Workspace API Snippet (Public Files):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                # Using Google Drive API v3<br/>
-                query = "visibility='anyoneCanFind' or visibility='anyoneWithLink'"<br/>
-                results = drive_service.files().list(q=query, fields="files(id, name, owners)").execute()<br/><br/>
-                for file in results.get('files', []):<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;print(f"PUBLIC FILE DETECTED: &#123;file['name']&#125; owned by &#123;file['owners'][0]['emailAddress']&#125;")<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;# Pass file ID to DLP engine for content inspection
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <h4 className="font-semibold text-slate-100 mb-2 text-sm flex items-center gap-2">
+                <FileLock className="h-4 w-4 text-slate-500" /> Google Workspace API Snippet (Public Files):
+              </h4>
+              <CodeBlock
+                language="python"
+                code={`# Use Google Drive API v3 to identify publicly accessible resources\nquery = "visibility='anyoneCanFind' or visibility='anyoneWithLink'"\nresults = drive_service.files().list(q=query, fields="files(id, name, owners)").execute()\n\nfor file in results.get('files', []):\n    owner_email = file['owners'][0]['emailAddress'] if file['owners'] else 'unknown'\n    print(f"PUBLIC FILE DETECTED: {file['name']} (ID: {file['id']}) owned by {owner_email}")\n    # Enqueue file ID to the organization's DLP inspection service`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> Uses the native Drive API to quickly find all files exposed to the internet, creating a targeted list for deep content inspection.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes the auditor has a service account with domain-wide delegation to query all user drives, or that a CASB is already integrated via API.
               </div>

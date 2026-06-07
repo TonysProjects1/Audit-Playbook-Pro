@@ -26,11 +26,13 @@ import {
   Code,
   Archive,
   Webhook,
-  BookOpen
+  BookOpen,
+  BarChart3
 } from 'lucide-react';
 
 const generalNavigation = [
   { name: 'Overview', href: '/', icon: LayoutDashboard },
+  { name: 'Technical Strategy', href: '/playbooks/strategy', icon: BarChart3 },
   { name: 'Audit Best Practices', href: '/playbooks/general', icon: BookOpen },
 ];
 

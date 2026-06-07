@@ -1,5 +1,6 @@
 import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Bug, ShieldAlert, Info, FileText, Download } from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function VulnManagementAutomationPlaybook() {
   return (
@@ -64,18 +65,14 @@ export function VulnManagementAutomationPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">Python Automation Snippet (SLA Check):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                # 1. Get overdue criticals from Tenable<br/>
-                overdue_vulns = tenable.exports.vulns(severity='critical', first_found='&lt;30d')<br/><br/>
-                # 2. Check Jira for exceptions<br/>
-                for vuln in overdue_vulns:<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;jql = f'project = SEC_EXC AND status = Approved AND "CVE" ~ "&#123;vuln.cve&#125;" AND "Asset" ~ "&#123;vuln.asset&#125;"'<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;tickets = jira.search_issues(jql)<br/><br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;if not tickets:<br/>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f"SLA VIOLATION: &#123;vuln.asset&#125; - &#123;vuln.cve&#125; is &#123;vuln.age&#125; days old with no exception.")
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <h4 className="font-semibold text-slate-100 mb-2 text-sm flex items-center gap-2">
+                <Bug className="h-4 w-4 text-slate-500" /> Python Automation Snippet (SLA Check):
+              </h4>
+              <CodeBlock
+                language="python"
+                code={`# 1. Get overdue criticals from Tenable (older than 30 days of SLA policy)\noverdue_vulns = tenable.exports.vulns(\n    severity='critical',\n    first_found='>30d' # Fetch criticals active for > 30 days\n)\n\n# 2. Check Jira for formally approved exception tickets\nfor vuln in overdue_vulns:\n    jql = f'project = SEC_EXC AND status = Approved AND "CVE" ~ "{vuln.cve}" AND "Asset" ~ "{vuln.asset}"'\n    tickets = jira.search_issues(jql)\n\n    if not tickets:\n        print(f"SLA VIOLATION: {vuln.asset} - {vuln.cve} is {vuln.age} days old with no exception.")`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> Automates the manual tie-out process between the security scanner and the IT ticketing system, instantly identifying unmitigated risks.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes a mature ticketing process where CVEs and Asset IDs are consistently recorded in exception tickets.
               </div>

@@ -1,5 +1,6 @@
 import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { UserMinus, ShieldAlert, Info, FileText, Download } from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function OffboardingAutomationPlaybook() {
   return (
@@ -65,16 +66,11 @@ export function OffboardingAutomationPlaybook() {
             </div>
             <div>
               <h4 className="font-semibold text-slate-100 mb-2 text-sm">Splunk SPL Query (Post-Termination Logins):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                index=auth action=success<br/>
-                | lookup workday_terminations.csv email as user OUTPUT termination_date<br/>
-                | where isnotnull(termination_date)<br/>
-                | eval term_epoch = strptime(termination_date, "%Y-%m-%d")<br/>
-                | eval login_epoch = _time<br/>
-                | where login_epoch &gt; (term_epoch + 86400) // 24 hours post-term<br/>
-                | table _time, user, app, termination_date
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
+              <CodeBlock
+                language="spl"
+                code={`index=auth action=success\n| lookup workday_terminations.csv email as user OUTPUT termination_date\n| where isnotnull(termination_date)\n| eval term_epoch = strptime(termination_date, "%Y-%m-%d")\n| eval login_epoch = _time\n| where login_epoch > (term_epoch + 86400) // 24 hours post-term\n| table _time, user, app, termination_date`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
                 <strong>Query Concept:</strong> Joins authentication logs with an HR termination lookup table. It calculates the time difference between the login event and the termination date, flagging any successful login that occurred more than 24 hours after the employee left.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes HR data is accurately and securely exported to the SIEM daily, and that usernames/emails match consistently between HR and IT systems.
               </div>

@@ -1,5 +1,6 @@
 import { PlaybookTemplate } from '../components/PlaybookTemplate';
 import { Cloud, ShieldAlert, Info, FileText, Download } from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
 
 export function CloudIamAutomationPlaybook() {
   return (
@@ -64,18 +65,15 @@ export function CloudIamAutomationPlaybook() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-slate-100 mb-2 text-sm">AWS CLI Automation Snippet (Unused Keys):</h4>
-              <code className="block p-3 bg-black border border-slate-800 rounded-sm text-xs font-mono text-emerald-400 shadow-inner break-all mb-3">
-                # Generate credential report<br/>
-                aws iam generate-credential-report<br/><br/>
-                # Parse report for old active keys (Conceptual bash/jq)<br/>
-                aws iam get-credential-report --query 'Content' --output text | base64 -d | awk -F, '$9 == "true" &#123;print $1, $10, $11&#125;' | while read user last_used;<br/>
-                do<br/>
-                &nbsp;&nbsp;# Compare last_used date to 90 days ago<br/>
-                done
-              </code>
-              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400">
-                <strong>Query Concept:</strong> Automates the extraction and parsing of the IAM credential report to find violations of credential rotation and lifecycle policies.<br/><br/>
+              <h4 className="font-semibold text-slate-100 mb-2 text-sm flex items-center gap-2">
+                <Cloud className="h-4 w-4 text-slate-500" /> Python CloudTrail/Credential Health Audit (boto3):
+              </h4>
+              <CodeBlock
+                language="python"
+                code={`import boto3\nimport csv\nimport base64\nfrom datetime import datetime, timezone, timedelta\n\ndef audit_unused_credentials():\n    iam = boto3.client('iam')\n    \n    # Generate credential report\n    iam.generate_credential_report()\n    response = iam.get_credential_report()\n    \n    # Decode from base64 and parse CSV lines\n    csv_content = base64.b64decode(response['Content']).decode('utf-8')\n    reader = csv.DictReader(csv_content.splitlines())\n    \n    cutoff_date = datetime.now(timezone.utc) - timedelta(days=90)\n    \n    for row in reader:\n        user = row['user']\n        key1_active = row['access_key_1_active'] == 'true'\n        key1_last_used = row['access_key_1_last_used_date']\n        \n        if key1_active and key1_last_used != 'N/A':\n            last_used_dt = datetime.fromisoformat(key1_last_used.replace('Z', '+00:00'))\n            if last_used_dt < cutoff_date:\n                print(f"[!] DORMANT CREDENTIAL VIOLATION: User {user} is using an access key untouched for over 90 days (Last used: {key1_last_used})")`}
+              />
+              <div className="bg-slate-950 p-3 rounded border border-slate-800 text-sm text-slate-400 mt-3">
+                <strong>Query Concept:</strong> This script extracts the live AWS IAM credential report, parses the active keys, and flags any keys that have not recorded any access requests within the 90-day compliance SLA window.<br/><br/>
                 <strong>Enterprise Assumptions:</strong> Assumes AWS Organizations is used to run this centrally across all member accounts via StackSets or a central security auditing role.
               </div>
             </div>
