@@ -34,6 +34,7 @@ import { ThirdPartyRiskAutomationPlaybook } from './pages/ThirdPartyRiskAutomati
 import { SecretScanningAutomationPlaybook } from './pages/SecretScanningAutomationPlaybook';
 import { PAMAutomationPlaybook } from './pages/PAMAutomationPlaybook';
 import { SsoAutomationPlaybook } from './pages/SsoAutomationPlaybook';
+import { SsoReconciliationPlaybook } from './pages/SsoReconciliationPlaybook';
 import { EndpointAutomationPlaybook } from './pages/EndpointAutomationPlaybook';
 import { CicdAutomationPlaybook } from './pages/CicdAutomationPlaybook';
 import { OffboardingAutomationPlaybook } from './pages/OffboardingAutomationPlaybook';
@@ -83,6 +84,7 @@ export default function App() {
           <Route path="/automation/secret-scanning" element={<SecretScanningAutomationPlaybook />} />
           <Route path="/automation/pam-jit" element={<PAMAutomationPlaybook />} />
           <Route path="/automation/sso-coverage" element={<SsoAutomationPlaybook />} />
+          <Route path="/automation/sso-reconciliation" element={<SsoReconciliationPlaybook />} />
           <Route path="/automation/endpoint-health" element={<EndpointAutomationPlaybook />} />
           <Route path="/automation/cicd-pipeline" element={<CicdAutomationPlaybook />} />
           <Route path="/automation/hr-offboarding" element={<OffboardingAutomationPlaybook />} />

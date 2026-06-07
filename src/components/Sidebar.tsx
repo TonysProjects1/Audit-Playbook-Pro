@@ -77,6 +77,8 @@ const automationNavigation = [
   { name: 'Secret Scanning', href: '/automation/secret-scanning', icon: Key },
   { name: 'IaC Drift Detection', href: '/automation/iac-drift', icon: Code },
   { name: 'CI/CD & DevSecOps', href: '/automation/cicd-pipeline', icon: GitBranch },
+  { name: 'SSO Coverage & Hunt', href: '/automation/sso-coverage', icon: Fingerprint },
+  { name: 'SSO Multi-Store Reconciler', href: '/automation/sso-reconciliation', icon: Fingerprint },
 ];
 
 const templatesNavigation = [
