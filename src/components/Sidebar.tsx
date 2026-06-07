@@ -27,7 +27,8 @@ import {
   Archive,
   Webhook,
   BookOpen,
-  BarChart3
+  BarChart3,
+  Network
 } from 'lucide-react';
 
 const generalNavigation = [
@@ -41,6 +42,7 @@ const cloudInfraNavigation = [
   { name: 'GCP Security', href: '/playbooks/gcp', icon: Cloud },
   { name: 'Kubernetes & Containers', href: '/playbooks/kubernetes', icon: Hexagon },
   { name: 'Terraform Security', href: '/playbooks/terraform', icon: Code }, // Assumed from prompt if it existed, substituting if missing
+  { name: 'Zscaler SaaS Security', href: '/playbooks/zscaler', icon: Network },
   { name: 'Snowflake Data Cloud', href: '/playbooks/snowflake', icon: Database }, // Substituting if missing
 ];
 

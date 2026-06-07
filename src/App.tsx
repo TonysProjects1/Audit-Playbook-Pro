@@ -42,6 +42,7 @@ import { IdentityTerminationAutomationPlaybook } from './pages/IdentityTerminati
 import { VulnManagementAutomationPlaybook } from './pages/VulnManagementAutomationPlaybook';
 import { CloudIamAutomationPlaybook } from './pages/CloudIamAutomationPlaybook';
 import { SaasDlpAutomationPlaybook } from './pages/SaasDlpAutomationPlaybook';
+import { ZscalerPlaybook } from './pages/ZscalerPlaybook';
 import { CcpaDashboard } from './pages/CcpaDashboard';
 import { CcpaAccessPlaybook } from './pages/CcpaAccessPlaybook';
 import { CcpaDataProtectionPlaybook } from './pages/CcpaDataProtectionPlaybook';
@@ -64,6 +65,7 @@ export default function App() {
           <Route path="/playbooks/gcp" element={<GcpPlaybook />} />
           <Route path="/playbooks/kubernetes" element={<KubernetesPlaybook />} />
           <Route path="/playbooks/terraform" element={<TerraformPlaybook />} />
+          <Route path="/playbooks/zscaler" element={<ZscalerPlaybook />} />
           <Route path="/playbooks/snowflake" element={<SnowflakePlaybook />} />
           <Route path="/playbooks/saas" element={<SaaSPlaybook />} />
           <Route path="/playbooks/cicd" element={<CICDPlaybook />} />
