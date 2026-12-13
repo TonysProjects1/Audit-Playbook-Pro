@@ -28,7 +28,8 @@ import {
   Webhook,
   BookOpen,
   BarChart3,
-  Network
+  Network,
+  Compass
 } from 'lucide-react';
 
 const generalNavigation = [
@@ -69,6 +70,7 @@ const applicationCodeNavigation = [
 ];
 
 const automationNavigation = [
+  { name: 'IT Automation Guidance', href: '/automation/guidance', icon: Compass },
   { name: 'Identity Termination Logins', href: '/automation/identity-termination', icon: UserX },
   { name: 'HR Offboarding SLA', href: '/automation/hr-offboarding', icon: UserMinus },
   { name: 'User Access Reviews', href: '/automation/uar', icon: Users },

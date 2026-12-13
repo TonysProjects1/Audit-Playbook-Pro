@@ -42,6 +42,7 @@ import { IdentityTerminationAutomationPlaybook } from './pages/IdentityTerminati
 import { VulnManagementAutomationPlaybook } from './pages/VulnManagementAutomationPlaybook';
 import { CloudIamAutomationPlaybook } from './pages/CloudIamAutomationPlaybook';
 import { SaasDlpAutomationPlaybook } from './pages/SaasDlpAutomationPlaybook';
+import { AutomationGuidancePlaybook } from './pages/AutomationGuidancePlaybook';
 import { ZscalerPlaybook } from './pages/ZscalerPlaybook';
 import { CcpaDashboard } from './pages/CcpaDashboard';
 import { CcpaAccessPlaybook } from './pages/CcpaAccessPlaybook';
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/playbooks/shadow-it" element={<ShadowItPlaybook />} />
           <Route path="/playbooks/windows" element={<WindowsPlaybook />} />
           <Route path="/templates" element={<AuditTemplates />} />
+          <Route path="/automation/guidance" element={<AutomationGuidancePlaybook />} />
           <Route path="/automation/network-security" element={<NetworkAutomationPlaybook />} />
           <Route path="/automation/uar" element={<UARAutomationPlaybook />} />
           <Route path="/automation/iac-drift" element={<IaCDriftAutomationPlaybook />} />

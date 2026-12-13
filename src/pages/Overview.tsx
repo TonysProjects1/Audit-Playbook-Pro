@@ -1,4 +1,4 @@
-import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, UserX, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database, Archive, Webhook } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Activity, Users, Lock, Server, EyeOff, Workflow, Fingerprint, MonitorSmartphone, GitBranch, UserMinus, UserX, Bug, Cloud, FileLock, LayoutDashboard, BookOpen, Hexagon, Cpu, Building, Key, Clock, Code, Database, Archive, Webhook, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ExportButtons } from '../components/ExportButtons';
 
@@ -160,6 +160,15 @@ const playbooks = [
   },
 
   // Automation Playbooks
+  {
+    name: "IT Automation Guidance",
+    description: "10 high-ROI audit areas to automate with architecture and code.",
+    type: "Automation",
+    path: "/automation/guidance",
+    icon: Compass,
+    priority: "Critical",
+    maturity: "Quick Win"
+  },
   {
     name: "Network Security Auto",
     description: "100% Population Coverage & Continuous Auditing.",
